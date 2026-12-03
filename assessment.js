@@ -279,3 +279,42 @@ function reassessmentStudy() {
     </section>`;
   renderChapterSummary(REASSESSMENT_SUMMARY);
 }
+
+const CARDIAC_SUMMARY = {
+  id: 'cardiac-summary',
+  title: 'Cardiac Emergency Review',
+  words: ['different', 'pressure or pain', 'difficulty breathing', 'heart problems',
+    'mild discomfort', 'goes away and returns', 'no chest discomfort', 'secondary assessment',
+    'many', 'high index of suspicion', 'aggressively', 'oxygen', 'transportation',
+    'nitroglycerin', 'pain and anxiety', 'Aspirin and nitroglycerin', 'Heart failure'],
+  lines: [
+    ['Patients with acute coronary syndrome (ACS) can have many ', 0,
+      ' presentations. Some complain of ', 1, ' in the chest with ', 2, ' and a history of ',
+      3, '. Others may have just ', 4, ' that they ignore for several hours or that ',
+      5, '. Some patients having heart attacks have ', 6, ' at all.'],
+    ['Use a thorough ', 7, ' to identify the signs and symptoms associated with the pattern of acute coronary syndrome.'],
+    ['Because of the ', 8, ' possible presentations and the potentially severe complications of acute coronary syndrome, it is important to have a ',
+      9, ' and to treat patients with these symptoms ', 10,
+      '. The treatment will not hurt them and may help them.'],
+    ['Patients with suspected ACS who are hypoxic or short of breath need ', 11,
+      ' and prompt, safe ', 12, ' to definitive care. You may be able to assist patients who have their own ',
+      13, ' in taking it, thereby relieving ', 14, '.'],
+    ['Definitive treatment for an acute myocardial infarction occurs at the hospital. Treat suspected AMI as a time-sensitive disorder. Consider appropriate transportation destinations, activate systems of care, and obtain early 12-lead ECG, if possible.'],
+    [15, ' are first-line medications associated with the treatment of acute coronary syndrome.'],
+    [16, ' is a chronic condition that can have life-threatening acute presentations. Recognize the signs and symptoms of acute pulmonary edema and treat aggressively.']
+  ]
+};
+
+function cardiacEmergencyStudy() {
+  app.innerHTML = heading('Cardiac Emergency Review', 'Complete the 17 blanks from your course images. Drag a phrase from the bank or select it and then select a blank.') + `
+    <section class="contentcard">
+      <details open><summary>Clinical context for the course wording</summary>
+        <p>The sentence “The treatment will not hurt them” is an overstatement. Treatments require assessment of indications and contraindications. Give aspirin and assist with nitroglycerin according to your scope and local protocol, including blood pressure and medication-interaction checks. Give supplemental oxygen for hypoxemia as indicated by protocol. Shortness of breath alone does not establish an oxygen requirement.</p>
+        <p>Address immediate life threats during the primary assessment before a thorough secondary assessment.</p>
+        <p class="source"><a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309" target="_blank" rel="noopener">2025 ACS guideline ↗</a></p>
+      </details>
+    </section>
+    <section id="cardiac-summary" class="contentcard"></section>
+    <p class="source">Course exercise transcribed from your supplied images. The shortened labels are expanded to “goes away and returns” and “high index of suspicion.”</p>`;
+  renderChapterSummary(CARDIAC_SUMMARY);
+}
