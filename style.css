@@ -191,3 +191,31 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
   }
   .ecg-layout .ecg-option { display: flex; }
 }
+
+.summary-mobile-instructions,
+.summary-mobile-blank,
+.summary-mobile-result { display: none; }
+
+@media (max-width: 650px) {
+  .summary-desktop-instructions,
+  .summary-placement-layout > .assessment-bank,
+  .summary-answer-text [data-blank] { display: none; }
+
+  .summary-mobile-instructions { display: block; }
+  .summary-answer-text .summary-mobile-blank {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin: 5px 0;
+    font-size: 16px;
+  }
+  .summary-mobile-result {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .summary-placement-layout + .assessment-actions button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}

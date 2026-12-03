@@ -113,7 +113,8 @@ function renderChapterSummary(summary, focusId) {
 
   panel.innerHTML = `
     <h2>${title}</h2>
-    <p>Drag each phrase into its blank, or select a phrase and then a blank. Select a filled blank to return its phrase to the bank.</p>
+    <p class="summary-desktop-instructions">Drag each phrase into its blank, or select a phrase and then a blank. Select a filled blank to return its phrase to the bank.</p>
+    <p class="summary-mobile-instructions">Tap a blank to choose a phrase. Choose the blank option to clear it.</p>
     <div class="summary-placement-layout"><section class="assessment-bank" aria-label="Summary answer bank">
       <h3>Answer bank</h3>
       <div class="assessment-labels">${order.map(i => `
@@ -125,7 +126,13 @@ function renderChapterSummary(summary, focusId) {
       if (typeof part === 'string') return esc(part);
       const phrase = words[placed[part]];
       const result = checked ? (placed[part] === part ? 'Correct' : phrase ? 'Try again' : 'Empty') : '';
-      return `<button type="button" data-blank="${part}" style="vertical-align:baseline;white-space:normal;text-align:left"
+      const choices = order.filter(word => !assigned.includes(word) || word === placed[part]);
+      return `<select class="summary-mobile-blank" data-mobile-blank="${part}"
+        aria-label="Blank ${part + 1}${result ? ', ' + result : ''}">
+        <option value="">Blank ${part + 1}</option>
+        ${choices.map(word => `<option value="${word}" ${placed[part] === word ? 'selected' : ''}>${esc(words[word])}</option>`).join('')}
+      </select>${result ? `<span class="summary-mobile-result">${result}</span>` : ''}
+      <button type="button" data-blank="${part}" style="vertical-align:baseline;white-space:normal;text-align:left"
         aria-label="Blank ${part + 1}${phrase ? ', ' + esc(phrase) : ''}${result ? ', ' + result : ''}">${phrase ? esc(phrase) : 'Blank ' + (part + 1)}${result ? ' · ' + result : ''}</button>`;
     }).join('')}</p>`).join('')}</div></div>
     <div class="assessment-actions">
@@ -134,13 +141,13 @@ function renderChapterSummary(summary, focusId) {
     </div>
     <p class="assessment-status" role="status">${assigned.length}/${words.length} placed${checked ? ' · ' + score + '/' + words.length + ' correct' : ''}${selected !== null ? ' · Selected: ' + esc(words[selected]) : ''}</p>`;
 
-  const place = (blank, word) => {
+  const place = (blank, word, control = "data-blank") => {
     if (word === null) delete placed[blank];
     else if (Number.isInteger(word) && words[word] && !assigned.includes(word)) placed[blank] = word;
     else return;
     round.selected = null;
     round.checked = false;
-    renderChapterSummary(summary, `[data-blank="${blank}"]`);
+    renderChapterSummary(summary, `[${control}="${blank}"]`);
   };
   const dragType = 'application/x-emt-' + id;
   for (const button of panel.querySelectorAll('[data-word]')) {
@@ -163,6 +170,10 @@ function renderChapterSummary(summary, focusId) {
       const word = event.dataTransfer.getData(dragType);
       if (word !== '') place(blank, Number(word));
     };
+  }
+  for (const select of panel.querySelectorAll('[data-mobile-blank]')) {
+    select.onchange = () => place(Number(select.dataset.mobileBlank),
+      select.value === '' ? null : Number(select.value), 'data-mobile-blank');
   }
   panel.querySelector('[data-check]').onclick = () => {
     round.checked = true;
