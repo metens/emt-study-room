@@ -366,3 +366,33 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
   .anatomy-vector .anatomy-fit { min-height: 260px; }
   .anatomy-vector .anatomy-phone-blank { justify-content: center; }
 }
+
+.anatomy-study { min-width: 0; }
+.anatomy-study-picker { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.anatomy-study-picker label { flex: none; font-size: 13px; font-weight: 700; }
+.anatomy-study-picker select { width: min(330px, 100%); min-width: 0; padding: 6px 8px; }
+.anatomy-study-round { display: flex; flex: 1; min-height: 0; }
+.anatomy-study-round > .anatomy-vector { min-width: 0; padding: 0; }
+.anatomy-study .anatomy-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.anatomy-study .anatomy-toolbar h1 { font-size: clamp(17px, 2.2vw, 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anatomy-study .anatomy-fit { min-height: 0; }
+.anatomy-study .anatomy-study-reference[hidden] { display: block; visibility: hidden; }
+.anatomy-study .anatomy-phone-editor { display: flex; align-items: center; gap: 6px; }
+.anatomy-study .anatomy-phone-editor label { display: flex; align-items: center; gap: 6px; flex: 1; font-size: 12px; }
+.anatomy-study .anatomy-phone-editor label span { flex: none; }
+.anatomy-study .anatomy-phone-editor input { width: min(100%, 380px); min-width: 0; height: 34px; padding: 4px 7px; font-size: 16px; }
+.anatomy-study .anatomy-phone-editor button { min-height: 34px; padding: 2px 12px; font-size: 19px; }
+.anatomy-study .anatomy-blank > span,
+.anatomy-study .anatomy-blank input { display: none; }
+.anatomy-study .anatomy-phone-blank {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  gap: 2px; width: 100%; padding: 0 2px; background: transparent; font-size: clamp(7px, 2.65cqw, 13px);
+}
+.anatomy-study .anatomy-phone-blank small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anatomy-study .anatomy-phone-blank[aria-pressed=true] { outline: 2px solid #327dba; }
+.anatomy-study .anatomy-vector-canvas { height: auto; }
+@media (max-width: 740px) {
+  .anatomy-study .anatomy-toolbar { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .anatomy-study .anatomy-actions { gap: 4px; }
+  .anatomy-study .anatomy-actions button, .anatomy-study .anatomy-study-reference { padding: 5px 7px; font-size: 11px; }
+}
