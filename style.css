@@ -264,7 +264,7 @@ main > header { height: 42px; }
 .ecg-workspace h2 { font-size: 15px; margin: 0 0 6px; }
 .ecg-figure .ecg-canvas {
   min-width: 0; margin: 0 auto; overflow: visible;
-  --board-height: max(210px, calc(100dvh - 242px));
+  --board-height: max(210px, calc(100dvh - 268px));
 }
 .ecg-figure .ecg-canvas.chest { width: min(100%, calc(var(--board-height) * 1.25)); }
 .ecg-figure .ecg-canvas.limbs { width: min(100%, calc(var(--board-height) * .6)); }
@@ -284,7 +284,9 @@ main > header { height: 42px; }
   .study-nav-options { left: auto; right: 0; width: min(225px, 65vw); }
   .ecg-workspace { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
   .ecg-palette { grid-column: 1 / -1; grid-row: 1; }
-  .ecg-figure .ecg-canvas { --board-height: 390px; }
+  .ecg-compact { padding-block: 8px 4px; }
+  .ecg-feedback { margin-block: 6px; }
+  .ecg-figure .ecg-canvas { --board-height: clamp(120px, calc(100dvh - 520px), 340px); }
 }
 
 @media (max-width:700px) {
