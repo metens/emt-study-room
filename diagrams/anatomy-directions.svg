@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="805" viewBox="0 0 1280 805" font-family="system-ui, sans-serif" role="img" aria-label="Front and side anatomical figures with twelve answer boxes">
+<defs><path id="half" d="M250 37       C230 37 219 51 219 72 L219 80       C213 77 213 85 217 96 Q219 101 223 101       Q225 110 229 116 L229 133       C229 146 215 151 202 157       C183 160 171 169 166 189       C162 204 165 216 163 228       L151 264 C148 274 141 282 136 294       C126 316 125 333 110 354       Q107 359 103 360 Q93 361 86 367       L74 376 Q70 380 75 382 Q79 384 91 377       Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413       L101 390 L92 418 Q90 424 95 425 Q99 426 101 419       L111 394 L105 417 Q104 423 109 423 Q112 422 114 416       L121 394 L119 409 Q118 415 123 415 Q126 414 128 408       L135 383 Q137 375 137 368       C151 346 172 318 178 296       Q182 279 190 259       C197 282 198 298 195 313 Q193 325 195 333       C188 352 185 375 183 400       C181 443 186 477 191 509       Q193 531 189 551 C180 581 184 604 192 645       Q195 658 194 670 Q192 677 192 682       C189 690 180 695 177 701 Q175 706 184 707       Q191 710 198 708 Q209 710 211 699       Q213 694 219 693 Q224 691 221 682       Q219 676 221 668 C224 652 229 627 232 608       Q236 585 232 566 C230 554 239 537 240 519       C240 486 248 459 248 426 L250 426" /></defs>
+<rect width="1280" height="805" fill="#fbf8f6" />
+<text x="34" y="48" font-size="31" font-weight="700" fill="#36282c">Anatomical landmarks and directions</text>
+<text x="35" y="77" font-size="16" fill="#65555a">Fill in each blank using the arrows and landmarks.</text>
+<rect x="30" y="99" width="763" height="692" rx="14" fill="white" stroke="#e8ded9" />
+<rect x="805" y="99" width="445" height="692" rx="14" fill="white" stroke="#e8ded9" />
+<text x="51" y="129" font-size="18" font-weight="700" fill="#36282c">Front view</text>
+<text x="826" y="129" font-size="18" font-weight="700" fill="#36282c">Side view</text>
+<g transform="translate(161.5 128) scale(.83)" fill="#ecd0ad" stroke="#9a846c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><use href="#half" /><use href="#half" transform="translate(500 0) scale(-1 1)" /></g><g fill="#ecd0ad" stroke="#9a846c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1016 418C992 486 1015 548 1007 581C997 625 1007 662 1005 690Q1001 707 1011 710L1063 710Q1080 710 1073 701L1048 692Q1032 684 1031 669L1042 584L1061 473Z" fill="#dcbc98" />
+<path d="M1018 160C1041 150 1064 162 1068 181L1069 196L1079 209Q1082 213 1074 215L1070 229Q1074 242 1061 244L1047 246C1042 255 1041 263 1050 273C1067 291 1077 315 1072 336C1065 363 1069 391 1069 413C1079 444 1076 481 1061 522L1042 577C1049 613 1031 661 1036 685Q1037 696 1051 702L1087 716Q1099 723 1090 729L1032 730Q1011 730 1013 715L1016 689C1015 663 1003 634 1006 607L1010 573C1005 538 991 501 988 464C979 438 982 418 992 398C996 361 989 341 987 319C985 297 995 275 1003 260C1009 248 1011 236 1009 226C997 216 992 200 995 183Q999 168 1018 160Z" />
+<path d="M1015 286C1026 282 1037 293 1037 310C1038 338 1032 363 1034 389C1038 412 1047 435 1046 454C1057 470 1056 484 1058 496Q1058 503 1054 501L1049 483L1050 501Q1050 509 1046 504L1041 485L1042 503Q1041 508 1037 502L1032 485Q1027 479 1028 469C1024 451 1015 433 1008 408C1001 382 1003 356 1001 328C999 308 1003 292 1015 286Z" />
+<path d="M1035 200q-10-5-10 5q0 8 8 9" fill="none" opacity=".55" />
+</g>
+<g fill="none" stroke="#5d5261" stroke-width="2" stroke-dasharray="6 5"><path d="M369 163V482M1023 278V443" /></g>
+<g fill="none" stroke="#6f626b" stroke-width="1.65" stroke-linejoin="round">
+  <path d="M255 171H369M604 267H341V259M395 267V259M533 687H418M964 438H1023L1023 430" />
+  <path d="M214 296H274M192 423H214M969 249H985M962 640H979V618" />
+</g>
+<g fill="#6f626b"><circle cx="341" cy="259" r="3" /><circle cx="395" cy="259" r="3" /><circle cx="418" cy="687" r="3" /></g>
+<g fill="none" stroke="#807687" stroke-width="1.5" stroke-dasharray="6 5" opacity=".75">
+  <path d="M1023 154V228H919M1023 228V278M1023 443V686M1023 566H904" />
+</g>
+<g fill="none" stroke="#385e77" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M249 352L294 251M282 257L294 251L297 264" />
+  <path d="M239 368L186 486M198 480L186 486L183 473" />
+  <path d="M604 336H373M386 327L373 336L386 345" />
+  <path d="M369 403H430M417 394L430 403L417 412" />
+  <path d="M974 154H1089M987 145L974 154L987 163M1076 145L1089 154L1076 163" />
+  <path d="M985 293V232M976 245L985 232L994 245" />
+  <path d="M979 575V618M970 605L979 618L988 605" />
+</g>
+<path d="M430 403H604" stroke="#6f626b" stroke-width="1.65" fill="none" /><rect x="108" y="153" width="147" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="604" y="249" width="177" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="604" y="318" width="177" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="604" y="385" width="177" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="65" y="278" width="149" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="43" y="405" width="149" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="533" y="669" width="158" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="830" y="136" width="140" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="1093" y="136" width="134" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="825" y="231" width="144" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="818" y="622" width="144" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /><rect x="817" y="420" width="147" height="36" rx="7" fill="#fffcfa" stroke="#9a727d" stroke-width="1.5" /></svg>

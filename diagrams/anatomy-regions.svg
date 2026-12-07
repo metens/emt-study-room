@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="826" height="658" viewBox="0 0 826 658" font-family="system-ui, sans-serif" role="img" aria-label="Body regions">
+  <title>Body regions</title><defs><path id="regions-half" d="M250 37       C230 37 219 51 219 72 L219 80       C213 77 213 85 217 96 Q219 101 223 101       Q225 110 229 116 L229 133       C229 146 215 151 202 157       C183 160 171 169 166 189       C162 204 165 216 163 228       L151 264 C148 274 141 282 136 294       C126 316 125 333 110 354       Q107 359 103 360 Q93 361 86 367       L74 376 Q70 380 75 382 Q79 384 91 377       Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413       L101 390 L92 418 Q90 424 95 425 Q99 426 101 419       L111 394 L105 417 Q104 423 109 423 Q112 422 114 416       L121 394 L119 409 Q118 415 123 415 Q126 414 128 408       L135 383 Q137 375 137 368       C151 346 172 318 178 296       Q182 279 190 259       C197 282 198 298 195 313 Q193 325 195 333       C188 352 185 375 183 400       C181 443 186 477 191 509       Q193 531 189 551 C180 581 184 604 192 645       Q195 658 194 670 Q192 677 192 682       C189 690 180 695 177 701 Q175 706 184 707       Q191 710 198 708 Q209 710 211 699       Q213 694 219 693 Q224 691 221 682       Q219 676 221 668 C224 652 229 627 232 608       Q236 585 232 566 C230 554 239 537 240 519       C240 486 248 459 248 426 L250 426" />
+<g id="regions-body" fill="#ecd0ad" stroke="#9a846c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <use href="#regions-half" /><use href="#regions-half" transform="translate(500 0) scale(-1 1)" />
+</g></defs>
+  <rect width="826" height="658" rx="16" fill="#fbf8f6" />
+  <text x="413" y="51" text-anchor="middle" font-size="29" font-weight="700" fill="#36282c">Body regions</text>
+  <rect x="33" y="74" width="760" height="565" rx="13" fill="#fff" stroke="#e8ded9" />
+<use href="#regions-body" transform="translate(225 81) scale(.75)" /><path d="M221 109H255L396.75 163.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="396.75" cy="163.5" r="2.65" fill="#74636b" />
+    <path d="M221 148H255L402.75 178.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="402.75" cy="178.5" r="2.65" fill="#74636b" />
+    <path d="M221 200H255L360.75 212.25" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="360.75" cy="212.25" r="2.65" fill="#74636b" />
+    <path d="M221 246H255L353.25 246" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="353.25" cy="246" r="2.65" fill="#74636b" />
+    <path d="M221 291H255L341.25 282" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="341.25" cy="282" r="2.65" fill="#74636b" />
+    <path d="M221 336H255L327.75 316.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="327.75" cy="316.5" r="2.65" fill="#74636b" />
+    <path d="M221 381H255L317.25 349.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="317.25" cy="349.5" r="2.65" fill="#74636b" />
+    <path d="M221 426H255L307.5 367.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="307.5" cy="367.5" r="2.65" fill="#74636b" />
+    <path d="M604 101H573L412.5 124.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="412.5" cy="124.5" r="2.65" fill="#74636b" />
+    <path d="M604 137H573L412.5 147" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="412.5" cy="147" r="2.65" fill="#74636b" />
+    <path d="M604 211H573L414.75 237.75" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="414.75" cy="237.75" r="2.65" fill="#74636b" />
+    <path d="M604 277H573L414.75 294" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="414.75" cy="294" r="2.65" fill="#74636b" />
+    <path d="M604 337H573L414.75 355.5" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="414.75" cy="355.5" r="2.65" fill="#74636b" />
+    <path d="M604 424H573L439.5 423" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="439.5" cy="423" r="2.65" fill="#74636b" />
+    <path d="M604 470H573L441 468.75" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="441" cy="468.75" r="2.65" fill="#74636b" />
+    <path d="M604 521H573L447.75 516.75" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="447.75" cy="516.75" r="2.65" fill="#74636b" />
+    <path d="M604 577H573L444.75 578.25" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="444.75" cy="578.25" r="2.65" fill="#74636b" />
+    <path d="M604 613H573L453.75 603" fill="none" stroke="#74636b" stroke-width="1.35" stroke-linejoin="round" />
+    <circle cx="453.75" cy="603" r="2.65" fill="#74636b" />
+    <path d="M100 188H89V445H100M89 316.5h-10" fill="none" stroke="#94717d" stroke-width="1.8" />
+    <path d="M728 88H739V155H728M739 121.5h10" fill="none" stroke="#94717d" stroke-width="1.8" />
+    <path d="M728 176H739V367H728M739 271.5h10" fill="none" stroke="#94717d" stroke-width="1.8" />
+    <path d="M728 401H739V624H728M739 512.5h10" fill="none" stroke="#94717d" stroke-width="1.8" />
+    </svg>

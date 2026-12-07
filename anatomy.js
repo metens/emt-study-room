@@ -33,9 +33,9 @@ function anatomyPractice(){
   const masks=[[0,0,230,55],[530,293,179,35],[567,473,100,35]];
   app.innerHTML=`<section class="anatomy-compact">
     <div class="anatomy-toolbar">
-      <h1>Anatomy blanks</h1>
+      <h1>Original anatomy exercise</h1>
       <div class="anatomy-actions">
-        <button class="primary" onclick="checkAnatomy()">Check answers</button>
+        <button type="button" onclick="anatomyDirectionsPractice()">New directions diagram</button><button class="primary" onclick="checkAnatomy()">Check answers</button>
         <button onclick="revealAnatomy()">Reveal answers</button>
         <button onclick="resetAnatomy()">Try again</button>
         <details class="anatomy-reference"><summary>Reference</summary><div>

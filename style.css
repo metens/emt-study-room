@@ -355,3 +355,14 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
   .ecg-side { display: contents; }
   .ecg-review-panel { grid-column: 1 / -1; max-height: none; margin-top: 0; }
 }
+
+.anatomy-vector #anatomy-vector-form { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.anatomy-vector .anatomy-actions select { padding: 5px 7px; max-width: min(250px,62vw); }
+.anatomy-vector-canvas { position: relative; width: min(100%, calc(100cqh * var(--diagram-ratio))); container-type: inline-size; }
+.anatomy-vector-canvas img { display: block; width: 100%; height: auto; }
+.anatomy-vector .anatomy-blank { margin: 0; }
+.anatomy-vector .anatomy-phone-editor { margin: 0; }
+@media (max-width: 600px), (max-height: 575px) {
+  .anatomy-vector .anatomy-fit { min-height: 260px; }
+  .anatomy-vector .anatomy-phone-blank { justify-content: center; }
+}

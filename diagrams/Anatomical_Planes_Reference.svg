@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="690" viewBox="0 0 1160 690" font-family="system-ui, sans-serif" role="img" aria-label="Anatomical planes">
+  <title>Anatomical planes</title><defs><path id="planes-half" d="M250 37       C230 37 219 51 219 72 L219 80       C213 77 213 85 217 96 Q219 101 223 101       Q225 110 229 116 L229 133       C229 146 215 151 202 157       C183 160 171 169 166 189       C162 204 165 216 163 228       L151 264 C148 274 141 282 136 294       C126 316 125 333 110 354       Q107 359 103 360 Q93 361 86 367       L74 376 Q70 380 75 382 Q79 384 91 377       Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413       L101 390 L92 418 Q90 424 95 425 Q99 426 101 419       L111 394 L105 417 Q104 423 109 423 Q112 422 114 416       L121 394 L119 409 Q118 415 123 415 Q126 414 128 408       L135 383 Q137 375 137 368       C151 346 172 318 178 296       Q182 279 190 259       C197 282 198 298 195 313 Q193 325 195 333       C188 352 185 375 183 400       C181 443 186 477 191 509       Q193 531 189 551 C180 581 184 604 192 645       Q195 658 194 670 Q192 677 192 682       C189 690 180 695 177 701 Q175 706 184 707       Q191 710 198 708 Q209 710 211 699       Q213 694 219 693 Q224 691 221 682       Q219 676 221 668 C224 652 229 627 232 608       Q236 585 232 566 C230 554 239 537 240 519       C240 486 248 459 248 426 L250 426"/>
+<g id="planes-body" fill="#ecd0ad" stroke="#9a846c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <use href="#planes-half"/><use href="#planes-half" transform="translate(500 0) scale(-1 1)"/>
+</g></defs>
+  <rect width="1160" height="690" rx="16" fill="#fbf8f6"/>
+  <text x="580" y="51" text-anchor="middle" font-size="29" font-weight="700" fill="#36282c">Anatomical planes</text>
+  <rect x="17" y="80" width="346" height="589" rx="13" fill="#fff" stroke="#e8ded9"/>
+    <g transform="translate(25 101) scale(.66)" stroke-width="3" stroke-linejoin="round"><path d="M107 17L250 118V668L107 567Z" fill="#c5d9ef" stroke="#5c82ad"/><use href="#planes-body"/><path d="M250 118L391 221V771L250 668Z" fill="#9ebfe7" fill-opacity=".43" stroke="#5c82ad"/><path d="M250 118V668" fill="none" stroke="#3b6b9c" stroke-dasharray="8 6"/></g>
+    <text x="190" y="635" text-anchor="middle" fill="#36282c" font-size="22" font-weight="700">Sagittal</text>
+    <text x="190" y="657" text-anchor="middle" fill="#65555a" font-size="15">Divides left and right</text><rect x="407" y="80" width="346" height="589" rx="13" fill="#fff" stroke="#e8ded9"/>
+    <g transform="translate(415 101) scale(.66)" stroke-width="3" stroke-linejoin="round"><path d="M39 328L160 248L461 318L340 398Z" fill="#d7eadb" stroke="#628e75"/><use href="#planes-body"/><path d="M39 328L340 398L461 318L461 336L340 416L39 346Z" fill="#9bc8ac" fill-opacity=".63" stroke="#628e75"/><path d="M39 328L461 318L340 398Z" fill="#9bc8ac" fill-opacity=".45" stroke="none"/></g>
+    <text x="580" y="635" text-anchor="middle" fill="#36282c" font-size="22" font-weight="700">Transverse</text>
+    <text x="580" y="657" text-anchor="middle" fill="#65555a" font-size="15">Divides upper and lower</text><rect x="797" y="80" width="346" height="589" rx="13" fill="#fff" stroke="#e8ded9"/>
+    <g transform="translate(805 101) scale(.66)" stroke-width="3" stroke-linejoin="round"><path d="M46 99L446 64V657L46 692Z" fill="#e8d9ee" stroke="#936e9e"/><use href="#planes-body"/><path d="M46 99L446 64V657L46 692Z" fill="none" stroke="#936e9e" opacity=".65"/></g>
+    <text x="970" y="635" text-anchor="middle" fill="#36282c" font-size="22" font-weight="700">Frontal (coronal)</text>
+    <text x="970" y="657" text-anchor="middle" fill="#65555a" font-size="15">Divides front and back</text>
+</svg>

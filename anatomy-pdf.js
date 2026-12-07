@@ -111,47 +111,392 @@ const ANATOMY_PDF_ROUNDS = [
   ]
  },
  {
-  "title": "Anatomical planes",
-  "page": 2,
-  "width": 438,
-  "height": 304,
-  "asset": 2,
+  "width": 1280,
+  "height": 805,
+  "diagram": "/diagrams/anatomy-directions.svg",
   "labels": [
    [
-    31,
-    282,
-    80,
-    19,
+    108,
+    153,
+    147,
+    36,
     [
-     "Sagittal",
-     "sagittal plane"
+     "Midline",
+     "body midline"
     ]
    ],
    [
-    176,
-    282,
-    93,
-    19,
+    604,
+    249,
+    177,
+    36,
     [
-     "Transverse",
-     "transverse plane",
-     "horizontal"
+     "Midclavicular line",
+     "midclavicular"
     ]
    ],
    [
-    338,
-    282,
-    71,
-    19,
+    604,
+    318,
+    177,
+    36,
     [
-     "Frontal",
-     "frontal plane",
-     "coronal",
-     "coronal plane"
+     "Medial"
+    ]
+   ],
+   [
+    604,
+    385,
+    177,
+    36,
+    [
+     "Lateral"
+    ]
+   ],
+   [
+    65,
+    278,
+    149,
+    36,
+    [
+     "Proximal"
+    ]
+   ],
+   [
+    43,
+    405,
+    149,
+    36,
+    [
+     "Distal"
+    ]
+   ],
+   [
+    533,
+    669,
+    158,
+    36,
+    [
+     "Dorsal",
+     "dorsum of foot",
+     "dorsal surface",
+     "dorsum"
+    ]
+   ],
+   [
+    830,
+    136,
+    140,
+    36,
+    [
+     "Posterior",
+     "dorsal"
+    ]
+   ],
+   [
+    1093,
+    136,
+    134,
+    36,
+    [
+     "Anterior",
+     "ventral"
+    ]
+   ],
+   [
+    825,
+    231,
+    144,
+    36,
+    [
+     "Superior",
+     "cranial"
+    ]
+   ],
+   [
+    818,
+    622,
+    144,
+    36,
+    [
+     "Inferior",
+     "caudal"
+    ]
+   ],
+   [
+    817,
+    420,
+    147,
+    36,
+    [
+     "Midaxillary line",
+     "midaxillary"
     ]
    ]
   ],
-  "masks": []
+  "title": "Directional terms and landmarks"
+ },
+ {
+  "width": 1160,
+  "height": 690,
+  "diagram": "/diagrams/anatomy-planes.svg",
+  "labels": [
+   [
+    103,
+    610,
+    174,
+    36,
+    [
+     "Sagittal",
+     "sagittal plane",
+     "midsagittal plane",
+     "midsagittal"
+    ]
+   ],
+   [
+    493,
+    610,
+    174,
+    36,
+    [
+     "Transverse",
+     "transverse plane",
+     "axial plane",
+     "horizontal plane"
+    ]
+   ],
+   [
+    883,
+    610,
+    174,
+    36,
+    [
+     "Frontal",
+     "coronal",
+     "frontal plane",
+     "coronal plane",
+     "frontal coronal"
+    ]
+   ]
+  ],
+  "title": "Anatomical planes",
+  "reference": "/diagrams/Anatomical_Planes_Reference.svg"
+ },
+ {
+  "width": 826,
+  "height": 658,
+  "diagram": "/diagrams/anatomy-regions.svg",
+  "labels": [
+   [
+    110,
+    94,
+    100,
+    30,
+    [
+     "Mandible",
+     "lower jaw"
+    ]
+   ],
+   [
+    110,
+    133,
+    100,
+    30,
+    [
+     "Neck"
+    ]
+   ],
+   [
+    110,
+    185,
+    100,
+    30,
+    [
+     "Shoulder"
+    ]
+   ],
+   [
+    110,
+    231,
+    100,
+    30,
+    [
+     "Arm",
+     "upper arm"
+    ]
+   ],
+   [
+    110,
+    276,
+    100,
+    30,
+    [
+     "Elbow"
+    ]
+   ],
+   [
+    110,
+    321,
+    100,
+    30,
+    [
+     "Forearm"
+    ]
+   ],
+   [
+    110,
+    366,
+    100,
+    30,
+    [
+     "Wrist"
+    ]
+   ],
+   [
+    110,
+    411,
+    100,
+    30,
+    [
+     "Hand"
+    ]
+   ],
+   [
+    615,
+    86,
+    95,
+    30,
+    [
+     "Cranium",
+     "cranial vault"
+    ]
+   ],
+   [
+    615,
+    122,
+    95,
+    30,
+    [
+     "Face"
+    ]
+   ],
+   [
+    615,
+    196,
+    95,
+    30,
+    [
+     "Thorax",
+     "chest"
+    ]
+   ],
+   [
+    615,
+    262,
+    95,
+    30,
+    [
+     "Abdomen",
+     "abdominal region"
+    ]
+   ],
+   [
+    615,
+    322,
+    95,
+    30,
+    [
+     "Pelvis"
+    ]
+   ],
+   [
+    615,
+    409,
+    95,
+    30,
+    [
+     "Thigh"
+    ]
+   ],
+   [
+    615,
+    455,
+    95,
+    30,
+    [
+     "Knee"
+    ]
+   ],
+   [
+    615,
+    506,
+    95,
+    30,
+    [
+     "Leg",
+     "lower leg"
+    ]
+   ],
+   [
+    615,
+    562,
+    95,
+    30,
+    [
+     "Ankle"
+    ]
+   ],
+   [
+    615,
+    598,
+    95,
+    30,
+    [
+     "Foot"
+    ]
+   ],
+   [
+    57,
+    301.5,
+    24,
+    30,
+    [
+     "Upper extremity",
+     "upper limb"
+    ]
+   ],
+   [
+    747,
+    106.5,
+    24,
+    30,
+    [
+     "Head"
+    ]
+   ],
+   [
+    747,
+    256.5,
+    24,
+    30,
+    [
+     "Torso",
+     "trunk"
+    ]
+   ],
+   [
+    747,
+    497.5,
+    24,
+    30,
+    [
+     "Lower extremity",
+     "lower limb"
+    ]
+   ]
+  ],
+  "title": "Body regions",
+  "reference": "/diagrams/Body_Regions_Reference.svg"
  },
  {
   "title": "Midline, direction, and laterality",
@@ -976,6 +1321,7 @@ let anatomyPdfIndex = 0;
 function anatomyPdfPractice(index = anatomyPdfIndex) {
   anatomyPdfIndex = index;
   const round = ANATOMY_PDF_ROUNDS[index];
+  if(round.diagram){anatomyVectorPractice(round, index);return;}
   const position = ([x,y,w,h]) => `left:${x/round.width*100}%;top:${y/round.height*100}%;width:${w/round.width*100}%;height:${h/round.height*100}%`;
   const diagram = `/diagrams/anatomy-pdf-round-${round.asset}.jpg`;
   app.innerHTML = heading('Anatomy & physiology diagrams','Practice labeling the original diagrams from your EMT handout.') + `
@@ -1044,3 +1390,109 @@ function changeAnatomyPdfRound(index) {
   app.querySelector('#anatomy-pdf-picker').focus();
   window.scrollTo({top:0,behavior:'instant'});
 }
+
+function anatomyVectorOptions(index){
+  return ANATOMY_PDF_ROUNDS.map((round,i)=>`<option value="${i}" ${i===index?'selected':''}>${esc(round.title)}</option>`).join('');
+}
+
+function anatomyDirectionsPractice(){
+  anatomyVectorPractice(ANATOMY_PDF_ROUNDS[1]);
+}
+
+function anatomyVectorPractice(round,index){
+  const fromAnatomy=index===undefined;
+  const boxStyle=([x,y,w,h])=>`left:${x/round.width*100}%;top:${y/round.height*100}%;width:${w/round.width*100}%;height:${h/round.height*100}%`;
+  const memo=anatomyVectorAnswers.get(round.diagram)||[];
+  anatomyVectorAnswers.set(round.diagram,memo);
+  let active=0;
+  app.innerHTML=`<section class="anatomy-compact anatomy-vector">
+    <div class="anatomy-toolbar"><h1>${esc(round.title)}</h1>
+      <div class="anatomy-actions">
+        ${fromAnatomy?'<button type="button" onclick="anatomyPractice()">Original exercise</button>':`<label>Diagram <select id="anatomy-pdf-picker">${anatomyVectorOptions(index)}</select></label>`}
+        <button type="submit" form="anatomy-vector-form" class="primary">Check answers</button>
+        <button type="button" data-vector-action="reveal">Reveal answers</button>
+        <button type="reset" form="anatomy-vector-form">Try again</button>
+        ${round.reference?`<a class="outline" href="${round.reference}" target="_blank" rel="noopener">Labeled reference ↗</a>`:''}
+      </div>
+    </div>
+    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Choose a box on the diagram.</p>
+    <form id="anatomy-vector-form">
+      <div class="anatomy-phone-editor">
+        <button type="button" aria-label="Previous blank" data-vector-step="-1">‹</button>
+        <label><span id="vector-active-label">Blank 1</span><input id="vector-active-answer" autocomplete="off" spellcheck="false"></label>
+        <button type="button" aria-label="Next blank" data-vector-step="1">›</button>
+      </div>
+      <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio:${round.width/round.height};aspect-ratio:${round.width}/${round.height}">
+        <img src="${round.diagram}" width="${round.width}" height="${round.height}" alt="${esc(round.title)} with numbered blanks">
+        ${round.labels.map((label,i)=>`<div class="anatomy-blank" data-vector-blank="${i}" style="${boxStyle(label)}">
+          <span aria-hidden="true">${i+1}</span>
+          <input aria-label="Blank ${i+1}" autocomplete="off" spellcheck="false" value="${esc(memo[i]||'')}">
+          <button type="button" class="anatomy-phone-blank" aria-label="Select blank ${i+1}" aria-pressed="false">${i+1}<small>${esc(memo[i]||'')}</small></button>
+        </div>`).join('')}
+      </div></div>
+    </form>
+  </section>`;
+
+  const picker=app.querySelector('#anatomy-pdf-picker');
+  picker?.addEventListener('change',()=>changeAnatomyPdfRound(Number(picker.value)));
+  const form=app.querySelector('#anatomy-vector-form');
+  const status=app.querySelector('#anatomy-status');
+  const boxes=[...form.querySelectorAll('[data-vector-blank]')];
+  const editor=form.querySelector('#vector-active-answer');
+  const editorLabel=form.querySelector('#vector-active-label');
+  const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const select=(i,focus=false)=>{
+    active=(i+boxes.length)%boxes.length;
+    editorLabel.textContent='Blank '+(active+1);
+    editor.value=memo[active]||'';
+    boxes.forEach((box,j)=>box.querySelector('button').setAttribute('aria-pressed',String(j===active)));
+    const checked=boxes[active].querySelector('input').getAttribute('aria-invalid');
+    if(checked===null)editor.removeAttribute('aria-invalid');
+    else editor.setAttribute('aria-invalid',checked);
+    if(focus)editor.focus({preventScroll:true});
+  };
+  const update=(i,value)=>{
+    memo[i]=value;
+    const box=boxes[i],input=box.querySelector('input');
+    if(input.value!==value)input.value=value;
+    box.querySelector('small').textContent=value;
+    box.classList.remove('anatomy-right','anatomy-wrong');
+    input.removeAttribute('aria-invalid');
+    if(i===active){
+      if(editor.value!==value)editor.value=value;
+      editor.removeAttribute('aria-invalid');
+    }
+  };
+  const score=()=>{
+    let correct=0;
+    boxes.forEach((box,i)=>{
+      const hit=round.labels[i][4].some(answer=>normalize(answer)===normalize(memo[i]));
+      correct+=Number(hit);
+      box.classList.toggle('anatomy-right',hit);
+      box.classList.toggle('anatomy-wrong',!hit);
+      box.querySelector('input').setAttribute('aria-invalid',String(!hit));
+    });
+    select(active);
+    status.textContent=correct+' of '+boxes.length+' correct.';
+  };
+  boxes.forEach((box,i)=>{
+    box.querySelector('input').addEventListener('input',event=>update(i,event.target.value));
+    box.querySelector('button').addEventListener('click',()=>select(i,true));
+  });
+  form.querySelectorAll('[data-vector-step]').forEach(button=>button.addEventListener('click',()=>select(active+Number(button.dataset.vectorStep))));
+  editor.addEventListener('input',()=>update(active,editor.value));
+  form.addEventListener('submit',event=>{event.preventDefault();score();});
+  form.addEventListener('reset',event=>{
+    event.preventDefault();
+    boxes.forEach((_,i)=>update(i,''));
+    select(0);
+    status.textContent='Answers cleared.';
+  });
+  app.querySelector('[data-vector-action="reveal"]').addEventListener('click',()=>{
+    round.labels.forEach((label,i)=>update(i,label[4][0]));
+    score();
+    status.textContent='Answers revealed.';
+  });
+  select(0);
+}
+const anatomyVectorAnswers=new Map();
