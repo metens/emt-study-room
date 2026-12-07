@@ -1,24 +1,52 @@
 'use strict';
 const ECG_LIMB_IMAGE = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"34 0 432 720\" role=\"img\" aria-labelledby=\"title desc\">\n  <title id=\"title\">Anatomical position</title>\n  <desc id=\"desc\">A light-skinned adult figure facing forward with arms angled outward, palms forward, thumbs away from the body, and feet slightly apart.</desc>\n  <rect width=\"500\" height=\"720\" fill=\"#fff\"/>\n  <defs>\n    <path id=\"half\" d=\"M250 37\n      C230 37 219 51 219 72 L219 80\n      C213 77 213 85 217 96 Q219 101 223 101\n      Q225 110 229 116 L229 133\n      C229 146 215 151 202 157\n      C183 160 171 169 166 189\n      C162 204 165 216 163 228\n      L151 264 C148 274 141 282 136 294\n      C126 316 125 333 110 354\n      Q107 359 103 360 Q93 361 86 367\n      L74 376 Q70 380 75 382 Q79 384 91 377\n      Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413\n      L101 390 L92 418 Q90 424 95 425 Q99 426 101 419\n      L111 394 L105 417 Q104 423 109 423 Q112 422 114 416\n      L121 394 L119 409 Q118 415 123 415 Q126 414 128 408\n      L135 383 Q137 375 137 368\n      C151 346 172 318 178 296\n      Q182 279 190 259\n      C197 282 198 298 195 313 Q193 325 195 333\n      C188 352 185 375 183 400\n      C181 443 186 477 191 509\n      Q193 531 189 551 C180 581 184 604 192 645\n      Q195 658 194 670 Q192 677 192 682\n      C189 690 180 695 177 701 Q175 706 184 707\n      Q191 710 198 708 Q209 710 211 699\n      Q213 694 219 693 Q224 691 221 682\n      Q219 676 221 668 C224 652 229 627 232 608\n      Q236 585 232 566 C230 554 239 537 240 519\n      C240 486 248 459 248 426 L250 426 Z\"/>\n  </defs>\n  <g fill=\"#ecd0ad\">\n    <use href=\"#half\"/>\n    <use href=\"#half\" transform=\"translate(500 0) scale(-1 1)\"/>\n  </g>\n<g fill=\"#486550\" font-family=\"sans-serif\" font-size=\"19\"><text x=\"64\" y=\"32\">Patient RIGHT</text><text x=\"436\" y=\"32\" text-anchor=\"end\">Patient LEFT</text></g></svg>\n");
-const ECG_COLORS = {white:'#fff', black:'#252a28', red:'#c62232', green:'#22763c', yellow:'#f2d43f', blue:'#246ca9', orange:'#db7321', purple:'#8645a2'};
+const ECG_COLORS = {Red:'#c62232', Yellow:'#f2d43f', Green:'#22763c', Brown:'#80502d', Black:'#252a28', Violet:'#8645a2'};
 const ECG_ELECTRODES = [
-  ['RA','limbs',78,302,'white'], ['LA','limbs',282,302,'black'],
-  ['RL','limbs',146,556,'green'], ['LL','limbs',214,556,'red'],
-  ['V1','chest',245,244,'red'], ['V2','chest',295,244,'yellow'],
-  ['V3','chest',340,277,'green'], ['V4','chest',385,310,'blue'],
-  ['V5','chest',455,310,'orange'], ['V6','chest',515,310,'purple']
+  ['RA','limbs',78,302,'Red'], ['LA','limbs',282,302,'Yellow'],
+  ['RL','limbs',146,556,'Black'], ['LL','limbs',214,556,'Green'],
+  ['V1','chest',245,244,'Red'], ['V2','chest',295,244,'Yellow'],
+  ['V3','chest',340,277,'Green'], ['V4','chest',385,310,'Brown'],
+  ['V5','chest',455,310,'Black'], ['V6','chest',515,310,'Violet']
 ].map(([id,view,x,y,color]) => ({id,view,x,y,color}));
+
+const ECG_CHEST_GUIDES = `<svg class="ecg-guides" viewBox="0 0 600 480" role="img"
+  aria-label="Midsternal line, left midclavicular line, left anterior axillary line, left midaxillary line, V4–V6 level and intercostal spaces two through six">
+  <g fill="none" stroke="#70505a" stroke-width="1.5" stroke-dasharray="5 4">
+    <path d="M270 94v257 M385 113v274 M455 176v211 M515 225v162 M310 310h226"/>
+  </g>
+  <g fill="#41282f" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="sans-serif" font-size="13" font-weight="600">
+    <text x="270" y="88" text-anchor="middle">Midsternal line</text>
+    <text x="385" y="108" text-anchor="middle">Left midclavicular line</text>
+    <text x="455" y="170" text-anchor="middle">Left anterior axillary line</text>
+    <text x="515" y="219" text-anchor="middle">Left midaxillary line</text>
+    <text x="307" y="325">V4–V6 level</text>
+    <text x="215" y="151" text-anchor="end">2nd ICS</text>
+    <text x="215" y="190" text-anchor="end">3rd ICS</text>
+    <text x="215" y="219" text-anchor="end">4th ICS</text>
+    <text x="215" y="260" text-anchor="end">5th ICS</text>
+    <text x="215" y="301" text-anchor="end">6th ICS</text>
+  </g>
+</svg>`;
 
 let ecgState;
 function ecgInit(){if(!ecgState)resetEcg(false)}
 function resetEcg(draw=true){
-  ecgState={selected:null, placed:{}, checked:false, order:shuffle(ECG_ELECTRODES.map(e=>e.id)),
-    message:'Drag an electrode or select it, then tap a diagram.'};
+  ecgState={selected:null, colorTarget:null, colors:{}, placed:{}, checked:false, order:shuffle(ECG_ELECTRODES.map(e=>e.id)),
+    message:'Select an electrode to choose its color. Drag it or tap a diagram to place it.'};
   if(draw)ecgPractice();
 }
 function ecgTint(id){
-  const {color}=ECG_ELECTRODES.find(e=>e.id===id);
-  return `background:${ECG_COLORS[color]};color:${['white','yellow','orange'].includes(color)?'#241719':'#fff'}`;
+  const color=ecgState.colors[id];
+  const chest=ECG_ELECTRODES.find(e=>e.id===id).view==='chest';
+  const ring=color&&chest?'box-shadow:inset 0 0 0 2px white;':'';
+  return `background:${ECG_COLORS[color]||'#fff'};color:${!color||color==='Yellow'?'#241719':'#fff'};${ring}`;
+}
+function changeEcgColor(id,color){
+  if(!ECG_ELECTRODES.some(e=>e.id===id)||!Object.hasOwn(ECG_COLORS,color)&&color!=='')return;
+  ecgState.colors[id]=color;
+  ecgState.checked=false;
+  ecgState.message=color?id+' color saved.':'Choose a color for '+id+'.';
+  ecgPractice();
 }
 function ecgDiagram(view){
   const chest=view==='chest', width=chest?600:360, height=chest?480:600;
@@ -29,9 +57,10 @@ function ecgDiagram(view){
       onclick="ecgCanvasClick(event)" onkeydown="ecgCanvasKey(event)">
       <img src="${chest?'/diagrams/ecg-chest.svg':ECG_LIMB_IMAGE}" width="${width}" height="${height}"
         alt="${chest?'Chest schematic with ribs and sternum':'Full-body anatomical position with patient right and left labeled'}">
+      ${chest&&ecgState.checked?ECG_CHEST_GUIDES:''}
       ${ECG_ELECTRODES.filter(e=>ecgState.placed[e.id]?.view===view).map(e=>{
         const pos=ecgState.placed[e.id], selected=ecgState.selected===e.id;
-        const result=ecgState.checked?(ecgPositionCorrect(e)?'correct':'needs adjustment'):'';
+        const result=ecgState.checked?(ecgPositionCorrect(e)&&ecgState.colors[e.id]===e.color?'correct':'position or color needs adjustment'):'';
         return `<button class="ecg-placed ${selected?'picked':''} ${result==='correct'?'is-correct':result?'is-wrong':''}"
           style="left:${pos.x/width*100}%;top:${pos.y/height*100}%;${ecgTint(e.id)}"
           data-ecg-focus="placed-${e.id}" aria-pressed="${selected}" aria-label="Move ${e.id}${result?', '+result:''}"
@@ -43,6 +72,7 @@ function ecgPractice(){
   ecgInit();
   const focus=document.activeElement?.dataset.ecgFocus, s=ecgState;
   const placed=Object.keys(s.placed).length;
+  const wrongColors=s.checked?ECG_ELECTRODES.filter(e=>s.colors[e.id]!==e.color):[];
   app.innerHTML=`<section class="ecg-compact">
     <div class="ecg-toolbar"><h1>12-lead ECG placement</h1><div class="ecg-actions">
       <button class="primary" data-ecg-focus="check" onclick="checkEcg()">Check answers</button>
@@ -50,16 +80,22 @@ function ecgPractice(){
       <button data-ecg-focus="reset" onclick="resetEcg()">Reset & shuffle</button>
     </div></div>
     <div class="ecg-feedback" role="status" aria-live="polite"><span>${esc(s.message)}</span>
-      <strong>${placed}/10 placed${s.checked?' · '+ECG_ELECTRODES.filter(ecgPositionCorrect).length+'/10 correct':''}</strong></div>
+      <strong>${placed}/10 placed${s.checked?' · '+ECG_ELECTRODES.filter(ecgPositionCorrect).length+'/10 positions correct · '+(10-wrongColors.length)+'/10 colors correct':''}</strong></div>
     <div class="ecg-workspace">
       ${ecgDiagram('chest')}${ecgDiagram('limbs')}
-      <section class="ecg-palette"><h2>Electrode bank</h2><p>AHA colors</p>
+      <section class="ecg-palette"><h2>Electrode bank</h2><p>IEC colors · choose the color accent for chest leads.</p>
         <div class="ecg-chips">${s.order.map(id=>{
           const selected=s.selected===id;
           return `<button class="ecg-chip ${selected?'picked':''}" style="${ecgTint(id)}"
             data-ecg-focus="bank-${id}" aria-pressed="${selected}" aria-label="Select ${id} electrode"
             onclick="ecgClick('${id}')" onpointerdown="startEcgPointer(event,'${id}')">${id}</button>`;
         }).join('')}</div>
+        ${s.colorTarget?`<label class="ecg-color-choice">${s.colorTarget} color
+          <select data-ecg-focus="color" onchange="changeEcgColor('${s.colorTarget}',this.value)">
+            <option value="">Choose color</option>
+            ${Object.keys(ECG_COLORS).map(color=>`<option ${s.colors[s.colorTarget]===color?'selected':''}>${color}</option>`).join('')}
+          </select></label>`:''}
+        ${wrongColors.length?`<p class="ecg-color-feedback">Review colors for ${wrongColors.map(e=>e.id).join(', ')}.</p>`:''}
       </section>
     </div>
     <div class="ecg-links">
@@ -71,13 +107,27 @@ function ecgPractice(){
 }
 function ecgSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
 function ecgPositionCorrect(e){const p=ecgState?.placed[e.id];if(!p)return false;if(p.view!==e.view)return false;if(e.view==='chest')return Math.hypot(p.x-e.x,p.y-e.y)<=20;const regions={RA:[[116,160],[78,302],24],LA:[[244,160],[282,302],24],RL:[[149,350],[146,560],23],LL:[[211,350],[214,560],23]},r=regions[e.id];return ecgSegmentDistance(p,{x:r[0][0],y:r[0][1]},{x:r[1][0],y:r[1][1]})<=r[2]}
-function selectEcg(id){ecgInit();if(!ECG_ELECTRODES.some(e=>e.id===id))return;ecgState.selected=ecgState.selected===id?null:id;ecgState.message=ecgState.selected?'Selected '+id+'. Tap anywhere on the diagram, or drag the label.':'Selection cleared.';ecgPractice()}
-function placeEcgAt(id,board,x,y){ecgInit();if(!ECG_ELECTRODES.some(e=>e.id===id)||!['chest','limbs'].includes(board)||!Number.isFinite(x)||!Number.isFinite(y))return;const width=board==='chest'?600:360,height=board==='chest'?480:600;ecgState.placed[id]={view:board,x:Math.max(0,Math.min(width,x)),y:Math.max(0,Math.min(height,y))};ecgState.selected=null;ecgState.checked=false;ecgState.message=id+' placed. Drag its label to adjust, or check your positions when ready.';ecgPractice()}
+function selectEcg(id){ecgInit();if(!ECG_ELECTRODES.some(e=>e.id===id))return;ecgState.colorTarget=id;ecgState.selected=ecgState.selected===id?null:id;ecgState.message=ecgState.selected?'Selected '+id+'. Tap anywhere on the diagram, or drag the label.':'Selection cleared.';ecgPractice()}
+function placeEcgAt(id,board,x,y){ecgInit();if(!ECG_ELECTRODES.some(e=>e.id===id)||!['chest','limbs'].includes(board)||!Number.isFinite(x)||!Number.isFinite(y))return;const width=board==='chest'?600:360,height=board==='chest'?480:600;ecgState.colorTarget=id;ecgState.placed[id]={view:board,x:Math.max(0,Math.min(width,x)),y:Math.max(0,Math.min(height,y))};ecgState.selected=null;ecgState.checked=false;ecgState.message=id+' placed. Drag its label to adjust, or check your positions when ready.';ecgPractice()}
 function ecgCanvasPoint(canvas,x,y){const r=canvas.getBoundingClientRect(),board=canvas.getAttribute('data-ecg-canvas');return {board,x:(x-r.left)/r.width*(board==='chest'?600:360),y:(y-r.top)/r.height*(board==='chest'?480:600)}}
 function ecgCanvasClick(event){if(Date.now()-ecgLastDrag<350||!ecgState.selected||event.target.closest('.ecg-placed'))return;const p=ecgCanvasPoint(event.currentTarget,event.clientX,event.clientY);placeEcgAt(ecgState.selected,p.board,p.x,p.y)}
 function ecgCanvasKey(event){if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)||!ecgState.selected)return;event.preventDefault();const id=ecgState.selected,board=event.currentTarget.dataset.ecgCanvas,current=ecgState.placed[id],p=current?.view===board?current:{x:board==='chest'?300:180,y:board==='chest'?240:300},step=event.shiftKey?15:5;placeEcgAt(id,board,p.x+(event.key==='ArrowLeft'?-step:event.key==='ArrowRight'?step:0),p.y+(event.key==='ArrowUp'?-step:event.key==='ArrowDown'?step:0));ecgState.selected=id;ecgPractice();document.querySelector(`[data-ecg-canvas="${board}"]`)?.focus()}
-function checkEcg(){ecgInit();ecgState.checked=true;ecgState.selected=null;ecgState.message='Check the highlighted electrodes and adjust any that need to move.';ecgPractice()}
-function revealEcg(){ecgInit();for(const e of ECG_ELECTRODES){ecgState.placed[e.id]={view:e.view,x:e.x,y:e.y};}ecgState.checked=true;ecgState.selected=null;ecgState.message='Answer key shown. Reset for a fresh round.';ecgPractice()}
+function checkEcg(){
+  ecgInit();
+  const missingColor=ECG_ELECTRODES.find(e=>!ecgState.colors[e.id]);
+  if(missingColor){
+    ecgState.colorTarget=missingColor.id;
+    ecgState.message='Choose a color for each electrode before checking.';
+    ecgPractice();
+    app.querySelector('[data-ecg-focus="color"]')?.focus({preventScroll:true});
+    return;
+  }
+  ecgState.checked=true;
+  ecgState.selected=null;
+  ecgState.message='Review the placement and color scores, then adjust any highlighted electrodes.';
+  ecgPractice();
+}
+function revealEcg(){ecgInit();for(const e of ECG_ELECTRODES){ecgState.colors[e.id]=e.color;ecgState.placed[e.id]={view:e.view,x:e.x,y:e.y};}ecgState.checked=true;ecgState.selected=null;ecgState.message='Answer key shown. Reset for a fresh round.';ecgPractice()}
 
 let ecgPointer=null,ecgLastDrag=0;
 function ecgClick(id){if(Date.now()-ecgLastDrag<350)return;selectEcg(id)}
