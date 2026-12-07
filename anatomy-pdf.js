@@ -1363,8 +1363,7 @@ function anatomyVectorPractice(round,root=app){
   const boxStyle=([x,y,w,h])=>`left:${x/round.width*100}%;top:${y/round.height*100}%;width:${w/round.width*100}%;height:${h/round.height*100}%`;
   const memo=anatomyVectorAnswers.get(key)||[];
   anatomyVectorAnswers.set(key,memo);
-  let active=0;
-  root.innerHTML=`<section class="anatomy-compact anatomy-vector">
+  root.innerHTML=`<section class="anatomy-compact anatomy-vector anatomy-inline ${round.asset?'anatomy-inline-handout':''}">
     <div class="anatomy-toolbar"><h1>${esc(round.title)}</h1>
       <div class="anatomy-actions">
         ${fromAnatomy?'<button type="button" onclick="anatomyPractice()">Original exercise</button>':''}
@@ -1373,20 +1372,13 @@ function anatomyVectorPractice(round,root=app){
         <button type="reset" form="anatomy-vector-form">Try again</button>
       </div>
     </div>
-    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Choose a box.</p>
+    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Type in the boxes.</p>
     <form id="anatomy-vector-form">
-      <div class="anatomy-phone-editor">
-        <button type="button" aria-label="Previous blank" data-vector-step="-1">‹</button>
-        <label><span id="vector-active-label">Blank 1</span><input id="vector-active-answer" autocomplete="off" spellcheck="false"></label>
-        <button type="button" aria-label="Next blank" data-vector-step="1">›</button>
-      </div>
       <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio:${round.width/round.height};aspect-ratio:${round.width}/${round.height}">
         <img src="${diagram}" width="${round.width}" height="${round.height}" alt="${esc(round.title)} with numbered blanks">
         ${(round.masks||[]).map(box=>`<span class="anatomy-mask" aria-hidden="true" style="${boxStyle(box)}"></span>`).join('')}
-        ${round.labels.map((label,i)=>`<div class="anatomy-blank" data-vector-blank="${i}" style="${boxStyle(label)}">
-          <span aria-hidden="true">${i+1}</span>
-          <input aria-label="Blank ${i+1}" autocomplete="off" spellcheck="false" value="${esc(memo[i]||'')}">
-          <button type="button" class="anatomy-phone-blank" aria-label="Select blank ${i+1}" aria-pressed="false">${i+1}<small>${esc(memo[i]||'')}</small></button>
+        ${round.labels.map((label,i)=>`<div class="anatomy-blank" data-vector-blank="${i}" style="${boxStyle(label)};--blank-left:${label[0]/round.width*100}%;--blank-width:${label[2]/round.width*100}%">
+          <input aria-label="Blank ${i+1}" placeholder="${i+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(memo[i]||'')}">
         </div>`).join('')}
       </div></div>
     </form>
@@ -1409,33 +1401,15 @@ function anatomyVectorPractice(round,root=app){
     canvas.classList.toggle('anatomy-reference-shown',show);
     masks.forEach(mask=>mask.hidden=show);
     boxes.forEach(box=>box.hidden=show);
-    form.classList.toggle('anatomy-revealed',show);
   };
   const boxes=[...form.querySelectorAll('[data-vector-blank]')];
-  const editor=form.querySelector('#vector-active-answer');
-  const editorLabel=form.querySelector('#vector-active-label');
   const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const select=(i,focus=false)=>{
-    active=(i+boxes.length)%boxes.length;
-    editorLabel.textContent='Blank '+(active+1);
-    editor.value=memo[active]||'';
-    boxes.forEach((box,j)=>box.querySelector('button').setAttribute('aria-pressed',String(j===active)));
-    const checked=boxes[active].querySelector('input').getAttribute('aria-invalid');
-    if(checked===null)editor.removeAttribute('aria-invalid');
-    else editor.setAttribute('aria-invalid',checked);
-    if(focus)editor.focus({preventScroll:true});
-  };
   const update=(i,value)=>{
     memo[i]=value;
     const box=boxes[i],input=box.querySelector('input');
     if(input.value!==value)input.value=value;
-    box.querySelector('small').textContent=value;
     box.classList.remove('anatomy-right','anatomy-wrong');
     input.removeAttribute('aria-invalid');
-    if(i===active){
-      if(editor.value!==value)editor.value=value;
-      editor.removeAttribute('aria-invalid');
-    }
   };
   const score=()=>{
     let correct=0;
@@ -1446,21 +1420,16 @@ function anatomyVectorPractice(round,root=app){
       box.classList.toggle('anatomy-wrong',!hit);
       box.querySelector('input').setAttribute('aria-invalid',String(!hit));
     });
-    select(active);
     status.textContent=correct+' of '+boxes.length+' correct.';
   };
   boxes.forEach((box,i)=>{
     box.querySelector('input').addEventListener('input',event=>update(i,event.target.value));
-    box.querySelector('button').addEventListener('click',()=>select(i,true));
   });
-  form.querySelectorAll('[data-vector-step]').forEach(button=>button.addEventListener('click',()=>select(active+Number(button.dataset.vectorStep))));
-  editor.addEventListener('input',()=>update(active,editor.value));
   form.addEventListener('submit',event=>{event.preventDefault();score();});
   form.addEventListener('reset',event=>{
     event.preventDefault();
     showReference(false);
     boxes.forEach((_,i)=>update(i,''));
-    select(0);
     status.textContent='Answers cleared.';
   });
   root.querySelector('[data-vector-action="reveal"]').addEventListener('click',()=>{
@@ -1469,7 +1438,6 @@ function anatomyVectorPractice(round,root=app){
     showReference(true);
     status.textContent='Answers revealed.';
   });
-  select(0);
 }
 const anatomyVectorAnswers=new Map();
 
