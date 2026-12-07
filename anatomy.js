@@ -26,13 +26,75 @@ const ANATOMY_LABELS=[
 let anatomyAnswers={},anatomyRevealed=false;
 function normalizeAnatomy(value){return String(value).toLowerCase().trim().replace(/[-–]/g,' ').replace(/\s+/g,' ')}
 function anatomyCorrect(label,value){return [label.answer,...label.aliases].some(a=>normalizeAnatomy(a)===normalizeAnatomy(value))}
-function anatomyPractice(){app.innerHTML=heading('Anatomy: name each arrow.','Type the missing directional terms, body surfaces, and anatomical planes. Repeated terms are intentional.')+`<div class="toolbar"><button class="primary" onclick="checkAnatomy()">Check answers</button><button onclick="revealAnatomy()">Reveal answers</button><button onclick="resetAnatomy()">Try again</button><a class="button" href="/resources/anatomy-reference.jpeg" target="_blank" rel="noopener">Original reference ↗</a></div><p class="notice">The reference contains labeling errors. The bottom whole-body arrow means <b>inferior</b>; plantar means the sole of the foot. The three planes are sagittal, frontal (coronal), and transverse. Dorsal means the back of the hand or top of the foot when naming those surfaces.</p><p id="anatomy-status" role="status" aria-live="polite">21 blanks · Type directly into the boxes on the diagram. Synonyms and capitalization are accepted.</p><div class="anatomy-scroll" tabindex="0" aria-label="Anatomy diagram. Scroll sideways to reach all blanks on a small screen."><div class="anatomy-canvas"><img src="/resources/anatomy-reference.jpeg" alt="Front-facing anatomical figure with directional arrows, body surfaces, and three body planes. Each label is replaced by a numbered input."><span class="anatomy-mask" style="left:0;top:0;width:230px;height:55px"></span><span class="anatomy-mask" style="left:530px;top:293px;width:179px;height:35px"></span><span class="anatomy-mask" style="left:567px;top:473px;width:100px;height:35px"></span>${ANATOMY_LABELS.map(x=>{const [left,top,width,height]=x.box;return `<label class="anatomy-blank" style="left:${left}px;top:${top-200}px;width:${width}px;height:${height}px"><span>${x.id+1}</span><input id="anatomy-${x.id}" aria-label="Blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(anatomyAnswers[x.id]||'')}" oninput="editAnatomy(${x.id},this.value)" placeholder=""></label>`}).join('')}</div></div><p class="source">Terminology checked against <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology" target="_blank" rel="noopener">OpenStax: Anatomical Terminology ↗</a>. Illustration: user-supplied reference. The screenshot has mixed-language and duplicate plane labels, which are masked in this practice.</p>`}
+let anatomyActive=0;
+const anatomyBoxStyle=([left,top,width,height])=>`left:${left/709*100}%;top:${top/1000*100}%;width:${width/709*100}%;height:${height/1000*100}%`;
+
+function anatomyPractice(){
+  const masks=[[0,0,230,55],[530,293,179,35],[567,473,100,35]];
+  app.innerHTML=`<section class="anatomy-compact">
+    <div class="anatomy-toolbar">
+      <h1>Anatomy blanks</h1>
+      <div class="anatomy-actions">
+        <button class="primary" onclick="checkAnatomy()">Check answers</button>
+        <button onclick="revealAnatomy()">Reveal answers</button>
+        <button onclick="resetAnatomy()">Try again</button>
+        <details class="anatomy-reference"><summary>Reference</summary><div>
+          <p>The original illustration contains labeling errors. The bottom whole-body arrow means <b>inferior</b>. Plantar means the sole of the foot. The three planes are sagittal, frontal (coronal), and transverse. Dorsal describes the back of the hand or the top of the foot.</p>
+          <a href="/resources/anatomy-reference.jpeg" target="_blank" rel="noopener">Original reference ↗</a>
+          <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology" target="_blank" rel="noopener">OpenStax terminology ↗</a>
+        </div></details>
+      </div>
+    </div>
+    <p id="anatomy-status" role="status" aria-live="polite">21 blanks · Choose a box on the diagram. Synonyms are accepted.</p>
+    <div class="anatomy-phone-editor">
+      <button type="button" aria-label="Previous blank" onclick="pickAnatomyBlank(anatomyActive-1)">‹</button>
+      <label><span id="anatomy-active-label">Blank ${anatomyActive+1}</span>
+        <input id="anatomy-active-answer" autocomplete="off" autocapitalize="none" spellcheck="false"
+          value="${esc(anatomyAnswers[anatomyActive]||'')}" oninput="editAnatomy(anatomyActive,this.value)">
+      </label>
+      <button type="button" aria-label="Next blank" onclick="pickAnatomyBlank(anatomyActive+1)">›</button>
+    </div>
+    <div class="anatomy-fit">
+      <div class="anatomy-canvas"><img src="/resources/anatomy-reference.jpeg" alt="Front-facing anatomical figure with numbered blanks for directional arrows, body surfaces and three body planes.">
+      ${masks.map(box=>`<span class="anatomy-mask" style="${anatomyBoxStyle(box)}"></span>`).join('')}
+      ${ANATOMY_LABELS.map(x=>{
+        const [left,top,width,height]=x.box;
+        return `<div class="anatomy-blank" style="${anatomyBoxStyle([left,top-200,width,height])}">
+          <span aria-hidden="true">${x.id+1}</span>
+          <input id="anatomy-${x.id}" aria-label="Blank ${x.id+1}" autocomplete="off" autocapitalize="none"
+            spellcheck="false" value="${esc(anatomyAnswers[x.id]||'')}" oninput="editAnatomy(${x.id},this.value)">
+          <button type="button" class="anatomy-phone-blank" aria-label="Select blank ${x.id+1}"
+            aria-pressed="${x.id===anatomyActive}" onclick="pickAnatomyBlank(${x.id},true)">${x.id+1}<small>${esc(anatomyAnswers[x.id]||'')}</small></button>
+        </div>`;
+      }).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function pickAnatomyBlank(id,focus=false){
+  anatomyActive=(id+ANATOMY_LABELS.length)%ANATOMY_LABELS.length;
+  document.getElementById('anatomy-active-label').textContent='Blank '+(anatomyActive+1);
+  const editor=document.getElementById('anatomy-active-answer');
+  const diagramInput=document.getElementById('anatomy-'+anatomyActive);
+  editor.value=diagramInput.value;
+  editor.removeAttribute('aria-invalid');
+  if(diagramInput.hasAttribute('aria-invalid'))editor.setAttribute('aria-invalid',diagramInput.getAttribute('aria-invalid'));
+  document.querySelector('.anatomy-phone-blank[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+  diagramInput.nextElementSibling.setAttribute('aria-pressed','true');
+  if(focus)editor.focus({preventScroll:true});
+}
 function editAnatomy(id,value){
   if(!ANATOMY_LABELS[id])return;
   anatomyAnswers[id]=value;
   anatomyRevealed=false;
   const input=document.getElementById('anatomy-'+id);
   if(input.value!==value)input.value=value;
+  input.nextElementSibling.querySelector('small').textContent=value;
+  if(id===anatomyActive){
+    const editor=document.getElementById('anatomy-active-answer');
+    if(editor.value!==value)editor.value=value;
+    editor.removeAttribute('aria-invalid');
+  }
   input.removeAttribute('aria-invalid');
   input.removeAttribute('title');
   input.parentElement.classList.remove('anatomy-right','anatomy-wrong');
@@ -50,9 +112,10 @@ function checkAnatomy(){
     input.setAttribute('aria-invalid',String(!ok));
     input.title=ok?'Correct':answers[x.id]?'Try again':'Unanswered';
   }
+  pickAnatomyBlank(anatomyActive);
   document.getElementById('anatomy-status').textContent=anatomyRevealed
     ?'Answers revealed. Study the diagram, then choose Try again.'
     :`${correct} of ${labels.length} correct. Review the marked boxes on the diagram.`;
 }
 function revealAnatomy(){for(const x of ANATOMY_LABELS)anatomyAnswers[x.id]=x.answer;anatomyRevealed=true;anatomyPractice();checkAnatomy()}
-function resetAnatomy(){anatomyAnswers={};anatomyRevealed=false;anatomyPractice()}
+function resetAnatomy(){anatomyActive=0;anatomyAnswers={};anatomyRevealed=false;anatomyPractice()}

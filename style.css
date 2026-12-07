@@ -304,3 +304,43 @@ main > header { height: 42px; }
 @media (max-width: 700px) {
   .ecg-color-choice { grid-template-columns: auto minmax(0, 140px); align-items: center; }
 }
+
+body:has(.anatomy-compact) { min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(.anatomy-compact) main { width: 100%; flex: 1; display: flex; flex-direction: column; }
+body:has(.anatomy-compact) main > header, body:has(.anatomy-compact) footer { display: none; }
+body:has(.anatomy-compact) #app { flex: 1; display: flex; }
+.anatomy-compact { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+.anatomy-toolbar, .anatomy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.anatomy-toolbar { justify-content: space-between; }
+.anatomy-toolbar h1 { font-size: clamp(21px,3vw,29px); margin: 0; }
+.anatomy-actions button, .anatomy-reference summary { font-size: 13px; padding: 6px 10px; }
+.anatomy-reference { position: relative; }
+.anatomy-reference summary { cursor: pointer; }
+.anatomy-reference > div { position: absolute; z-index: 5; top: 100%; right: 0; width: min(300px, 78vw); background: white; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.anatomy-reference p { margin: 0 0 6px; }
+.anatomy-reference a { display: block; text-decoration: underline; }
+.anatomy-compact #anatomy-status { margin: 0; font-size: 13px; }
+.anatomy-fit { flex: 1; min-height: 220px; position: relative; container-type: size; display: grid; place-items: center; background: white; border: 1px solid var(--line); border-radius: 10px; }
+.anatomy-compact .anatomy-canvas { width: min(100%, 70.9cqh); height: auto; aspect-ratio: 709/1000; container-type: inline-size; }
+.anatomy-compact .anatomy-canvas > img { width: 100%; height: 153.6%; top: -20%; }
+.anatomy-compact .anatomy-blank > span { font-size: clamp(7px, 2cqw, 11px); }
+.anatomy-compact .anatomy-blank input { font-size: clamp(8px, 2.45cqw, 15px); }
+.anatomy-phone-editor, .anatomy-phone-blank { display: none; }
+@media (max-width: 600px), (max-height: 575px) {
+  .anatomy-phone-editor { display: flex; align-items: center; gap: 6px; }
+  .anatomy-phone-editor label { display: flex; align-items: center; gap: 6px; flex: 1; font-size: 12px; }
+  .anatomy-phone-editor label span { flex: none; }
+  .anatomy-phone-editor input { width: 100%; min-width: 0; height: 36px; padding: 4px 7px; font-size: 16px; }
+  .anatomy-phone-editor button { padding: 2px 12px; min-height: 36px; font-size: 20px; }
+  .anatomy-compact .anatomy-blank > span, .anatomy-compact .anatomy-blank input { display: none; }
+  .anatomy-phone-blank { position: absolute; inset: 0; width: 100%; padding: 0 2px; display: flex; align-items: center; gap: 2px; background: transparent; border-radius: 2px; font-size: clamp(7px,2.65cqw,13px); }
+  .anatomy-phone-blank small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .anatomy-phone-blank[aria-pressed=true] { outline: 2px solid #327dba; outline-offset: 0; }
+}
+
+@media (max-width:600px) {
+  .anatomy-toolbar { position: relative; }
+  .anatomy-reference { position: static; }
+  .anatomy-reference > div { right: 0; }
+  .anatomy-actions { gap: 4px; }
+}
