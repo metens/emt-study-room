@@ -344,3 +344,14 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
   .anatomy-reference > div { right: 0; }
   .anatomy-actions { gap: 4px; }
 }
+
+.ecg-side { min-width: 0; }
+.ecg-review-panel { margin-top: 10px; padding: 8px; background: white; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; max-height: max(120px, calc(100dvh - 460px)); overflow: auto; }
+.ecg-review-panel p { margin: 0 0 4px; }
+.ecg-review-panel p:last-child, .ecg-review-panel ul { margin: 0; }
+.ecg-review-panel ul { padding-left: 17px; }
+.ecg-review-panel li + li { margin-top: 4px; }
+@media (max-width: 700px) {
+  .ecg-side { display: contents; }
+  .ecg-review-panel { grid-column: 1 / -1; max-height: none; margin-top: 0; }
+}

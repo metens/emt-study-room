@@ -2,29 +2,32 @@
 const ECG_LIMB_IMAGE = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"34 0 432 720\" role=\"img\" aria-labelledby=\"title desc\">\n  <title id=\"title\">Anatomical position</title>\n  <desc id=\"desc\">A light-skinned adult figure facing forward with arms angled outward, palms forward, thumbs away from the body, and feet slightly apart.</desc>\n  <rect width=\"500\" height=\"720\" fill=\"#fff\"/>\n  <defs>\n    <path id=\"half\" d=\"M250 37\n      C230 37 219 51 219 72 L219 80\n      C213 77 213 85 217 96 Q219 101 223 101\n      Q225 110 229 116 L229 133\n      C229 146 215 151 202 157\n      C183 160 171 169 166 189\n      C162 204 165 216 163 228\n      L151 264 C148 274 141 282 136 294\n      C126 316 125 333 110 354\n      Q107 359 103 360 Q93 361 86 367\n      L74 376 Q70 380 75 382 Q79 384 91 377\n      Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413\n      L101 390 L92 418 Q90 424 95 425 Q99 426 101 419\n      L111 394 L105 417 Q104 423 109 423 Q112 422 114 416\n      L121 394 L119 409 Q118 415 123 415 Q126 414 128 408\n      L135 383 Q137 375 137 368\n      C151 346 172 318 178 296\n      Q182 279 190 259\n      C197 282 198 298 195 313 Q193 325 195 333\n      C188 352 185 375 183 400\n      C181 443 186 477 191 509\n      Q193 531 189 551 C180 581 184 604 192 645\n      Q195 658 194 670 Q192 677 192 682\n      C189 690 180 695 177 701 Q175 706 184 707\n      Q191 710 198 708 Q209 710 211 699\n      Q213 694 219 693 Q224 691 221 682\n      Q219 676 221 668 C224 652 229 627 232 608\n      Q236 585 232 566 C230 554 239 537 240 519\n      C240 486 248 459 248 426 L250 426 Z\"/>\n  </defs>\n  <g fill=\"#ecd0ad\">\n    <use href=\"#half\"/>\n    <use href=\"#half\" transform=\"translate(500 0) scale(-1 1)\"/>\n  </g>\n<g fill=\"#486550\" font-family=\"sans-serif\" font-size=\"19\"><text x=\"64\" y=\"32\">Patient RIGHT</text><text x=\"436\" y=\"32\" text-anchor=\"end\">Patient LEFT</text></g></svg>\n");
 const ECG_COLORS = {Red:'#c62232', Yellow:'#f2d43f', Green:'#22763c', Brown:'#80502d', Black:'#252a28', Violet:'#8645a2', White:'#fff'};
 const ECG_ELECTRODES = [
-  ['RA','limbs',78,302,'Red'], ['LA','limbs',282,302,'Yellow'],
-  ['RL','limbs',146,556,'Black'], ['LL','limbs',214,556,'Green'],
-  ['V1','chest',245,244,'Red'], ['V2','chest',295,244,'Yellow'],
-  ['V3','chest',340,277,'Green'], ['V4','chest',385,310,'Brown'],
-  ['V5','chest',455,310,'Black'], ['V6','chest',515,310,'Violet']
-].map(([id,view,x,y,color]) => ({id,view,x,y,color}));
+  ['RA','limbs',78,302,'Red','the patient’s right arm near the wrist'], ['LA','limbs',282,302,'Yellow','the patient’s left arm near the wrist'],
+  ['RL','limbs',146,556,'Black','the patient’s right leg just above the ankle'], ['LL','limbs',214,556,'Green','the patient’s left leg just above the ankle'],
+  ['V1','chest',245,244,'Red','the 4th intercostal space at the right sternal border'], ['V2','chest',295,244,'Yellow','the 4th intercostal space at the left sternal border'],
+  ['V3','chest',331,277,'Green','halfway between V2 and V4'], ['V4','chest',367,310,'Brown','the 5th intercostal space at the left midclavicular line'],
+  ['V5','chest',421,310,'Black','the left anterior axillary line, level with V4'], ['V6','chest',475,310,'Violet','the left midaxillary line, level with V4 and V5']
+].map(([id,view,x,y,color,landmark]) => ({id,view,x,y,color,landmark}));
 
 const ECG_CHEST_GUIDES = `<svg class="ecg-guides" viewBox="0 0 600 480" role="img"
   aria-label="Midsternal line, left midclavicular line, left anterior axillary line, left midaxillary line, V4–V6 level and intercostal spaces two through six">
   <g fill="none" stroke="#70505a" stroke-width="1.5" stroke-dasharray="5 4">
-    <path d="M270 94v257 M385 113v274 M455 176v211 M515 225v162 M310 310h226"/>
+    <path d="M270 94v257 M367 113v274 M421 176v211 M475 225v162 M330 310h154"/>
   </g>
   <g fill="#41282f" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="sans-serif" font-size="13" font-weight="600">
     <text x="270" y="88" text-anchor="middle">Midsternal line</text>
-    <text x="385" y="108" text-anchor="middle">Left midclavicular line</text>
-    <text x="455" y="170" text-anchor="middle">Left anterior axillary line</text>
-    <text x="515" y="219" text-anchor="middle">Left midaxillary line</text>
+    <text x="367" y="108" text-anchor="middle">Left midclavicular line</text>
+    <text x="421" y="170" text-anchor="middle">Left anterior axillary line</text>
+    <text x="475" y="219" text-anchor="middle">Left midaxillary line</text>
     <text x="307" y="325">V4–V6 level</text>
-    <text x="215" y="151" text-anchor="end">2nd ICS</text>
-    <text x="215" y="190" text-anchor="end">3rd ICS</text>
-    <text x="215" y="219" text-anchor="end">4th ICS</text>
-    <text x="215" y="260" text-anchor="end">5th ICS</text>
-    <text x="215" y="301" text-anchor="end">6th ICS</text>
+    <text x="215" y="167" text-anchor="end">2nd ICS</text>
+    <text x="215" y="209" text-anchor="end">3rd ICS</text>
+    <text x="215" y="252" text-anchor="end">4th ICS</text>
+    <text x="215" y="299" text-anchor="end">5th ICS</text>
+    <text x="215" y="339" text-anchor="end">6th ICS</text>
+    <text x="270" y="380" text-anchor="middle">Sternum</text>
+    <text x="270" y="420" text-anchor="middle">Front view · count the spaces between ribs.</text>
+    <text x="270" y="442" text-anchor="middle">Intercostal muscle spans the space between adjacent ribs.</text>
   </g>
 </svg>`;
 
@@ -72,6 +75,7 @@ function ecgPractice(){
   ecgInit();
   const focus=document.activeElement?.dataset.ecgFocus, s=ecgState;
   const placed=Object.keys(s.placed).length;
+  const wrongPositions=s.checked?ECG_ELECTRODES.filter(e=>!ecgPositionCorrect(e)):[];
   const wrongColors=s.checked?ECG_ELECTRODES.filter(e=>s.colors[e.id]!==e.color):[];
   app.innerHTML=`<section class="ecg-compact">
     <div class="ecg-toolbar"><h1>12-lead ECG placement</h1><div class="ecg-actions">
@@ -83,7 +87,7 @@ function ecgPractice(){
       <strong>${placed}/10 placed${s.checked?' · '+ECG_ELECTRODES.filter(ecgPositionCorrect).length+'/10 positions correct · '+(10-wrongColors.length)+'/10 colors correct':''}</strong></div>
     <div class="ecg-workspace">
       ${ecgDiagram('chest')}${ecgDiagram('limbs')}
-      <section class="ecg-palette"><h2>Electrode bank</h2><p>IEC colors · choose the color accent for chest leads.</p>
+      <div class="ecg-side"><section class="ecg-palette"><h2>Electrode bank</h2><p>IEC colors · choose the color accent for chest leads.</p>
         <div class="ecg-chips">${s.order.map(id=>{
           const selected=s.selected===id;
           return `<button class="ecg-chip ${selected?'picked':''}" style="${ecgTint(id)}"
@@ -95,8 +99,13 @@ function ecgPractice(){
             <option value="">Choose color</option>
             ${Object.keys(ECG_COLORS).map(color=>`<option ${s.colors[s.colorTarget]===color?'selected':''}>${color}</option>`).join('')}
           </select></label>`:''}
-        ${wrongColors.length?`<p class="ecg-color-feedback">Review colors for ${wrongColors.map(e=>e.id).join(', ')}.</p>`:''}
       </section>
+      ${s.checked?`<section class="ecg-review-panel" aria-label="Answer feedback">
+        <h2>Answer feedback</h2>
+        ${wrongColors.length?`<p>Review colors for ${wrongColors.map(e=>e.id).join(', ')}.</p><p>IEC key: ${wrongColors.map(e=>e.id+' '+e.color.toLowerCase()).join(' · ')}</p>`:''}
+        ${wrongPositions.length?`<ul>${wrongPositions.map(e=>`<li><strong>${e.id}</strong> ${s.placed[e.id]?'needs adjustment':'is unplaced'}. Correct placement: ${e.landmark}.</li>`).join('')}</ul>`:''}
+        ${!wrongColors.length&&!wrongPositions.length?'<p>All positions and colors are correct.</p>':''}
+      </section>`:''}</div>
     </div>
     <div class="ecg-links">
       <a href="https://www.cablesandsensors.com/pages/12-lead-ecg-placement-guide-with-illustrations" target="_blank" rel="noopener">Your placement guide ↗</a>
