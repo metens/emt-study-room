@@ -625,332 +625,287 @@ const ANATOMY_PDF_ROUNDS = [
  },
  {
   "title": "Abdominal quadrants and diaphragm",
-  "page": 2,
-  "width": 226,
-  "height": 350,
-  "asset": 4,
+  "width": 1100,
+  "height": 560,
+  "diagram": "/diagrams/abdominal-quadrants.svg",
+  "reference": "/diagrams/abdominal-quadrants-reference.svg",
+  "referenceSize": [
+   1100,
+   560
+  ],
   "labels": [
    [
-    181,
-    102,
-    43,
-    15,
+    279,
+    57,
+    157,
+    31,
+    [
+     "Right upper quadrant",
+     "RUQ"
+    ]
+   ],
+   [
+    664,
+    57,
+    157,
+    31,
+    [
+     "Left upper quadrant",
+     "LUQ"
+    ]
+   ],
+   [
+    279,
+    453,
+    157,
+    31,
+    [
+     "Right lower quadrant",
+     "RLQ"
+    ]
+   ],
+   [
+    664,
+    453,
+    157,
+    31,
+    [
+     "Left lower quadrant",
+     "LLQ"
+    ]
+   ],
+   [
+    44,
+    79,
+    200,
+    32,
+    [
+     "Diaphragm"
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Abdominal organs and quadrants",
+  "width": 1100,
+  "height": 560,
+  "diagram": "/diagrams/abdominal-organs.svg",
+  "reference": "/diagrams/abdominal-organs-reference.svg",
+  "referenceSize": [
+   1100,
+   560
+  ],
+  "labels": [
+   [
+    279,
+    57,
+    157,
+    31,
+    [
+     "Right upper quadrant",
+     "RUQ"
+    ]
+   ],
+   [
+    664,
+    57,
+    157,
+    31,
+    [
+     "Left upper quadrant",
+     "LUQ"
+    ]
+   ],
+   [
+    279,
+    453,
+    157,
+    31,
+    [
+     "Right lower quadrant",
+     "RLQ"
+    ]
+   ],
+   [
+    664,
+    453,
+    157,
+    31,
+    [
+     "Left lower quadrant",
+     "LLQ"
+    ]
+   ],
+   [
+    44,
+    79,
+    200,
+    32,
     [
      "Diaphragm"
     ]
    ],
    [
-    67,
-    228,
-    26,
-    13,
-    [
-     "Right upper quadrant",
-     "RUQ"
-    ]
-   ],
-   [
-    106,
-    228,
-    24,
-    13,
-    [
-     "Left upper quadrant",
-     "LUQ"
-    ]
-   ],
-   [
-    67,
-    244,
-    26,
-    13,
-    [
-     "Right lower quadrant",
-     "RLQ"
-    ]
-   ],
-   [
-    106,
-    244,
-    24,
-    13,
-    [
-     "Left lower quadrant",
-     "LLQ"
-    ]
-   ]
-  ],
-  "masks": []
- },
- {
-  "title": "Abdominal organs and quadrants",
-  "page": 2,
-  "width": 292,
-  "height": 351,
-  "asset": 5,
-  "labels": [
-   [
-    22,
-    165,
-    23,
-    11,
+    44,
+    125,
+    200,
+    32,
     [
      "Liver"
     ]
    ],
    [
-    22,
-    177,
-    48,
-    10,
+    44,
+    176,
+    200,
+    32,
     [
-     "Right kidney",
-     "kidney"
+     "Gallbladder",
+     "gall bladder"
     ]
    ],
    [
-    22,
-    188,
-    25,
-    10,
+    44,
+    227,
+    200,
+    32,
     [
-     "Colon"
+     "Right kidney"
     ]
    ],
    [
-    22,
-    199,
-    38,
-    11,
+    44,
+    302,
+    200,
+    32,
     [
-     "Pancreas"
+     "Colon",
+     "Large intestine",
+     "Ascending colon"
     ]
    ],
    [
-    22,
-    210,
-    45,
-    12,
+    44,
+    366,
+    200,
+    32,
     [
-     "Gallbladder"
+     "Appendix",
+     "Vermiform appendix"
     ]
    ],
    [
-    1,
-    224,
-    98,
-    13,
+    44,
+    417,
+    200,
+    32,
     [
-     "Right upper quadrant",
-     "RUQ"
+     "Right ureter",
+     "Ureter"
     ]
    ],
    [
-    1,
-    240,
-    98,
-    13,
+    44,
+    489,
+    200,
+    32,
     [
-     "Right lower quadrant",
-     "RLQ"
+     "Right iliac vessels",
+     "Right iliac artery and vein",
+     "Iliac vessels"
     ]
    ],
    [
-    22,
-    253,
-    50,
-    11,
-    [
-     "Right kidney",
-     "kidney"
-    ]
-   ],
-   [
-    22,
-    264,
-    25,
-    10,
-    [
-     "Colon"
-    ]
-   ],
-   [
-    22,
-    275,
-    59,
-    11,
-    [
-     "Small intestines",
-     "small intestine"
-    ]
-   ],
-   [
-    22,
-    286,
-    68,
-    20,
-    [
-     "Major artery and vein to the right leg",
-     "major artery and vein",
-     "right leg vessels"
-    ]
-   ],
-   [
-    22,
-    306,
-    27,
-    10,
-    [
-     "Ureter",
-     "right ureter"
-    ]
-   ],
-   [
-    22,
-    316,
-    37,
-    11,
-    [
-     "Appendix"
-    ]
-   ],
-   [
-    133,
-    338,
-    33,
-    11,
-    [
-     "Bladder",
-     "urinary bladder"
-    ]
-   ],
-   [
-    212,
-    154,
-    29,
-    11,
-    [
-     "Liver"
-    ]
-   ],
-   [
-    212,
-    166,
-    29,
-    11,
-    [
-     "Spleen"
-    ]
-   ],
-   [
-    212,
-    178,
-    53,
-    11,
-    [
-     "Left kidney",
-     "kidney"
-    ]
-   ],
-   [
-    212,
-    189,
-    42,
-    11,
+    856,
+    111,
+    200,
+    32,
     [
      "Stomach"
     ]
    ],
    [
-    212,
+    856,
+    158,
     200,
-    29,
-    11,
+    32,
     [
-     "Colon"
+     "Spleen"
     ]
    ],
    [
-    212,
-    211,
-    44,
-    11,
+    856,
+    206,
+    200,
+    32,
     [
      "Pancreas"
     ]
    ],
    [
-    192,
-    224,
-    98,
-    13,
+    856,
+    250,
+    200,
+    32,
     [
-     "Left upper quadrant",
-     "LUQ"
+     "Left kidney"
     ]
    ],
    [
-    192,
-    240,
-    98,
-    13,
+    856,
+    298,
+    200,
+    32,
     [
-     "Left lower quadrant",
-     "LLQ"
-    ]
-   ],
-   [
-    212,
-    253,
-    52,
-    11,
-    [
-     "Left kidney",
-     "kidney"
-    ]
-   ],
-   [
-    212,
-    264,
-    29,
-    10,
-    [
-     "Colon"
-    ]
-   ],
-   [
-    212,
-    275,
-    65,
-    11,
-    [
+     "Small intestine",
      "Small intestines",
-     "small intestine"
+     "Small bowel"
     ]
    ],
    [
-    212,
-    286,
-    71,
-    20,
+    856,
+    359,
+    200,
+    32,
     [
-     "Major artery and vein to the left leg",
-     "major artery and vein",
-     "left leg vessels"
+     "Colon",
+     "Large intestine",
+     "Descending colon",
+     "Sigmoid colon"
     ]
    ],
    [
-    212,
-    306,
-    28,
-    10,
+    856,
+    416,
+    200,
+    32,
     [
-     "Ureter",
-     "left ureter"
+     "Urinary bladder",
+     "Bladder"
+    ]
+   ],
+   [
+    856,
+    456,
+    200,
+    32,
+    [
+     "Left ureter",
+     "Ureter"
+    ]
+   ],
+   [
+    856,
+    489,
+    200,
+    32,
+    [
+     "Left iliac vessels",
+     "Left iliac artery and vein",
+     "Iliac vessels"
     ]
    ]
-  ],
-  "masks": []
+  ]
  }
 ];
 let anatomyPdfIndex = 0;
@@ -1005,10 +960,10 @@ function anatomyVectorPractice(round,root=app){
     <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Type in the boxes.</p>
     <form id="anatomy-vector-form">
       <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio:${round.width/round.height};aspect-ratio:${round.width}/${round.height}">
-        <img src="${diagram}" width="${round.width}" height="${round.height}" alt="${esc(round.title)} with numbered blanks">
+        <img src="${diagram}" width="${round.width}" height="${round.height}" alt="${esc(round.title)} with answer blanks">
         ${(round.masks||[]).map(box=>`<span class="anatomy-mask" aria-hidden="true" style="${boxStyle(box)}"></span>`).join('')}
-        ${round.labels.map((label,i)=>`<div class="anatomy-blank" data-vector-blank="${i}" style="${boxStyle(label)};--blank-left:${label[0]/round.width*100}%;--blank-width:${label[2]/round.width*100}%">
-          <input aria-label="Blank ${i+1}" placeholder="${i+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(memo[i]||'')}">
+        ${round.labels.map((label,i)=>`<div class="anatomy-blank" data-vector-blank="${i}" style="${boxStyle(label)}">
+          <input aria-label="Blank ${i+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(memo[i]||'')}">
         </div>`).join('')}
       </div></div>
     </form>
@@ -1027,7 +982,7 @@ function anatomyVectorPractice(round,root=app){
     image.width=w;
     image.height=h;
     image.src=show?reference:diagram;
-    image.alt=round.title+(show?' labeled reference':' with numbered blanks');
+    image.alt=round.title+(show?' labeled reference':' with answer blanks');
     canvas.classList.toggle('anatomy-reference-shown',show);
     masks.forEach(mask=>mask.hidden=show);
     boxes.forEach(box=>box.hidden=show);

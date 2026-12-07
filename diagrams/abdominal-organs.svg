@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" font-family="system-ui,sans-serif" role="img" aria-label="Anterior torso with an abdominal organ overlay and four quadrants">
+<defs>
+ <path id="half" d="M250 37       C230 37 219 51 219 72 L219 80       C213 77 213 85 217 96 Q219 101 223 101       Q225 110 229 116 L229 133       C229 146 215 151 202 157       C183 160 171 169 166 189       C162 204 165 216 163 228       L151 264 C148 274 141 282 136 294       C126 316 125 333 110 354       Q107 359 103 360 Q93 361 86 367       L74 376 Q70 380 75 382 Q79 384 91 377       Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413       L101 390 L92 418 Q90 424 95 425 Q99 426 101 419       L111 394 L105 417 Q104 423 109 423 Q112 422 114 416       L121 394 L119 409 Q118 415 123 415 Q126 414 128 408       L135 383 Q137 375 137 368       C151 346 172 318 178 296       Q182 279 190 259       C197 282 198 298 195 313 Q193 325 195 333       C188 352 185 375 183 400       C181 443 186 477 191 509       Q193 531 189 551 C180 581 184 604 192 645       Q195 658 194 670 Q192 677 192 682       C189 690 180 695 177 701 Q175 706 184 707       Q191 710 198 708 Q209 710 211 699       Q213 694 219 693 Q224 691 221 682       Q219 676 221 668 C224 652 229 627 232 608       Q236 585 232 566 C230 554 239 537 240 519       C240 486 248 459 248 426 L250 426"/>
+ <clipPath id="stage"><rect x="255" y="51" width="590" height="449" rx="10"/></clipPath>
+ <pattern id="posterior" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#fbdac6" stroke-width="1.2" opacity=".65"/></pattern>
+</defs>
+<rect width="1100" height="560" rx="14" fill="#fbf7f7"/>
+<g clip-path="url(#stage)" fill="#ecd0ad" stroke="#9a846c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(77.5 -226) scale(1.89)"><use href="#half"/><use href="#half" transform="translate(500 0) scale(-1 1)"/></g>
+</g>
+<g fill="#443642" font-size="17" font-weight="700" text-anchor="middle">
+ <text x="365" y="35">Patient RIGHT</text><text x="735" y="35">Patient LEFT</text>
+</g>
+<!-- Diaphragm and posterior urinary structures -->
+<path d="M431 144Q468 92 522 115Q536 119 550 127Q568 121 576 116Q632 90 670 146" fill="none" stroke="#a25765" stroke-width="7" stroke-linecap="round"/>
+<g fill="#a63c62" stroke="#732845" stroke-width="2">
+ <path id="right-kidney" d="M462 242C440 247 439 272 447 291C453 305 472 307 481 294C486 284 479 278 476 275C469 271 471 263 478 259C484 250 472 239 462 242Z"/>
+ <path id="left-kidney" d="M638 224C660 229 661 254 653 273C647 287 628 289 619 276C614 266 621 260 624 257C631 253 629 245 622 241C616 232 628 221 638 224Z"/>
+</g>
+<g fill="url(#posterior)"><use href="#right-kidney"/><use href="#left-kidney"/></g>
+<path d="M475 275Q480 322 482 371T532 446M624 257Q618 322 615 372T568 446" fill="none" stroke="#c39668" stroke-width="6"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M548 367V430Q512 451 484 487M548 430Q586 451 617 487" stroke="#a43e51" stroke-width="9"/>
+ <path d="M559 374V436Q527 451 494 488M559 436Q582 450 607 487" stroke="#5483ad" stroke-width="7"/>
+</g>
+<!-- Upper abdominal organs -->
+<path d="M638 173Q669 166 668 196Q667 226 640 233Q630 226 633 211Z" fill="#963b58" stroke="#692943" stroke-width="2"/>
+<path d="M566 127L580 127Q579 145 596 150C626 142 650 161 642 192Q632 221 601 230Q569 239 546 220Q532 210 514 219L507 207Q548 190 566 127Z" fill="#e68d95" stroke="#a94b65" stroke-width="2.3"/>
+<path d="M516 227Q545 211 563 218Q592 221 623 201Q625 214 606 225Q578 232 554 237Q543 247 520 249Z" fill="#e4a65e" stroke="#a96938" stroke-width="2"/>
+<path d="M436 158Q440 133 472 135Q507 132 531 145Q546 151 572 149Q592 150 593 165Q576 191 541 201Q517 206 506 223Q479 234 451 218Q429 199 436 158Z" fill="#925042" stroke="#65352e" stroke-width="2.5"/>
+<path d="M500 202Q488 204 484 223Q483 233 492 232Q503 224 505 205Z" fill="#6d8d4c" stroke="#486532" stroke-width="2"/>
+<!-- Intestines, with the colon framing the small bowel -->
+<path d="M464 293Q474 277 496 282Q531 269 556 283Q584 272 607 291Q635 284 645 315L643 361Q635 387 610 404Q588 420 556 417Q532 426 505 410Q478 412 467 389Q452 372 458 348Z" fill="#ed9b96" stroke="#b35868" stroke-width="2"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M497 298C474 310 526 320 521 329S480 332 484 352S526 370 519 380S486 381 497 395M540 300C571 298 563 318 540 329S567 349 559 360S529 379 541 398M593 302C620 317 583 323 586 337S624 346 607 361S573 380 583 399" stroke="#c66271" stroke-width="9"/>
+ <path d="M497 298C474 310 526 320 521 329S480 332 484 352S526 370 519 380S486 381 497 395M540 300C571 298 563 318 540 329S567 349 559 360S529 379 541 398M593 302C620 317 583 323 586 337S624 346 607 361S573 380 583 399" stroke="#f4b2aa" stroke-width="5"/>
+ <path d="M461 382Q444 379 447 356L455 298Q457 273 481 270Q516 279 552 272Q594 265 624 266Q650 267 653 295L649 361Q649 395 625 408Q607 418 585 411Q559 402 554 432" stroke="#79538e" stroke-width="25"/>
+ <path d="M461 382Q444 379 447 356L455 298Q457 273 481 270Q516 279 552 272Q594 265 624 266Q650 267 653 295L649 361Q649 395 625 408Q607 418 585 411Q559 402 554 432" stroke="#aa80bb" stroke-width="20" stroke-dasharray="12 6"/>
+ <path d="M462 381Q478 381 478 400" stroke="#79538e" stroke-width="8"/>
+</g>
+<path d="M525 448Q533 429 552 432Q572 428 578 448Q581 467 555 476Q531 471 525 448Z" fill="#cf8c70" stroke="#9a584c" stroke-width="2"/>
+<!-- Dashed lines meet at the umbilicus. -->
+<g fill="none" stroke="#585061" stroke-width="1.7" stroke-dasharray="7 5">
+ <path d="M550 66V487M318 287H782"/>
+</g>
+<circle cx="550" cy="287" r="3.2" fill="#585061"/>
+<g fill="none" stroke="#554454" stroke-width="1.4" stroke-linejoin="round">
+ <path d="M244 95H291L550 115"/><circle cx="550" cy="115" r="3" fill="#554454" stroke="none"/><path d="M244 141H291L466 160"/><circle cx="466" cy="160" r="3" fill="#554454" stroke="none"/><path d="M244 192H291L490 213"/><circle cx="490" cy="213" r="3" fill="#554454" stroke="none"/><path d="M244 243H291L463 264"/><circle cx="463" cy="264" r="3" fill="#554454" stroke="none"/><path d="M244 318H291L451 328"/><circle cx="451" cy="328" r="3" fill="#554454" stroke="none"/><path d="M244 382H291L476 390"/><circle cx="476" cy="390" r="3" fill="#554454" stroke="none"/><path d="M244 433H291L493 430"/><circle cx="493" cy="430" r="3" fill="#554454" stroke="none"/><path d="M244 505H291L491 487"/><circle cx="491" cy="487" r="3" fill="#554454" stroke="none"/>
+ <path d="M856 127H809L610 165"/><circle cx="610" cy="165" r="3" fill="#554454" stroke="none"/><path d="M856 174H809L650 205"/><circle cx="650" cy="205" r="3" fill="#554454" stroke="none"/><path d="M856 222H809L587 227"/><circle cx="587" cy="227" r="3" fill="#554454" stroke="none"/><path d="M856 266H809L637 245"/><circle cx="637" cy="245" r="3" fill="#554454" stroke="none"/><path d="M856 314H809L594 318"/><circle cx="594" cy="318" r="3" fill="#554454" stroke="none"/><path d="M856 375H809L646 382"/><circle cx="646" cy="382" r="3" fill="#554454" stroke="none"/><path d="M856 432H809L566 453"/><circle cx="566" cy="453" r="3" fill="#554454" stroke="none"/><path d="M856 472H809L608 431"/><circle cx="608" cy="431" r="3" fill="#554454" stroke="none"/><path d="M856 505H809L610 487"/><circle cx="610" cy="487" r="3" fill="#554454" stroke="none"/>
+</g>
+<text x="550" y="524" text-anchor="middle" font-size="14" fill="#564654">Anterior view · quadrant lines cross at the umbilicus.</text></svg>

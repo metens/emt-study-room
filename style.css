@@ -383,15 +383,8 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
   display: block; font-size: clamp(9px, 1.85cqw, 17px); font-weight: 600; text-align: center;
   padding: 0 3px; background: transparent;
 }
-.anatomy-inline .anatomy-blank input::placeholder { color: #69565d; opacity: 1; }
 .anatomy-inline:not(.anatomy-inline-handout) .anatomy-blank { min-width: min(24px, 7cqw); min-height: 15px; }
-.anatomy-inline .anatomy-blank:focus-within {
-  --focus-width: max(var(--blank-width), min(190px, 70cqw));
-  width: var(--focus-width) !important;
-  left: min(var(--blank-left), calc(100% - var(--focus-width))) !important;
-  min-height: 28px; z-index: 3;
-}
-.anatomy-inline .anatomy-blank input:focus { font-size: 16px; }
+.anatomy-inline .anatomy-blank:focus-within { z-index: 3; }
 .anatomy-inline .anatomy-reference-shown [hidden] { display: none; }
 @media (min-width: 1120px) {
   .anatomy-study { grid-template-columns: minmax(0, 1fr) minmax(0, 400px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 12px; }
