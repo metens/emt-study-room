@@ -1,6 +1,6 @@
 'use strict';
 const ECG_LIMB_IMAGE = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"34 0 432 720\" role=\"img\" aria-labelledby=\"title desc\">\n  <title id=\"title\">Anatomical position</title>\n  <desc id=\"desc\">A light-skinned adult figure facing forward with arms angled outward, palms forward, thumbs away from the body, and feet slightly apart.</desc>\n  <rect width=\"500\" height=\"720\" fill=\"#fff\"/>\n  <defs>\n    <path id=\"half\" d=\"M250 37\n      C230 37 219 51 219 72 L219 80\n      C213 77 213 85 217 96 Q219 101 223 101\n      Q225 110 229 116 L229 133\n      C229 146 215 151 202 157\n      C183 160 171 169 166 189\n      C162 204 165 216 163 228\n      L151 264 C148 274 141 282 136 294\n      C126 316 125 333 110 354\n      Q107 359 103 360 Q93 361 86 367\n      L74 376 Q70 380 75 382 Q79 384 91 377\n      Q94 375 92 382 L81 408 Q78 415 82 417 Q86 419 89 413\n      L101 390 L92 418 Q90 424 95 425 Q99 426 101 419\n      L111 394 L105 417 Q104 423 109 423 Q112 422 114 416\n      L121 394 L119 409 Q118 415 123 415 Q126 414 128 408\n      L135 383 Q137 375 137 368\n      C151 346 172 318 178 296\n      Q182 279 190 259\n      C197 282 198 298 195 313 Q193 325 195 333\n      C188 352 185 375 183 400\n      C181 443 186 477 191 509\n      Q193 531 189 551 C180 581 184 604 192 645\n      Q195 658 194 670 Q192 677 192 682\n      C189 690 180 695 177 701 Q175 706 184 707\n      Q191 710 198 708 Q209 710 211 699\n      Q213 694 219 693 Q224 691 221 682\n      Q219 676 221 668 C224 652 229 627 232 608\n      Q236 585 232 566 C230 554 239 537 240 519\n      C240 486 248 459 248 426 L250 426 Z\"/>\n  </defs>\n  <g fill=\"#ecd0ad\">\n    <use href=\"#half\"/>\n    <use href=\"#half\" transform=\"translate(500 0) scale(-1 1)\"/>\n  </g>\n<g fill=\"#486550\" font-family=\"sans-serif\" font-size=\"19\"><text x=\"64\" y=\"32\">Patient RIGHT</text><text x=\"436\" y=\"32\" text-anchor=\"end\">Patient LEFT</text></g></svg>\n");
-const ECG_COLORS = {Red:'#c62232', Yellow:'#f2d43f', Green:'#22763c', Brown:'#80502d', Black:'#252a28', Violet:'#8645a2'};
+const ECG_COLORS = {Red:'#c62232', Yellow:'#f2d43f', Green:'#22763c', Brown:'#80502d', Black:'#252a28', Violet:'#8645a2', White:'#fff'};
 const ECG_ELECTRODES = [
   ['RA','limbs',78,302,'Red'], ['LA','limbs',282,302,'Yellow'],
   ['RL','limbs',146,556,'Black'], ['LL','limbs',214,556,'Green'],
@@ -39,7 +39,7 @@ function ecgTint(id){
   const color=ecgState.colors[id];
   const chest=ECG_ELECTRODES.find(e=>e.id===id).view==='chest';
   const ring=color&&chest?'box-shadow:inset 0 0 0 2px white;':'';
-  return `background:${ECG_COLORS[color]||'#fff'};color:${!color||color==='Yellow'?'#241719':'#fff'};${ring}`;
+  return `background:${ECG_COLORS[color]||'#fff'};color:${!color||color==='Yellow'||color==='White'?'#241719':'#fff'};${ring}`;
 }
 function changeEcgColor(id,color){
   if(!ECG_ELECTRODES.some(e=>e.id===id)||!Object.hasOwn(ECG_COLORS,color)&&color!=='')return;
