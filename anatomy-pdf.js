@@ -944,7 +944,6 @@ function anatomyVectorPractice(round,root=app){
     round={...round,...wide,labels:round.labels.map((label,i)=>[...positions[i],label[4]])};
   }
   const diagram=round.diagram||'/diagrams/anatomy-pdf-round-'+round.asset+'.jpg';
-  const reference=round.reference||(round.asset?diagram:'');
   const boxStyle=([x,y,w,h])=>`left:${x/round.width*100}%;top:${y/round.height*100}%;width:${w/round.width*100}%;height:${h/round.height*100}%`;
   const memo=anatomyVectorAnswers.get(key)||[];
   anatomyVectorAnswers.set(key,memo);
@@ -971,22 +970,6 @@ function anatomyVectorPractice(round,root=app){
 
   const form=root.querySelector('#anatomy-vector-form');
   const status=root.querySelector('#anatomy-status');
-  const canvas=form.querySelector('.anatomy-vector-canvas');
-  const image=canvas.querySelector('img');
-  const masks=[...canvas.querySelectorAll('.anatomy-mask')];
-  const showReference=show=>{
-    if(!reference)return;
-    const [w,h]=show?(round.referenceSize||[round.width,round.height]):[round.width,round.height];
-    canvas.style.setProperty('--diagram-ratio',w/h);
-    canvas.style.aspectRatio=w+'/'+h;
-    image.width=w;
-    image.height=h;
-    image.src=show?reference:diagram;
-    image.alt=round.title+(show?' labeled reference':' with answer blanks');
-    canvas.classList.toggle('anatomy-reference-shown',show);
-    masks.forEach(mask=>mask.hidden=show);
-    boxes.forEach(box=>box.hidden=show);
-  };
   const boxes=[...form.querySelectorAll('[data-vector-blank]')];
   const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const update=(i,value)=>{
@@ -995,6 +978,7 @@ function anatomyVectorPractice(round,root=app){
     if(input.value!==value)input.value=value;
     box.classList.remove('anatomy-right','anatomy-wrong');
     input.removeAttribute('aria-invalid');
+    input.removeAttribute('title');
   };
   const score=()=>{
     let correct=0;
@@ -1013,14 +997,16 @@ function anatomyVectorPractice(round,root=app){
   form.addEventListener('submit',event=>{event.preventDefault();score();});
   form.addEventListener('reset',event=>{
     event.preventDefault();
-    showReference(false);
     boxes.forEach((_,i)=>update(i,''));
     status.textContent='Answers cleared.';
   });
   root.querySelector('[data-vector-action="reveal"]').addEventListener('click',()=>{
-    round.labels.forEach((label,i)=>update(i,label[4][0]));
+    round.labels.forEach((label,i)=>{
+      const answer=label[4][0];
+      update(i,answer);
+      boxes[i].querySelector('input').title=answer;
+    });
     score();
-    showReference(true);
     status.textContent='Answers revealed.';
   });
 }
