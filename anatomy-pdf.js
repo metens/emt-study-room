@@ -499,121 +499,67 @@ const ANATOMY_PDF_ROUNDS = [
   "reference": "/diagrams/Body_Regions_Reference.svg"
  },
  {
-  "title": "Midline, direction, and laterality",
-  "page": 2,
-  "width": 425,
-  "height": 637,
-  "asset": 3,
+  "title": "Midline and laterality with Lim",
+  "width": 860,
+  "height": 798,
+  "diagram": "/diagrams/lim-laterality.svg",
+  "reference": "/diagrams/lim-laterality-reference.svg",
   "labels": [
    [
-    68,
-    3,
-    77,
-    18,
+    146,
+    69,
+    156,
+    34,
     [
-     "Midline"
+     "Midline",
+     "body midline"
     ]
    ],
    [
-    252,
-    3,
-    140,
-    18,
+    469,
+    121,
+    104,
+    33,
     [
-     "Medial and lateral",
-     "medial lateral",
-     "medial & lateral"
+     "Medial"
     ]
    ],
    [
-    67,
-    216,
-    78,
-    19,
+    715,
+    236,
+    104,
+    33,
+    [
+     "Lateral"
+    ]
+   ],
+   [
+    146,
+    319,
+    156,
+    34,
     [
      "Bilateral"
     ]
    ],
    [
-    276,
-    216,
-    97,
-    19,
+    574,
+    319,
+    156,
+    34,
     [
      "Unilateral"
     ]
    ],
    [
-    44,
-    428,
-    125,
-    19,
+    346,
+    569,
+    168,
+    34,
     [
      "Midaxillary line",
-     "mid-axillary line"
+     "mid axillary line"
     ]
-   ]
-  ],
-  "masks": [
-   [
-    13,
-    186,
-    186,
-    17
-   ],
-   [
-    225,
-    74,
-    37,
-    17
-   ],
-   [
-    368,
-    74,
-    40,
-    17
-   ],
-   [
-    222,
-    111,
-    43,
-    17
-   ],
-   [
-    366,
-    111,
-    43,
-    17
-   ],
-   [
-    267,
-    181,
-    117,
-    24
-   ],
-   [
-    24,
-    400,
-    166,
-    17
-   ],
-   [
-    251,
-    400,
-    141,
-    17
-   ],
-   [
-    28,
-    598,
-    156,
-    30
-   ],
-   [
-    218,
-    429,
-    202,
-    201
    ]
   ]
  },
