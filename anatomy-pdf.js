@@ -112,12 +112,12 @@ const ANATOMY_PDF_ROUNDS = [
  },
  {
   "width": 1280,
-  "height": 805,
+  "height": 705,
   "diagram": "/diagrams/anatomy-directions.svg",
   "labels": [
    [
     108,
-    153,
+    53,
     147,
     36,
     [
@@ -127,7 +127,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     604,
-    249,
+    149,
     177,
     36,
     [
@@ -137,7 +137,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     604,
-    318,
+    218,
     177,
     36,
     [
@@ -146,7 +146,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     604,
-    385,
+    285,
     177,
     36,
     [
@@ -155,7 +155,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     65,
-    278,
+    178,
     149,
     36,
     [
@@ -164,7 +164,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     43,
-    405,
+    305,
     149,
     36,
     [
@@ -173,7 +173,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     533,
-    669,
+    569,
     158,
     36,
     [
@@ -185,7 +185,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     830,
-    136,
+    36,
     140,
     36,
     [
@@ -195,7 +195,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     1093,
-    136,
+    36,
     134,
     36,
     [
@@ -205,7 +205,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     825,
-    231,
+    131,
     144,
     36,
     [
@@ -215,7 +215,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     818,
-    622,
+    522,
     144,
     36,
     [
@@ -225,7 +225,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     817,
-    420,
+    320,
     147,
     36,
     [
@@ -238,12 +238,12 @@ const ANATOMY_PDF_ROUNDS = [
  },
  {
   "width": 1160,
-  "height": 690,
+  "height": 611,
   "diagram": "/diagrams/anatomy-planes.svg",
   "labels": [
    [
     103,
-    610,
+    531,
     174,
     36,
     [
@@ -255,7 +255,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     493,
-    610,
+    531,
     174,
     36,
     [
@@ -267,7 +267,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     883,
-    610,
+    531,
     174,
     36,
     [
@@ -284,12 +284,12 @@ const ANATOMY_PDF_ROUNDS = [
  },
  {
   "width": 826,
-  "height": 658,
+  "height": 585,
   "diagram": "/diagrams/anatomy-regions.svg",
   "labels": [
    [
     110,
-    94,
+    21,
     100,
     30,
     [
@@ -299,7 +299,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    133,
+    60,
     100,
     30,
     [
@@ -308,7 +308,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    185,
+    112,
     100,
     30,
     [
@@ -317,7 +317,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    231,
+    158,
     100,
     30,
     [
@@ -327,7 +327,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    276,
+    203,
     100,
     30,
     [
@@ -336,7 +336,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    321,
+    248,
     100,
     30,
     [
@@ -345,7 +345,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    366,
+    293,
     100,
     30,
     [
@@ -354,7 +354,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     110,
-    411,
+    338,
     100,
     30,
     [
@@ -363,7 +363,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    86,
+    13,
     95,
     30,
     [
@@ -373,7 +373,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    122,
+    49,
     95,
     30,
     [
@@ -382,7 +382,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    196,
+    123,
     95,
     30,
     [
@@ -392,7 +392,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    262,
+    189,
     95,
     30,
     [
@@ -402,7 +402,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    322,
+    249,
     95,
     30,
     [
@@ -411,7 +411,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    409,
+    336,
     95,
     30,
     [
@@ -420,7 +420,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    455,
+    382,
     95,
     30,
     [
@@ -429,7 +429,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    506,
+    433,
     95,
     30,
     [
@@ -439,7 +439,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    562,
+    489,
     95,
     30,
     [
@@ -448,7 +448,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     615,
-    598,
+    525,
     95,
     30,
     [
@@ -457,7 +457,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     57,
-    301.5,
+    228.5,
     24,
     30,
     [
@@ -467,7 +467,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     747,
-    106.5,
+    33.5,
     24,
     30,
     [
@@ -476,7 +476,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     747,
-    256.5,
+    183.5,
     24,
     30,
     [
@@ -486,7 +486,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     747,
-    497.5,
+    424.5,
     24,
     30,
     [
@@ -499,15 +499,15 @@ const ANATOMY_PDF_ROUNDS = [
   "reference": "/diagrams/Body_Regions_Reference.svg"
  },
  {
-  "title": "Midline and laterality with Lim",
+  "title": "Midline and laterality",
   "width": 860,
-  "height": 798,
-  "diagram": "/diagrams/lim-laterality.svg",
-  "reference": "/diagrams/lim-laterality-reference.svg",
+  "height": 734,
+  "diagram": "/diagrams/midline-laterality.svg",
+  "reference": "/diagrams/midline-laterality-reference.svg",
   "labels": [
    [
     146,
-    69,
+    5,
     156,
     34,
     [
@@ -517,7 +517,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     469,
-    121,
+    57,
     104,
     33,
     [
@@ -526,7 +526,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     715,
-    236,
+    172,
     104,
     33,
     [
@@ -535,7 +535,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     146,
-    319,
+    255,
     156,
     34,
     [
@@ -544,7 +544,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     574,
-    319,
+    255,
     156,
     34,
     [
@@ -553,7 +553,7 @@ const ANATOMY_PDF_ROUNDS = [
    ],
    [
     346,
-    569,
+    505,
     168,
     34,
     [
@@ -1309,7 +1309,7 @@ function anatomyVectorPractice(round,root=app){
         <a class="outline anatomy-study-reference" href="${reference||'#'}" ${reference?'target="_blank" rel="noopener"':'hidden'}>Labeled reference ↗</a>
       </div>
     </div>
-    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Choose a box on the diagram.</p>
+    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Choose a box.</p>
     <form id="anatomy-vector-form">
       <div class="anatomy-phone-editor">
         <button type="button" aria-label="Previous blank" data-vector-step="-1">‹</button>

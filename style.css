@@ -396,3 +396,34 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
   .anatomy-study .anatomy-actions { gap: 4px; }
   .anatomy-study .anatomy-actions button, .anatomy-study .anatomy-study-reference { padding: 5px 7px; font-size: 11px; }
 }
+
+/* Keep controls compact so the diagram takes the remaining viewport. */
+.anatomy-study { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); }
+.anatomy-study-round, .anatomy-study-round > .anatomy-vector, .anatomy-study #anatomy-vector-form { display: contents; }
+.anatomy-study .anatomy-toolbar { display: block; }
+.anatomy-study .anatomy-toolbar h1 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.anatomy-study .anatomy-study-picker select { width: min(308px, 100%); }
+.anatomy-study .anatomy-study-reference { padding: 5px 8px; }
+.anatomy-study .anatomy-fit { min-width: 0; border: 0; background: transparent; }
+.anatomy-study .anatomy-phone-editor { grid-row: 3; }
+.anatomy-study #anatomy-status { grid-row: 2; justify-self: end; align-self: center; }
+.anatomy-study .anatomy-toolbar { grid-row: 2; grid-column: 1; }
+.anatomy-study #anatomy-status { grid-column: 1; }
+@media (min-width: 840px) {
+  .anatomy-study { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); }
+  .anatomy-study .anatomy-toolbar { grid-row: 1; grid-column: 2; align-self: center; }
+  .anatomy-study .anatomy-phone-editor { grid-row: 2; grid-column: 1; }
+  .anatomy-study #anatomy-status { grid-row: 2; grid-column: 2; }
+  .anatomy-study .anatomy-fit { grid-column: 1 / -1; }
+}
+@media (max-width: 839px) {
+  .anatomy-study { grid-template-rows: auto auto auto auto minmax(0, 1fr); gap: 4px; }
+  .anatomy-study #anatomy-status { grid-row: 3; justify-self: start; }
+  .anatomy-study .anatomy-phone-editor { grid-row: 4; }
+}
+
+.anatomy-study-picker { grid-row: 1; grid-column: 1; }
+@media (min-width:840px) { .anatomy-study .anatomy-fit { grid-row: 3; } }
+@media (max-width:839px) { .anatomy-study .anatomy-fit { grid-row: 5; } }
