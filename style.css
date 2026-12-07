@@ -373,8 +373,8 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
 .anatomy-inline .anatomy-toolbar h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: -.03em; line-height: 1.12; }
 .anatomy-study .anatomy-toolbar h1 { grid-column: 1; grid-row: 1; align-self: center; }
 .anatomy-study .anatomy-actions { grid-column: 1; grid-row: 2; justify-content: center; gap: 6px; }
-.anatomy-study-picker { grid-column: 1; grid-row: 3; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
-.anatomy-study-picker label { flex: none; font-size: 13px; font-weight: 700; }
+.anatomy-study-picker { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
+.anatomy-study-picker label { flex: none; font-size: 12px; line-height: 1.1; font-weight: 700; }
 .anatomy-study-picker select { min-width: 0; width: min(330px, 100%); padding: 6px 8px; }
 .anatomy-study #anatomy-status { grid-column: 1 / -1; grid-row: 4; justify-self: start; align-self: start; z-index: 1; pointer-events: none; }
 .anatomy-study .anatomy-fit { grid-column: 1 / -1; grid-row: 4; min-height: 0; min-width: 0; border: 0; background: transparent; margin-top: 23px; }
