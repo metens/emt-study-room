@@ -280,7 +280,11 @@ const ANATOMY_PDF_ROUNDS = [
    ]
   ],
   "title": "Anatomical planes",
-  "reference": "/diagrams/Anatomical_Planes_Reference.svg"
+  "reference": "/diagrams/Anatomical_Planes_Reference.svg",
+  "referenceSize": [
+   1160,
+   690
+  ]
  },
  {
   "width": 826,
@@ -496,7 +500,11 @@ const ANATOMY_PDF_ROUNDS = [
    ]
   ],
   "title": "Body regions",
-  "reference": "/diagrams/Body_Regions_Reference.svg"
+  "reference": "/diagrams/Body_Regions_Reference.svg",
+  "referenceSize": [
+   826,
+   658
+  ]
  },
  {
   "title": "Midline and laterality",
@@ -561,7 +569,59 @@ const ANATOMY_PDF_ROUNDS = [
      "mid axillary line"
     ]
    ]
-  ]
+  ],
+  "referenceSize": [
+   860,
+   798
+  ],
+  "wide": {
+   "width": 1250,
+   "height": 510,
+   "diagram": "/diagrams/midline-laterality-wide.svg",
+   "reference": "/diagrams/midline-laterality-reference-wide.svg",
+   "referenceSize": [
+    1250,
+    510
+   ],
+   "positions": [
+    [
+     128,
+     17,
+     164,
+     35
+    ],
+    [
+     454,
+     66,
+     108,
+     34
+    ],
+    [
+     702,
+     181,
+     112,
+     35
+    ],
+    [
+     124,
+     266,
+     172,
+     35
+    ],
+    [
+     552,
+     266,
+     172,
+     35
+    ],
+    [
+     995,
+     33,
+     170,
+     36
+    ]
+   ]
+  }
  },
  {
   "title": "Abdominal quadrants and diaphragm",
@@ -1293,11 +1353,16 @@ function anatomyDirectionsPractice(){
 
 function anatomyVectorPractice(round,root=app){
   const fromAnatomy=root===app;
+  const key=round.diagram||round.asset;
+  if(round.wide&&anatomyWideLayout.matches){
+    const {positions,...wide}=round.wide;
+    round={...round,...wide,labels:round.labels.map((label,i)=>[...positions[i],label[4]])};
+  }
   const diagram=round.diagram||'/diagrams/anatomy-pdf-round-'+round.asset+'.jpg';
   const reference=round.reference||(round.asset?diagram:'');
   const boxStyle=([x,y,w,h])=>`left:${x/round.width*100}%;top:${y/round.height*100}%;width:${w/round.width*100}%;height:${h/round.height*100}%`;
-  const memo=anatomyVectorAnswers.get(diagram)||[];
-  anatomyVectorAnswers.set(diagram,memo);
+  const memo=anatomyVectorAnswers.get(key)||[];
+  anatomyVectorAnswers.set(key,memo);
   let active=0;
   root.innerHTML=`<section class="anatomy-compact anatomy-vector">
     <div class="anatomy-toolbar"><h1>${esc(round.title)}</h1>
@@ -1306,7 +1371,6 @@ function anatomyVectorPractice(round,root=app){
         <button type="submit" form="anatomy-vector-form" class="primary">Check answers</button>
         <button type="button" data-vector-action="reveal">Reveal answers</button>
         <button type="reset" form="anatomy-vector-form">Try again</button>
-        <a class="outline anatomy-study-reference" href="${reference||'#'}" ${reference?'target="_blank" rel="noopener"':'hidden'}>Labeled reference ↗</a>
       </div>
     </div>
     <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Choose a box.</p>
@@ -1330,6 +1394,23 @@ function anatomyVectorPractice(round,root=app){
 
   const form=root.querySelector('#anatomy-vector-form');
   const status=root.querySelector('#anatomy-status');
+  const canvas=form.querySelector('.anatomy-vector-canvas');
+  const image=canvas.querySelector('img');
+  const masks=[...canvas.querySelectorAll('.anatomy-mask')];
+  const showReference=show=>{
+    if(!reference)return;
+    const [w,h]=show?(round.referenceSize||[round.width,round.height]):[round.width,round.height];
+    canvas.style.setProperty('--diagram-ratio',w/h);
+    canvas.style.aspectRatio=w+'/'+h;
+    image.width=w;
+    image.height=h;
+    image.src=show?reference:diagram;
+    image.alt=round.title+(show?' labeled reference':' with numbered blanks');
+    canvas.classList.toggle('anatomy-reference-shown',show);
+    masks.forEach(mask=>mask.hidden=show);
+    boxes.forEach(box=>box.hidden=show);
+    form.classList.toggle('anatomy-revealed',show);
+  };
   const boxes=[...form.querySelectorAll('[data-vector-blank]')];
   const editor=form.querySelector('#vector-active-answer');
   const editorLabel=form.querySelector('#vector-active-label');
@@ -1377,6 +1458,7 @@ function anatomyVectorPractice(round,root=app){
   form.addEventListener('submit',event=>{event.preventDefault();score();});
   form.addEventListener('reset',event=>{
     event.preventDefault();
+    showReference(false);
     boxes.forEach((_,i)=>update(i,''));
     select(0);
     status.textContent='Answers cleared.';
@@ -1384,8 +1466,14 @@ function anatomyVectorPractice(round,root=app){
   root.querySelector('[data-vector-action="reveal"]').addEventListener('click',()=>{
     round.labels.forEach((label,i)=>update(i,label[4][0]));
     score();
+    showReference(true);
     status.textContent='Answers revealed.';
   });
   select(0);
 }
 const anatomyVectorAnswers=new Map();
+
+const anatomyWideLayout=matchMedia('(min-width:840px)');
+anatomyWideLayout.addEventListener('change',()=>{
+  if(app.querySelector('.anatomy-study')&&ANATOMY_PDF_ROUNDS[anatomyPdfIndex].wide)anatomyPdfPractice();
+});

@@ -427,3 +427,16 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
 .anatomy-study-picker { grid-row: 1; grid-column: 1; }
 @media (min-width:840px) { .anatomy-study .anatomy-fit { grid-row: 3; } }
 @media (max-width:839px) { .anatomy-study .anatomy-fit { grid-row: 5; } }
+
+.anatomy-reference-shown [hidden] { display: none; }
+.anatomy-revealed .anatomy-phone-editor { visibility: hidden; }
+.anatomy-study .anatomy-phone-blank { font-size: clamp(9px, 2.7cqw, 19px); font-weight: 700; }
+@media (min-width: 840px) {
+  .anatomy-study { grid-template-columns: minmax(166px, 220px) minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); column-gap: 10px; }
+  .anatomy-study .anatomy-study-picker { grid-column: 1 / 3; }
+  .anatomy-study .anatomy-toolbar { grid-column: 3; }
+  .anatomy-study #anatomy-status { grid-column: 1; grid-row: 2; justify-self: start; }
+  .anatomy-study .anatomy-phone-editor { grid-column: 1; grid-row: 3; align-self: start; flex-wrap: wrap; }
+  .anatomy-study .anatomy-phone-editor label { flex: 0 0 100%; order: -1; align-items: stretch; flex-direction: column; }
+  .anatomy-study .anatomy-fit { grid-column: 2 / 4; grid-row: 2 / 4; }
+}
