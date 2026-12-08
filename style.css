@@ -1145,3 +1145,26 @@ body:has(.history-study) main > header, body:has(.history-study) footer { displa
   .history-workspace { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
   .history-study .mnemonic-sections { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+.history-detail h2 { margin: 0 0 6px; font-size: clamp(17px, 2.4vw, 25px); }
+.history-detail-question { font-weight: 700; }
+@media (max-width: 650px), (max-height: 560px) {
+  body:has(.history-study) main { padding-inline: 8px; }
+  .history-heading h1 { font-size: clamp(19px, 5vw, 24px); }
+  .history-heading select { font-size: 16px; }
+  .history-study .mnemonic-status { font-size: 12px; }
+  .history-study .mnemonic-section { padding: 3px; }
+  .history-study .mnemonic-target { font-size: 13px; }
+  .history-phone-bank .history-selected-question {
+    padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+    background: #fff; font-size: 15px; line-height: 1.28;
+  }
+  .history-study .history-why { min-height: 30px; }
+  .history-explaining :is(.history-controls,.mnemonic-status,.history-workspace) { display: none; }
+  .history-study .history-detail {
+    position: static; flex: 1; inset: auto; box-shadow: none;
+    padding: clamp(8px, 3vw, 16px); font-size: 16px; line-height: 1.35;
+  }
+  .history-study .history-detail p { margin: 0 0 7px; }
+  .history-study .history-detail button { min-height: 36px; font-size: 14px; }
+}

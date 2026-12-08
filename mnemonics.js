@@ -29,7 +29,7 @@ function historyPractice() {
   const ordered = s.order.map(id => activity.steps.find(step => step[0] === id));
   const selected = ordered.find(step => step[0] === s.selected);
   const detail = activity.steps.find(step => step[0] === s.detail);
-  app.innerHTML = `<section class="history-study">
+  app.innerHTML = `<section class="history-study${detail ? ' history-explaining' : ''}">
     <div class="history-heading">
       <h1>${activity.name} practice</h1>
       <label for="history-mode">Choose a practice
@@ -61,7 +61,7 @@ function historyPractice() {
           ${ordered.filter(step => !used.includes(step[0])).map(([id,,,prompt]) =>
             `<option value="${id}" ${s.selected === id ? 'selected' : ''}>${esc(prompt)}</option>`).join('')}
         </select>
-        ${selected ? `<p>${esc(selected[3])}</p>` : ''}
+        ${selected ? `<p class="history-selected-question">${esc(selected[3])}</p>` : ''}
       </div>
       <section class="mnemonic-sections" aria-label="${activity.name} answer sections">
         ${activity.steps.map(([id, letter, category]) => {
@@ -73,20 +73,26 @@ function historyPractice() {
               <span class="mnemonic-letter">${letter}</span><span><b>${esc(category)}</b>
               <span class="mnemonic-answer">${placed ? esc(placed[3]) : 'Place a question here'}</span></span>
             </button>
-            ${s.checked && right ? `<button type="button" class="history-why" onclick="showHistoryDetail('${id}')">Why?</button>` : ''}
+            ${s.checked && right ? `<button type="button" class="history-why" id="history-why-${id}" onclick="showHistoryDetail('${id}')">Why?</button>` : ''}
           </article>`;
         }).join('')}
       </section>
     </div>
-    ${detail ? `<div class="history-detail" role="status"><strong>${esc(detail[2])}</strong>
-      <p>${esc(detail[3])} ${esc(detail[4])}</p>
-      <button type="button" onclick="showHistoryDetail('')">Close explanation</button></div>` : ''}
+    ${detail ? `<section class="history-detail" aria-labelledby="history-detail-heading">
+      <h2 id="history-detail-heading" tabindex="-1">${esc(detail[2])}</h2>
+      <p class="history-detail-question">${esc(detail[3])}</p>
+      <p>${esc(detail[4])}</p>
+      <button type="button" onclick="showHistoryDetail('')">Back to matches</button>
+    </section>` : ''}
   </section>`;
 }
 
 function showHistoryDetail(id) {
-  historyRound().detail = id;
+  const round = historyRound();
+  const previous = round.detail;
+  round.detail = id;
   historyPractice();
+  document.getElementById(id ? 'history-detail-heading' : 'history-why-' + previous)?.focus({preventScroll: true});
 }
 
 function selectHistory(id){const s=historyRound();if(id&&(!HISTORY_PRACTICE[historyMode].steps.some(x=>x[0]===id)||Object.values(s.placed).includes(id)))return;s.selected=!id||s.selected===id?null:id;s.message=s.selected?'Question selected. Choose its letter section.':'Selection cleared.';historyPractice()}
