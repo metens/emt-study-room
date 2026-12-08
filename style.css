@@ -406,67 +406,68 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
   display: block; padding: 0 2px; text-align: center; font-size: clamp(8px, 2.15cqw, 16px);
 }
 
-/* Cardiac review uses the compact practice layout and fits short viewports one prompt at a time. */
-.cardiac-review .summary-desktop-instructions,
-.cardiac-review .summary-mobile-instructions {
+/* Summary reviews fit short viewports one prompt at a time. */
+.summary-review .summary-desktop-instructions,
+.summary-review .summary-mobile-instructions {
   margin: 0 0 4px;
   color: var(--muted);
   font-size: 13px;
 }
-.cardiac-review .summary-placement-layout {
+.summary-review .summary-placement-layout {
   flex: 1;
   align-items: stretch;
   grid-template-columns: minmax(0, 1fr) minmax(250px, 30%);
   gap: 12px;
 }
-.cardiac-review .summary-answer-text,
-.cardiac-review .assessment-bank {
+.summary-review .summary-answer-text,
+.summary-review .assessment-bank {
   padding: clamp(10px, 1.4vw, 20px);
   background: white;
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.cardiac-review .summary-answer-text {
+.summary-review .summary-answer-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 7px;
 }
-.cardiac-review .summary-answer-text p {
+.summary-review .summary-answer-text p {
   margin: 0;
   font-size: clamp(14px, 1.2vw, 17px);
   line-height: 1.6;
 }
-.cardiac-review .summary-answer-text [data-blank],
-.cardiac-review .assessment-label {
+.summary-review .summary-answer-text [data-blank],
+.summary-review .assessment-label {
   min-height: 28px;
   padding: 3px 7px;
   font-size: 13px;
 }
-.cardiac-review .summary-answer-text [data-blank] {
+.summary-review .summary-answer-text [data-blank] {
   margin-block: 2px;
   background: #fff7f9;
   border: 1px solid #e8c8d2;
 }
-.cardiac-review .assessment-bank h3 { margin: 0 0 8px; }
-#cardiac-summary .assessment-labels {
+.summary-review .assessment-bank h3 { margin: 0 0 8px; }
+
+.summary-review :is(#primary-summary, #vitals-summary, #reassessment-summary, #cardiac-summary) .assessment-labels {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5px;
 }
-.cardiac-review .assessment-label { white-space: normal; }
-.cardiac-review .assessment-status {
+.summary-review .assessment-label { white-space: normal; }
+.summary-review .assessment-status {
   padding: 6px 10px;
   margin: 0;
   font-size: 13px;
 }
-.cardiac-review-pager { justify-content: space-between; }
+.summary-review-pager { justify-content: space-between; }
 
 @media (max-width: 900px), (max-height: 720px) {
-  .cardiac-review .summary-desktop-instructions,
-  .cardiac-review .summary-answer-text [data-blank] { display: none; }
-  .cardiac-review .summary-mobile-instructions { display: block; }
-  .cardiac-review .summary-placement-layout { display: flex; }
-  .cardiac-review .summary-answer-text .summary-mobile-blank {
+  .summary-review .summary-desktop-instructions,
+  .summary-review .summary-answer-text [data-blank] { display: none; }
+  .summary-review .summary-mobile-instructions { display: block; }
+  .summary-review .summary-placement-layout { display: flex; }
+  .summary-review .summary-answer-text .summary-mobile-blank {
     display: inline-block;
     width: auto;
     max-width: 100%;
@@ -476,7 +477,7 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
     font-size: 16px;
     vertical-align: baseline;
   }
-  .cardiac-review .summary-mobile-result { display: inline; font-size: 12px; }
+  .summary-review .summary-mobile-result { display: inline; font-size: 12px; }
 }
 
 body:has(.slide-deck-view) { height: 100dvh; }
@@ -531,3 +532,6 @@ body:has(.slide-deck-view) #app { min-height: 0; }
 #deck-counter { font-size: 12px; white-space: nowrap; }
 
 .slide-deck-controls[hidden] { display: none; }
+
+.summary-review-panel { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.summary-review-picker { justify-content: center; }

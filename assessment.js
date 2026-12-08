@@ -97,7 +97,10 @@ const VITALS_SUMMARY = {
 const summaryRounds = new Map();
 const compactSummaryViewport = window.matchMedia('(max-width: 900px), (max-height: 720px)');
 compactSummaryViewport.addEventListener('change', () => {
-  if (document.getElementById('cardiac-summary')) renderChapterSummary(CARDIAC_SUMMARY);
+  const review = document.querySelector('.summary-review');
+  const panel = review?.querySelector('.summary-review-panel');
+  const summary = FILL_IN_SUMMARIES.find(item => item.id === panel?.id);
+  if (summary) renderChapterSummary(summary);
 });
 
 function renderPrimarySummary() {
@@ -105,8 +108,9 @@ function renderPrimarySummary() {
 }
 
 function renderChapterSummary(summary, focusId) {
-  const {id, title, words, lines, compact} = summary;
+  const {id, title, words, lines} = summary;
   const panel = document.getElementById(id);
+  const compact = Boolean(panel.closest('.summary-review'));
   if (!summaryRounds.has(id)) {
     summaryRounds.set(id, {order: shuffle(words.map((_, i) => i)), placed: {}, selected: null, checked: false});
   }
@@ -147,7 +151,7 @@ function renderChapterSummary(summary, focusId) {
       <button type="button" data-blank="${part}" style="vertical-align:baseline;white-space:normal;text-align:left"
         aria-label="Blank ${part + 1}${phrase ? ', ' + esc(phrase) : ''}${result ? ', ' + result : ''}">${phrase ? esc(phrase) : 'Blank ' + (part + 1)}${result ? ' · ' + result : ''}</button>`;
     }).join('')}</p>`).join('')}</div></div>
-    ${pages ? `<div class="anatomy-actions cardiac-review-pager" aria-label="Review prompts">
+    ${pages ? `<div class="anatomy-actions summary-review-pager" aria-label="Review prompts">
       <button type="button" data-review-page="${page-1}" ${page===0?'disabled':''}>Previous</button>
       <span>Prompt ${page+1} of ${pages.length}</span>
       <button type="button" data-review-page="${page+1}" ${page===pages.length-1?'disabled':''}>Next</button>
@@ -315,7 +319,6 @@ function reassessmentStudy() {
 const CARDIAC_SUMMARY = {
   id: 'cardiac-summary',
   title: 'Cardiac Emergency Review',
-  compact: true,
   words: ['different', 'pressure or pain', 'difficulty breathing', 'heart problems',
     'mild discomfort', 'goes away and returns', 'no chest discomfort', 'secondary assessment',
     'many', 'high index of suspicion', 'aggressively', 'oxygen', 'transportation',
@@ -340,6 +343,24 @@ const CARDIAC_SUMMARY = {
 };
 
 function cardiacEmergencyStudy() {
-  app.innerHTML = '<section id="cardiac-summary" class="anatomy-compact cardiac-review"></section>';
+  app.innerHTML = '<section class="anatomy-compact summary-review"><section id="cardiac-summary" class="summary-review-panel"></section></section>';
   renderChapterSummary(CARDIAC_SUMMARY);
+}
+
+const FILL_IN_SUMMARIES = [PRIMARY_SUMMARY, REASSESSMENT_SUMMARY, CARDIAC_SUMMARY, VITALS_SUMMARY];
+let activeFillInSummary = 0;
+
+function fillInSummaryStudy(index = activeFillInSummary, focusTab = false) {
+  const summary = FILL_IN_SUMMARIES[index];
+  if (!summary) return;
+  activeFillInSummary = index;
+  app.innerHTML = `<section class="anatomy-compact summary-review">
+    <div class="anatomy-actions summary-review-picker" role="group" aria-label="Fill-in-the-blank summaries">
+      ${FILL_IN_SUMMARIES.map((item, i) => `<button type="button" id="summary-choice-${i}" class="${i===index?'primary':''}"
+        aria-pressed="${i===index}" onclick="fillInSummaryStudy(${i}, true)">${esc(item.title)}</button>`).join('')}
+    </div>
+    <section id="${summary.id}" class="summary-review-panel"></section>
+  </section>`;
+  renderChapterSummary(summary);
+  if (focusTab) document.getElementById('summary-choice-'+index).focus({preventScroll:true});
 }
