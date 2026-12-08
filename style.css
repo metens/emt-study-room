@@ -398,3 +398,10 @@ body:has(.anatomy-compact) #app { flex: 1; display: flex; }
  .anatomy-study { grid-template-rows: 54px minmax(0, 1fr); }
  .anatomy-study .anatomy-toolbar h1 { font-size: clamp(20px, 1.85vw, 32px); }
 }
+
+.skeleton-study .anatomy-fit { min-height: 0; min-width: 0; border: 0; background: transparent; }
+.skeleton-study #skeleton-status { margin: 0; font-size: 13px; }
+.skeleton-study .skeleton-blank { margin: 0; padding: 0; }
+.skeleton-study .skeleton-blank input {
+  display: block; padding: 0 2px; text-align: center; font-size: clamp(8px, 2.15cqw, 16px);
+}

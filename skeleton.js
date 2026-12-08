@@ -468,7 +468,29 @@ let skeletonSet='overlay';const skeletonRounds={overlay:{}};let skeletonRevealed
 function skeletonNormalize(v){return String(v??'').toLowerCase().trim().replace(/[()]/g,'').replace(/[-–]/g,' ').replace(/\s+/g,' ')}
 function skeletonCorrect(x,v){return [x.answer,...x.aliases].some(a=>skeletonNormalize(a)===skeletonNormalize(v))}
 function switchSkeleton(key){if(!SKELETON_SETS[key])return;skeletonSet=key;skeletonRevealed=false;skeletonPractice()}
-function skeletonPractice(){const set=SKELETON_SETS[skeletonSet],answers=skeletonRounds[skeletonSet];app.innerHTML=heading('Skeletal system: name each bone.','Fill the blanks to identify the bones shown.')+`<div class="toolbar"><button class="primary" onclick="checkSkeleton()">Check answers</button><button onclick="revealSkeleton()">Reveal answers</button><button onclick="resetSkeleton()">Try again</button></div><p class="notice">${esc(set.note)}</p><p id="skeleton-status" role="status" aria-live="polite">${set.labels.length} blanks · Type directly into the boxes on the diagram. Common synonyms and capitalization are accepted.</p><div class="anatomy-scroll" tabindex="0" aria-label="Skeletal diagram. Scroll sideways on small screens."><div class="skeleton-canvas" style="height:${set.height}px"><img src="${set.practice||'/resources/'+set.image}" style="top:-${set.crop}px${set.practice?';height:706px':''}" alt="${set.title} with answer blanks.">${set.masks.map(([x,y,w,h])=>`<span class="anatomy-mask" style="left:${x}px;top:${y-set.crop}px;width:${w}px;height:${h}px;font:12px system-ui;padding:5px">Posterior skull not shown</span>`).join('')}${set.labels.map(x=>{const [left,top,width,height]=x.box;return `<label class="anatomy-blank skeleton-blank" style="left:${left}px;top:${top-set.crop}px;width:${width}px;height:${height}px">${set.practice?'':`<span>${x.id+1}</span>`}<input id="skeleton-${x.id}" aria-label="Skeleton blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="" value="${esc(answers[x.id]||'')}" oninput="editSkeleton(${x.id},this.value)"></label>`}).join('')}</div></div>`}
+function skeletonPractice(){
+  const set=SKELETON_SETS[skeletonSet], answers=skeletonRounds[skeletonSet];
+  app.innerHTML=`<section class="anatomy-compact skeleton-study">
+    <div class="anatomy-toolbar">
+      <h1>Skeletal system: name each bone</h1>
+      <div class="anatomy-actions">
+        <button class="primary" onclick="checkSkeleton()">Check answers</button>
+        <button onclick="revealSkeleton()">Reveal answers</button>
+        <button onclick="resetSkeleton()">Try again</button>
+      </div>
+    </div>
+    <p id="skeleton-status" role="status" aria-live="polite">${set.labels.length} blanks · Type in the boxes.</p>
+    <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio: ${709/set.height}; aspect-ratio: 709 / ${set.height}">
+      <img src="${set.practice}" width="709" height="${set.height}" alt="Anterior skeleton with bone callouts">
+      ${set.labels.map(x=>{
+        const [left,top,width,height]=x.box;
+        return `<label class="anatomy-blank skeleton-blank" style="left:${left/709*100}%;top:${top/set.height*100}%;width:${width/709*100}%;height:${height/set.height*100}%">
+          <input id="skeleton-${x.id}" aria-label="Skeleton blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(answers[x.id]||'')}" oninput="editSkeleton(${x.id},this.value)">
+        </label>`;
+      }).join('')}
+    </div></div>
+  </section>`;
+}
 function editSkeleton(id,value){
   if(!SKELETON_SETS[skeletonSet].labels[id])return;
   skeletonRounds[skeletonSet][id]=value;
