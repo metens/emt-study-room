@@ -233,11 +233,142 @@ const medicationCalls = [
     patient: 'A 64-year-old with known angina has persistent chest pressure. They already received the initial antiplatelet dose. BP is 136/82. They report no recent erectile-dysfunction medication or other medication interactions and have their own prescribed medication for angina. Medical direction authorizes assisting with one dose if indicated.',
     nearby: ['nitroglycerin'], drug: 'nitroglycerin', amount: 0.4, unit: 'mg', ballpark: '0.3–0.5',
     debrief: 'Assist with one 0.4 mg tablet under the tongue as ordered in this case. Recheck blood pressure and symptoms.'
+  },
+  {
+    title: 'Trouble on the loading dock',
+    patient: 'A 61-year-old develops heavy chest pressure and sweating while moving boxes. The discomfort radiates to the jaw and persists at rest. BP 124/80, SpO₂ 98%. They can chew and swallow and deny medication allergies, recent GI bleeding, and treatment for this episode.',
+    drug: 'aspirin', amount: 324, unit: 'mg', ballpark: '300–350',
+    debrief: 'The drill uses 324 mg chewed by mouth as the initial antiplatelet dose for suspected acute coronary syndrome.'
+  },
+  {
+    title: 'At the kitchen table',
+    patient: 'A 68-year-old reports new upper abdominal pressure, nausea and sweating that started on a walk. The discomfort now extends into the chest. BP 130/78, SpO₂ 97%. They are alert, can chew and swallow, and deny medication allergies, recent GI bleeding, and treatment for this episode.',
+    drug: 'aspirin', amount: 324, unit: 'mg', ballpark: '300–350',
+    debrief: 'Give the drill’s initial 324 mg chewable dose. Exertional pressure with sweating and nausea can signal acute coronary syndrome.'
+  },
+  {
+    title: 'Shaky at the checkout',
+    patient: 'A 46-year-old who uses insulin becomes sweaty and shaky in a checkout line. Blood glucose is 54 mg/dL. They are alert, answer appropriately, and can swallow safely.',
+    drug: 'glucose', amount: 15, unit: 'g', ballpark: '10–20',
+    debrief: 'Give the course dose of 15 g by mouth and reassess symptoms and blood glucose.'
+  },
+  {
+    title: 'After the evening walk',
+    patient: 'A 71-year-old with diabetes took their usual insulin and went for a longer walk than normal. They are weak and clammy with a blood glucose of 59 mg/dL. They follow commands and handle their secretions normally.',
+    drug: 'glucose', amount: 15, unit: 'g', ballpark: '10–20',
+    debrief: 'The course dose is 15 g by mouth. Verify safe swallowing before giving it.'
+  },
+  {
+    title: 'Unresponsive after a procedure',
+    patient: 'An adult recently prescribed an opioid for postoperative pain is difficult to wake. Breathing is shallow at six per minute with a pulse present. Your partner is supporting ventilation while you prepare the bag’s single-use nasal device.',
+    drug: 'naloxone', amount: 4, unit: 'mg', ballpark: '3–5',
+    debrief: 'The bag’s Narcan device delivers 4 mg in one intranasal spray. Continue supporting ventilation.'
+  },
+  {
+    title: 'Found in a parked car',
+    patient: 'An adult has a pulse but is barely breathing. Your partner starts bag-mask ventilation. The passenger reports the patient took a pill sold as fentanyl minutes earlier. The bag contains a single-use nasal device for this presentation.',
+    drug: 'naloxone', amount: 4, unit: 'mg', ballpark: '3–5',
+    debrief: 'Give 4 mg intranasally with the drill’s single-use Narcan device while continuing ventilation.'
+  },
+  {
+    title: 'Cold air at the rink',
+    patient: 'An adult with asthma develops wheezing and prolonged exhalation after skating. They are alert, can use their prescribed metered-dose device, and have taken none of their rescue medication today.',
+    nearby: ['albuterol'], drug: 'albuterol', amount: 180, unit: 'mcg', puffs: 2, ballpark: '150–200',
+    debrief: 'Assist with the two-puff prescribed dose in this drill, totaling 180 mcg with the pictured device.'
+  },
+  {
+    title: 'Wheezing while unpacking',
+    patient: 'A 35-year-old with asthma starts coughing and wheezing while opening dusty boxes. They can speak and follow instructions. There are no hives, facial swelling, or faintness. Their own rescue device is available and they have used none of it during this episode.',
+    nearby: ['albuterol'], drug: 'albuterol', amount: 180, unit: 'mcg', puffs: 2, ballpark: '150–200',
+    debrief: 'Assist with the two-puff prescribed dose in this drill, totaling 180 mcg, then reassess.'
+  },
+  {
+    title: 'Reaction at school',
+    patient: 'A 23 kg child with a food allergy has widespread hives, hoarseness, and noisy breathing shortly after lunch. The teacher brings the child’s prescribed junior emergency device.',
+    nearby: ['epinephrine'], drug: 'epinephrine', amount: 0.15, unit: 'mg', ballpark: '0.1–0.2',
+    debrief: 'The prescribed EpiPen Jr delivers 0.15 mg. The child’s weight fits this device’s labeled weight band.'
+  },
+  {
+    title: 'Dizziness after dinner',
+    patient: 'A 64 kg adult with a shellfish allergy develops hives, lip swelling, and faintness minutes after dinner. BP is 82/48. Their companion hands you their prescribed emergency device.',
+    nearby: ['epinephrine'], drug: 'epinephrine', amount: 0.3, unit: 'mg', ballpark: '0.2–0.4',
+    debrief: 'The adult EpiPen delivers 0.3 mg. Hypotension and skin and airway findings point to anaphylaxis.'
+  },
+  {
+    title: 'Chest tightness on the bridge',
+    patient: 'A 70-year-old with known angina develops chest tightness on a walk. It persists after resting. BP is 142/84. The initial antiplatelet dose is already on board. There is no recent use of interacting medication. Medical direction authorizes one dose of their own prescribed sublingual tablet.',
+    nearby: ['nitroglycerin'], drug: 'nitroglycerin', amount: 0.4, unit: 'mg', ballpark: '0.3–0.5',
+    debrief: 'Assist with one 0.4 mg sublingual tablet of the product in this drill and reassess blood pressure and symptoms.'
+  },
+  {
+    title: 'Pressure after shoveling',
+    patient: 'A 59-year-old with a history of angina reports chest pressure after shoveling. They received the initial antiplatelet dose. BP is 148/88 and screening found no medication interactions. They have their own prescribed sublingual tablets. Medical direction approves assistance with one dose.',
+    nearby: ['nitroglycerin'], drug: 'nitroglycerin', amount: 0.4, unit: 'mg', ballpark: '0.3–0.5',
+    debrief: 'Assist with one 0.4 mg sublingual tablet of the product in this drill. Recheck blood pressure and symptoms.'
+  },
+  {
+    title: 'Headaches by the generator',
+    patient: 'Two adults develop headaches and nausea near a running generator in a garage. Fire crews moved them outdoors. Your patient is alert, breathing adequately and has a pulse oximeter reading of 99%. A nonrebreather is ready. Enter the high-flow setting for the drill.',
+    drug: 'oxygen', amount: 15, unit: 'L/min', ballpark: '12–16',
+    debrief: 'Start high-flow oxygen at 15 L/min by nonrebreather in this drill. A conventional pulse oximeter can look normal in carbon monoxide poisoning.'
+  },
+  {
+    title: 'Breathing after the pool rescue',
+    patient: 'An adult pulled from a pool is awake and breathing spontaneously with adequate chest rise. SpO₂ is 84% on room air. A nonrebreather is ready. Enter the initial high-flow setting for the drill.',
+    drug: 'oxygen', amount: 15, unit: 'L/min', ballpark: '12–16',
+    debrief: 'Start oxygen at 15 L/min by nonrebreather in this drill. Reassess breathing and be ready to assist ventilation if it becomes inadequate.'
+  },
+  {
+    title: 'Ventilation at the track',
+    patient: 'An adult has a pulse but is breathing inadequately after a head injury. Your partner is ventilating with a bag-mask device and reservoir and asks you to connect the gas supply. Enter the course flow setting for this setup.',
+    drug: 'oxygen', amount: 15, unit: 'L/min', ballpark: '12–16',
+    debrief: 'Connect oxygen at 15 L/min for the bag-mask reservoir setup in this drill and continue assisted ventilation.'
+  },
+  {
+    title: 'An open bottle on the counter',
+    patient: 'A 68 kg adult reports taking a large amount of acetaminophen 45 minutes ago. They are alert, can swallow safely, and report no other ingestion. Medical direction confirms prehospital oral adsorbent treatment for this case. Enter the total amount.',
+    drug: 'charcoal', amount: 50, unit: 'g', ballpark: '40–60',
+    debrief: 'Activated charcoal is dosed at 1 g/kg up to 50 g for this drill. The 68 kg patient reaches the 50 g cap.'
+  },
+  {
+    title: 'Missing tablets after school',
+    patient: 'A 35 kg adolescent reports taking a large amount of aspirin 30 minutes ago. They are fully alert, can swallow safely, and have no vomiting or reported co-ingestion. Medical direction authorizes the oral adsorbent. Enter the total amount.',
+    drug: 'charcoal', amount: 35, unit: 'g', ballpark: '30–40',
+    debrief: 'Give 35 g of activated charcoal for this authorized case. At 1 g/kg, this patient is below the 50 g cap.'
+  },
+  {
+    title: 'A call from the dorm',
+    patient: 'A 46 kg patient reports a large acetaminophen ingestion one hour ago. No other substances are reported. They are alert, cooperative, and protecting their airway. Medical direction authorizes oral adsorbent treatment. Enter the total amount.',
+    drug: 'charcoal', amount: 46, unit: 'g', ballpark: '40–50',
+    debrief: 'Give 46 g of activated charcoal for this authorized case. The 1 g/kg calculation stays below the 50 g cap.'
+  },
+  {
+    title: 'Persistent wheezing on the porch',
+    patient: 'An adult with COPD has diffuse wheezing and increased work of breathing. Your team has already selected the short-acting beta agonist. The protocol calls for the nebulized anticholinergic component as an adjunct. Enter the dose of that component.',
+    drug: 'ipratropium', amount: 0.5, unit: 'mg', ballpark: '0.4–0.6',
+    debrief: 'The ipratropium component is 0.5 mg by nebulizer. In this case it supplements the beta agonist.'
+  },
+  {
+    title: 'A hard time finishing sentences',
+    patient: 'An adult with known asthma speaks in short phrases with diffuse expiratory wheezing. Your team is preparing a combined nebulized bronchodilator treatment. The beta agonist dose is already accounted for. Choose the other component and enter its dose.',
+    drug: 'ipratropium', amount: 0.5, unit: 'mg', ballpark: '0.4–0.6',
+    debrief: 'The ipratropium component of the combination treatment is 0.5 mg by nebulizer.'
+  },
+  {
+    title: 'Tight breathing at the repair shop',
+    patient: 'An adult with known COPD reports worsening shortness of breath and has diffuse wheezing. They carry their own rescue inhaler. The clinician has ordered a combination nebulizer treatment and asks you to identify the anticholinergic component and its dose.',
+    nearby: ['albuterol'], drug: 'ipratropium', amount: 0.5, unit: 'mg', ballpark: '0.4–0.6',
+    debrief: 'Select 0.5 mg of nebulized ipratropium, the anticholinergic component of the combined treatment.'
   }
 ];
 
 function medicationDoseMatches(input, call) {
-  const match = input.trim().toLowerCase().match(/^(\d+(?:\.\d+)?|\.\d+)\s*(mg|g|mcg|[µμ]g|milligrams?|grams?|micrograms?|puffs?|actuations?)$/);
+  const answer = input.trim().toLowerCase();
+  if (call.unit === 'L/min') {
+    const flow = answer.match(/^(\d+(?:\.\d+)?)\s*(?:lpm|(?:l|liters?|litres?)\s*(?:\/|per)\s*(?:min|minutes?))$/);
+    return Boolean(flow && Number(flow[1]) === call.amount);
+  }
+  const match = answer.match(/^(\d+(?:\.\d+)?|\.\d+)\s*(mg|g|mcg|[µμ]g|milligrams?|grams?|micrograms?|puffs?|actuations?)$/);
   if (!match) return false;
   const amount = Number(match[1]);
   const unit = match[2];
@@ -259,14 +390,14 @@ function medicationPractice(root, studyItems) {
   medicationBag(panel);
 }
 
-const lastMedicationCallKey = 'emt-last-medication-call';
+const lastMedicationCallKey = 'emt-last-medication-call-title';
 let lastMedicationCall;
 
 function shuffledMedicationCalls() {
   const rounds = shuffle(medicationCalls);
   let previous = lastMedicationCall;
   try { previous ||= window.sessionStorage.getItem(lastMedicationCallKey); } catch {}
-  if (rounds[0].drug === previous) [rounds[0], rounds[1]] = [rounds[1], rounds[0]];
+  if (rounds[0].title === previous) [rounds[0], rounds[1]] = [rounds[1], rounds[0]];
   return rounds;
 }
 
@@ -278,7 +409,7 @@ function medicationDispatch(panel) {
 
   function renderCall() {
     const call = rounds[index];
-    lastMedicationCall = call.drug;
+    lastMedicationCall = call.title;
     try { window.sessionStorage.setItem(lastMedicationCallKey, lastMedicationCall); } catch {}
     const shelf = shuffle(bag);
     const nearby = drugs.filter(drug => call.nearby?.includes(drug.id));
@@ -308,7 +439,7 @@ function medicationDispatch(panel) {
             <span class="med-hand-art" aria-hidden="true">🖐</span><h3>EMT’s hand</h3>
             <p id="med-held" role="status">Drop a medication here</p>
           </div>
-          <label for="med-call-dose">Dose and units</label>
+          <label for="med-call-dose">${call.unit === 'L/min' ? 'Flow rate and units' : 'Dose and units'}</label>
           <input id="med-call-dose" name="dose" type="text" autocomplete="off" spellcheck="false" maxlength="36" placeholder="Enter dose + unit">
           <div class="actions">
             <button type="submit" class="primary">Check treatment</button>
