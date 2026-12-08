@@ -23,14 +23,66 @@ const ASSESSMENT_STEPS=[
 ].map(([id,label,box],i)=>({id,label,box,number:i+1}));
 let assessmentState=null;
 function initAssessment(){if(!assessmentState)resetAssessment(false)}
-function resetAssessment(draw=true){assessmentState={placements:{},selected:null,checked:false,revealed:false,order:shuffle(ASSESSMENT_STEPS.map(s=>s.id)),message:'Choose a label, then choose a blank. You can also drag labels into place.'};if(draw)assessmentPractice()}
-function assessmentPractice(){initAssessment();const s=assessmentState,used=Object.values(s.placements),correct=ASSESSMENT_STEPS.filter(x=>s.placements[x.id]===x.id).length;app.innerHTML=heading('Build the primary assessment.','Fill the blanks on your course flowchart. Drag and drop, or tap a label and then a numbered blank.')+`<div class="assessment-actions"><button onclick="navigate('diagrams')">← Diagrams & resources</button><a class="button" href="#primary-summary" onclick="event.preventDefault();document.getElementById('primary-summary').scrollIntoView()">Skip to summary ↓</a><a class="button" href="/resources/primary-assessment-original.png" target="_blank" rel="noopener">Open original chart ↗</a><button onclick="checkAssessment()" class="primary">Check answers</button><button onclick="revealAssessment()">Show answers</button><button onclick="resetAssessment()">Reset & shuffle</button></div><div class="assessment-status" role="status" aria-live="polite">${esc(s.message)} <b>${used.length}/${ASSESSMENT_STEPS.length} placed${s.checked?' · '+correct+'/'+ASSESSMENT_STEPS.length+' correct':''}</b></div><div class="assessment-layout"><section class="assessment-bank" aria-label="Draggable answer bank"><h2>Answer bank</h2><p>Tap to select. Tap a filled blank to return its label.</p><div class="assessment-labels">${s.order.map(id=>{const x=ASSESSMENT_STEPS.find(q=>q.id===id);return `<button draggable="${!used.includes(id)}" class="assessment-label ${s.selected===id?'picked':''}" ${used.includes(id)?'disabled':''} aria-pressed="${s.selected===id}" onclick="selectAssessment('${id}')" ondragstart="dragAssessment(event,'${id}')" ondragend="endAssessmentDrag()">${esc(x.label)}</button>`}).join('')}</div></section><div class="assessment-scroll" tabindex="0" aria-label="Primary assessment diagram. Scroll horizontally on small screens."><div class="assessment-canvas"><img src="/resources/primary-assessment-original.png" alt="Primary assessment course flowchart with 20 numbered answer spaces. The original diagram is available from Open original chart.">${ASSESSMENT_STEPS.map(x=>{const placed=ASSESSMENT_STEPS.find(q=>q.id===s.placements[x.id]),[left,top,width,height]=x.box;return `<button id="assessment-slot-${x.id}" class="assessment-slot ${placed?'filled':''} ${s.checked?(placed?.id===x.id?'is-correct':'is-wrong'):''}" style="left:${left/890*100}%;top:${top/1076*100}%;width:${width/890*100}%;height:${height/1076*100}%" onclick="placeAssessment('${x.id}')" ondragover="event.preventDefault();event.dataTransfer.dropEffect='move'" ondrop="dropAssessment(event,'${x.id}')" aria-label="Blank ${x.number}${placed?', '+esc(placed.label):', empty'}${s.checked?(placed?.id===x.id?', correct':', incorrect'):''}"><span>${placed?esc(placed.label):x.number}</span></button>`}).join('')}</div></div></div><section class="notice"><b>Course-chart recall.</b> This exercise reproduces your supplied chart, including its oxygen threshold and “Code 3” wording. Oxygen targets, positioning, and transport priority depend on patient needs and current local protocols. The orange boxes are not a universal lights-and-siren rule. In an unresponsive patient, assess breathing and pulse together; the chart is a memory aid, not a complete resuscitation algorithm. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA reference ↗</a></section><section id="primary-summary" class="contentcard" style="margin-top:1.5rem"></section>`;renderPrimarySummary()}
-function selectAssessment(id){initAssessment();if(Object.values(assessmentState.placements).includes(id))return;assessmentState.selected=assessmentState.selected===id?null:id;assessmentState.message=assessmentState.selected?'Selected: '+ASSESSMENT_STEPS.find(x=>x.id===id).label+'. Choose a numbered blank.':'Selection cleared.';assessmentPractice()}
-function placeAssessment(slot,id=assessmentState?.selected){initAssessment();if(!ASSESSMENT_STEPS.some(x=>x.id===slot))return;const s=assessmentState;if(id&&ASSESSMENT_STEPS.some(x=>x.id===id)){for(const k of Object.keys(s.placements))if(s.placements[k]===id)delete s.placements[k];s.placements[slot]=id;s.message='Label placed. Choose another label, or check your answers.'}else if(s.placements[slot]){delete s.placements[slot];s.message='Label returned to the answer bank.'}else{s.message='Choose a label from the answer bank first.'}s.selected=null;s.checked=false;s.revealed=false;assessmentPractice()}
+function resetAssessment(draw=true){assessmentState={placements:{},selected:null,checked:false,revealed:false,order:shuffle(ASSESSMENT_STEPS.map(s=>s.id)),message:'Select a label, then tap a blank, or drag it into place.'};if(draw)assessmentPractice()}
+function assessmentPractice() {
+  initAssessment();
+  const s = assessmentState;
+  const used = Object.values(s.placements);
+  const correct = ASSESSMENT_STEPS.filter(step => s.placements[step.id] === step.id).length;
+  const ordered = s.order.map(id => ASSESSMENT_STEPS.find(step => step.id === id));
+  app.innerHTML = `<section class="flow-practice">
+    <div class="flow-toolbar">
+      <h1>Primary assessment flowchart</h1>
+      <a href="#primary-assessment-review">Primary Assessment Summary</a>
+    </div>
+    <div class="flow-actions">
+      <button type="button" onclick="checkAssessment()" class="primary">Check answers</button>
+      <button type="button" onclick="revealAssessment()">Show answers</button>
+      <button type="button" onclick="resetAssessment()">Reset &amp; shuffle</button>
+      <a href="/resources/primary-assessment-original.png" target="_blank" rel="noopener">Original chart ↗</a>
+      <details class="flow-note"><summary>Chart notes</summary><p>Use the supplied chart for recall. Oxygen targets, positioning, and transport priority depend on the patient and local protocol. The orange boxes do not automatically call for lights and siren. In an unresponsive patient, assess breathing and pulse together. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA reference ↗</a></p></details>
+    </div>
+    <div class="assessment-status" role="status">${esc(s.message)} <b>${used.length}/${ASSESSMENT_STEPS.length} placed${s.checked ? ' · '+correct+'/'+ASSESSMENT_STEPS.length+' correct' : ''}</b></div>
+    <div class="flow-board">
+      <div class="flow-label-picker">
+        <label for="flow-label">Choose a label</label>
+        <select id="flow-label" onchange="selectAssessment(this.value)">
+          <option value="">Select an answer</option>
+          ${ordered.filter(step => !used.includes(step.id)).map(step => `<option value="${step.id}" ${s.selected === step.id ? 'selected' : ''}>${esc(step.label)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="flow-diagram" aria-label="Primary assessment flowchart">
+        <div class="assessment-canvas">
+          <img src="/resources/primary-assessment-original.png" alt="Course flowchart with 20 answer blanks">
+          ${ASSESSMENT_STEPS.map(step => {
+            const placed = ASSESSMENT_STEPS.find(item => item.id === s.placements[step.id]);
+            const [left, top, width, height] = step.box;
+            return `<button type="button" id="assessment-slot-${step.id}" class="assessment-slot ${placed ? 'filled' : ''} ${s.checked ? (placed?.id === step.id ? 'is-correct' : 'is-wrong') : ''}"
+              style="left:${left/890*100}%;top:${top/1076*100}%;width:${width/890*100}%;height:${height/1076*100}%"
+              onclick="placeAssessment('${step.id}')" ondragover="event.preventDefault();event.dataTransfer.dropEffect='move'" ondrop="dropAssessment(event,'${step.id}')"
+              aria-label="Blank ${step.number}${placed ? ', '+esc(placed.label) : ', empty'}${s.checked ? (placed?.id === step.id ? ', correct' : ', incorrect') : ''}">
+              <span>${placed ? esc(placed.label) : step.number}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <section class="flow-bank" aria-label="Draggable answer bank">
+        <h2>Answer bank</h2>
+        <div class="assessment-labels">${ordered.map(step => `<button type="button" draggable="${!used.includes(step.id)}"
+          class="assessment-label ${s.selected === step.id ? 'picked' : ''}" ${used.includes(step.id) ? 'disabled' : ''}
+          aria-pressed="${s.selected === step.id}" onclick="selectAssessment('${step.id}')"
+          ondragstart="dragAssessment(event,'${step.id}')" ondragend="endAssessmentDrag()">${esc(step.label)}</button>`).join('')}</div>
+      </section>
+    </div>
+  </section>`;
+}
+
+function selectAssessment(id){initAssessment();if(Object.values(assessmentState.placements).includes(id))return;assessmentState.selected=!id||assessmentState.selected===id?null:id;assessmentState.message=assessmentState.selected?'Selected: '+ASSESSMENT_STEPS.find(x=>x.id===id).label+'. Choose a numbered blank.':'Selection cleared.';assessmentPractice()}
+function placeAssessment(slot,id=assessmentState?.selected){initAssessment();if(!ASSESSMENT_STEPS.some(x=>x.id===slot))return;const s=assessmentState;if(id&&ASSESSMENT_STEPS.some(x=>x.id===id)){for(const k of Object.keys(s.placements))if(s.placements[k]===id)delete s.placements[k];s.placements[slot]=id;s.message='Placed: '+ASSESSMENT_STEPS.find(step=>step.id===id).label+'.'}else if(s.placements[slot]){delete s.placements[slot];s.message='Label returned to the answer bank.'}else{s.message='Choose a label from the answer bank first.'}s.selected=null;s.checked=false;s.revealed=false;assessmentPractice();document.getElementById('assessment-slot-'+slot)?.focus({preventScroll:true})}
 function dragAssessment(event,id){event.dataTransfer.setData('text/plain',id);event.dataTransfer.effectAllowed='move';assessmentState.selected=id;const el=document.querySelector('.assessment-status');if(el)el.innerHTML='Dragging a label. Drop it into a numbered blank. <b>'+Object.keys(assessmentState.placements).length+'/20 placed</b>'}
 function dropAssessment(event,slot){event.preventDefault();const id=event.dataTransfer.getData('text/plain');if(ASSESSMENT_STEPS.some(x=>x.id===id))placeAssessment(slot,id)}
 function endAssessmentDrag(){if(assessmentState)assessmentState.selected=null}
-function checkAssessment(){initAssessment();const s=assessmentState;s.checked=true;s.selected=null;const n=ASSESSMENT_STEPS.filter(x=>s.placements[x.id]===x.id).length;s.message=n===ASSESSMENT_STEPS.length?'All 20 correct. Reset and try recalling the sequence again.':'Green is correct. Red needs another look, including empty blanks. Tap a placed label to return it and try again.';assessmentPractice()}
+function checkAssessment(){initAssessment();const s=assessmentState;s.checked=true;s.selected=null;const n=ASSESSMENT_STEPS.filter(x=>s.placements[x.id]===x.id).length;s.message=n===ASSESSMENT_STEPS.length?'All 20 correct. Reset and try recalling the sequence again.':'Green is correct. Review the red or empty blanks.';assessmentPractice()}
 function revealAssessment(){initAssessment();const s=assessmentState;for(const x of ASSESSMENT_STEPS)s.placements[x.id]=x.id;s.checked=true;s.revealed=true;s.selected=null;s.message='Answer key shown. Reset to begin a fresh practice round.';assessmentPractice()}
 
 const PRIMARY_SUMMARY_WORDS = ["primary assessment","threats to life","general impression","urgency of a patient’s condition","AVPU approach","airway, breathing, and circulation","traditional A-B-C approach","A-B-C","immediate needs","needs","transported"];
@@ -102,10 +154,6 @@ compactSummaryViewport.addEventListener('change', () => {
   const summary = FILL_IN_SUMMARIES.find(item => item.id === panel?.id);
   if (summary) renderChapterSummary(summary);
 });
-
-function renderPrimarySummary() {
-  renderChapterSummary(PRIMARY_SUMMARY);
-}
 
 function renderChapterSummary(summary, focusId) {
   const {id, title, words, lines} = summary;

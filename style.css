@@ -928,3 +928,41 @@ body:has(.bp-study) main > header, body:has(.bp-study) footer { display: none; }
   .bp-workspace { grid-template-columns: minmax(0,1fr); align-content: start; gap: 6px; }
   .bp-video iframe { max-height: min(29dvh, 240px); }
 }
+
+body:has(.flow-practice) { min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(.flow-practice) :is(main,#app) { flex: 1; width: 100%; display: flex; flex-direction: column; }
+body:has(.flow-practice) main > header, body:has(.flow-practice) footer { display: none; }
+.flow-practice { display: flex; flex-direction: column; flex: 1; width: 100%; max-width: 1240px; margin-inline: auto; padding-block: 6px; gap: 5px; }
+.flow-toolbar, .flow-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.flow-toolbar { justify-content: space-between; }
+.flow-toolbar h1 { margin: 0; font-size: clamp(19px,3vw,34px); }
+.flow-actions button { padding: 4px 8px; margin: 0; }
+.flow-toolbar a, .flow-actions :is(a,summary) { font-size: 13px; }
+.flow-note { position: relative; }
+.flow-note summary { cursor: pointer; }
+.flow-note p { position: absolute; z-index: 6; inset: 15px 0 auto auto; width: min(250px, 65vw); padding: 8px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+.flow-practice .assessment-status { position: static; margin: 0; padding: 4px 8px; line-height: 1.3; }
+.flow-practice .assessment-status b { display: inline; white-space: nowrap; }
+.flow-board { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(255px,1fr); gap: 8px; align-items: start; }
+.flow-diagram, .flow-bank { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.flow-practice .assessment-canvas { width: min(100%, max(210px, calc((100dvh - 225px) * .827))); min-width: 0; container-type: inline-size; }
+.flow-practice .assessment-slot { border-width: 1px; padding: 0 1px; font-size: clamp(7px, 1.75cqw, 13px); }
+.flow-bank h2 { margin: 2px 4px 5px; font-size: 16px; }
+.flow-bank .assessment-labels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.flow-bank .assessment-label { padding: 3px 5px; margin: 0; font-size: 12px; line-height: 1.2; min-height: 27px; }
+.flow-label-picker { display: none; }
+@media (max-width: 700px), (max-height: 600px) {
+  body:has(.flow-practice) .site-topbar { display: flex; flex-wrap: wrap; gap: 0 10px; padding-block: 4px; }
+  body:has(.flow-practice) .site-topbar .brand { font-size: 14px; }
+  body:has(.flow-practice) .site-topbar .brand .mark { width: 26px; height: 26px; }
+  body:has(.flow-practice) .site-topbar nav { flex: 1 1 265px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; }
+  body:has(.flow-practice) .study-nav-group summary { min-height: 24px; padding: 2px; font-size: 11px; }
+  .flow-board { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .flow-bank { display: none; }
+  .flow-label-picker { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+  .flow-label-picker label { flex: none; }
+  .flow-label-picker select { min-width: 0; flex: 1; margin: 0; padding: 4px; }
+  .flow-practice .assessment-canvas { width: min(100%, max(155px, calc((100dvh - 265px) * .827))); }
+  .flow-practice .assessment-status { font-size: 11px; }
+  .flow-actions :is(button,a,summary) { font-size: 11px; }
+}
