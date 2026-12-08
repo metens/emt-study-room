@@ -3,63 +3,47 @@
 const RESPIRATORY_PANELS = [
   {
     title: 'Lungs overview',
-    viewBox: [-65, 0, 810, 477],
+    viewBox: [-130, 0, 1680, 1040],
+    image: ['lungs-overview.webp', 1536, 1024],
     instruction: 'Label the structures on the lung illustration. Follow each leader line to the structure it marks.',
-    drawing: `<svg width="709" height="477" viewBox="0 0 709 477"><image href="/resources/respiratory-practice.jpeg" x="0" y="-200" width="709" height="1536"/></svg>
-      <g fill="#fff"><rect x="135" y="23" width="127" height="32"/><rect x="342" y="48" width="68" height="29"/>
-      <rect x="515" y="109" width="150" height="36"/><rect x="8" y="234" width="86" height="35"/>
-      <rect x="609" y="316" width="68" height="36"/><rect x="260" y="430" width="106" height="38"/></g>
-      <path d="M87 390 124 345 M548 392 455 337" fill="none" stroke="#264342" stroke-width="2"/>
-      <circle cx="124" cy="345" r="3" fill="#264342"/><circle cx="455" cy="337" r="3" fill="#264342"/>`,
+    callouts: ['M359 184 H487 L625 516', 'M810 165 H757 L700 218', 'M1160 270 H1108 L1044 360', 'M175 492 H226 L440 557', 'M1330 705 V669 L1385 591', 'M750 942 V915 L696 876', 'M170 743 H214 L264 729', 'M1150 910 H1070 L985 805'],
     targets: [
-      ['Right main bronchus', [130, 15, 144, 43], 'The main airway entering the patient’s right lung, on the viewer’s left.', ["Right bronchus","Right primary bronchus","Right mainstem bronchus"]],
-      ['Trachea', [341, 42, 106, 41], 'The windpipe. C-shaped cartilage rings support the airway.'],
-      ['Intercostal muscles', [509, 104, 160, 44], 'Muscles between the ribs. External intercostals help lift the rib cage during inhalation.'],
-      ['Bronchiole', [-58, 229, 153, 44], 'A smaller airway branch leading toward the gas-exchange region.', ["Bronchioles"]],
-      ['Alveoli', [602, 311, 122, 44], 'Clusters of tiny air sacs. Their thin walls allow gas exchange with surrounding capillaries.', ["Alveolus"]],
-      ['Diaphragm', [250, 427, 126, 44], 'The main muscle of quiet inhalation. Contraction flattens and lowers it.'],
-      ['Rib cage', [-51, 371, 136, 42], 'The bony framework protects the lungs and moves with breathing.', ["Ribs","Thoracic cage"]],
-      ['Lung', [547, 372, 139, 42], 'The lung contains branching airways and alveoli.']
+      ['Right main bronchus', [4, 141, 355, 86], 'The main airway entering the patient’s right lung, on the viewer’s left.', ["Right bronchus","Right primary bronchus","Right mainstem bronchus"]],
+      ['Trachea', [810, 123, 255, 85], 'The windpipe. C-shaped cartilage rings support the airway.'],
+      ['Intercostal muscles', [1160, 226, 354, 88], 'Muscles between the ribs. External intercostals help lift the rib cage during inhalation.'],
+      ['Bronchiole', [-108, 448, 283, 88], 'A smaller airway branch leading toward the gas-exchange region.', ["Bronchioles"]],
+      ['Alveoli', [1180, 705, 300, 88], 'Clusters of tiny air sacs. Their thin walls allow gas exchange with surrounding capillaries.', ["Alveolus"]],
+      ['Diaphragm', [588, 942, 325, 85], 'The main muscle of quiet inhalation. Contraction flattens and lowers it.'],
+      ['Rib cage', [-110, 699, 280, 88], 'The bony framework protects the lungs and moves with breathing.', ["Ribs","Thoracic cage"]],
+      ['Lung', [1150, 866, 300, 88], 'The lung contains branching airways and alveoli.']
     ]
   },
   {
     title: 'Alveolar gas exchange',
-    viewBox: [-70, 0, 900, 310],
-    instruction: 'Label the two structures and the direction of each gas. The upper chamber contains alveolar air and the lower channel contains blood.',
-    drawing: `<defs><marker id="resp-gas-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="context-stroke"/></marker>
-      <linearGradient id="resp-blood"><stop stop-color="#638ad0"/><stop offset="1" stop-color="#df6973"/></linearGradient></defs>
-      <path d="M113 204 Q101 139 157 120 Q166 60 235 77 Q269 33 322 67 Q374 34 412 78 Q478 61 496 118 Q548 134 541 204Z" fill="#fbe1e5" stroke="#a0475d" stroke-width="5"/>
-      <path d="M76 223H574V280H76Z" fill="url(#resp-blood)" stroke="#4b6076" stroke-width="3"/>
-      <g fill="#ab3a51" opacity=".75"><ellipse cx="112" cy="252" rx="18" ry="8"/><ellipse cx="195" cy="247" rx="18" ry="8"/><ellipse cx="427" cy="252" rx="18" ry="8"/><ellipse cx="520" cy="247" rx="18" ry="8"/></g>
-      <path d="M255 148V255" stroke="#1b7758" stroke-width="7" marker-end="url(#resp-gas-arrow)"/>
-      <path d="M385 252V147" stroke="#285998" stroke-width="7" marker-end="url(#resp-gas-arrow)"/>
-      <path d="M534 204L580 173H630 M569 256H629" fill="none" stroke="#264342" stroke-width="2"/>
-      <path d="M239 184H171 M401 184H466" fill="none" stroke="#264342" stroke-width="2"/>`,
+    viewBox: [0, 0, 1960, 830],
+    image: ['alveolar-exchange.webp', 1896, 830],
+    instruction: 'Label the two structures and identify the gas moving along each arrow. The upper chamber contains alveolar air and the lower channel contains blood.',
+    callouts: ['M1543 545 H1494 L1451 561', 'M1561 694 H1514'],
     targets: [
-      ['Thin alveolar wall', [627, 151, 194, 44], 'A short diffusion distance helps gases cross between alveolar air and capillary blood.', ["Alveolar wall","Alveolar membrane","Alveolar-capillary membrane"]],
-      ['Capillary network', [627, 234, 194, 44], 'Small blood vessels lie next to the air sacs and carry blood through the gas-exchange region.', ["Capillary","Capillaries","Pulmonary capillaries","Pulmonary capillary network"]],
-      ['O₂ into blood', [-3, 163, 175, 42], 'Oxygen diffuses from alveolar air into pulmonary capillary blood.', ["Oxygen","Oxygen into blood","O2 into the blood"]],
-      ['CO₂ into alveoli', [465, 163, 156, 42], 'Carbon dioxide diffuses from pulmonary capillary blood into the alveoli and is exhaled.', ["Carbon dioxide","Carbon dioxide into alveoli","CO2 into the alveoli"]]
+      ['Thin alveolar wall', [1543, 499, 389, 91], 'A short diffusion distance helps gases cross between alveolar air and capillary blood.', ["Alveolar wall","Alveolar membrane","Alveolar-capillary membrane"]],
+      ['Capillary network', [1561, 647, 371, 94], 'Small blood vessels lie next to the air sacs and carry blood through the gas-exchange region.', ["Capillary","Capillaries","Pulmonary capillaries","Pulmonary capillary network"]],
+      ['O₂ into blood', [503, 287, 353, 102], 'Oxygen diffuses from alveolar air into pulmonary capillary blood.', ["Oxygen","Oxygen into blood","O2 into the blood"]],
+      ['CO₂ into alveoli', [859, 287, 353, 102], 'Carbon dioxide diffuses from pulmonary capillary blood into the alveoli and is exhaled.', ["Carbon dioxide","Carbon dioxide into alveoli","CO2 into the alveoli"]]
     ]
   },
   {
     title: 'Breathing mechanics',
-    viewBox: [0, 0, 709, 340],
+    viewBox: [0, 0, 1811, 868],
+    image: ['breathing-mechanics.webp', 1811, 868],
     instruction: 'Compare the two phases of quiet breathing. Label the movement of the ribs, diaphragm, and air.',
-    drawing: `<defs><marker id="resp-breath-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#315e63"/></marker></defs>
-      <rect x="19" y="20" width="324" height="300" rx="18" fill="#eef7f1"/><rect x="366" y="20" width="324" height="300" rx="18" fill="#eef5fc"/>
-      <g fill="#203d3b" font-size="20" font-weight="700" text-anchor="middle"><text x="181" y="53">Inhale</text><text x="528" y="53">Exhale</text></g>
-      <g fill="#f9cbd5" stroke="#984e62" stroke-width="2"><path d="M182 95Q86 113 88 222L272 222Q269 113 182 95Z"/><path d="M528 111Q440 131 445 218Q528 156 611 218Q616 131 528 111Z"/></g>
-      <g fill="none" stroke="#b86b43" stroke-width="10" stroke-linecap="round"><path d="M88 225Q183 211 273 225"/><path d="M445 220Q528 146 611 220"/></g>
-      <g stroke="#315e63" stroke-width="4" marker-end="url(#resp-breath-arrow)"><path d="M105 141L72 112"/><path d="M252 141L285 112"/><path d="M181 211V251"/><path d="M451 116L473 145"/><path d="M608 116L586 145"/><path d="M528 192V151"/><path d="M181 65V111"/><path d="M528 114V67"/></g>
-      <path d="M181 88H195 M514 88H528 M72 111V115 M636 111L608 116 M181 251V263 M611 220V263" fill="none" stroke="#264342" stroke-width="2"/>`,
+    callouts: ['M220 352 L236 398', 'M519 771 H481 V747', 'M554 291 H525 L487 302', 'M1584 352 L1520 420', 'M1352 727 V679 L1417 574', 'M1271 291 H1302 L1324 321'],
     targets: [
-      ['Ribs move up and out', [23, 68, 140, 43], 'External intercostals contract to help lift and expand the rib cage.', ["Up and out","Up and outward"]],
-      ['Contracts and flattens', [55, 263, 252, 46], 'The diaphragm moves down, increasing the volume of the chest.', ["Diaphragm contracts and flattens","Contracts","Flattens","Moves down"]],
-      ['Air enters', [195, 67, 142, 43], 'Expansion lowers pressure in the alveoli below atmospheric pressure, so air flows in.', ["Volume rises, pressure falls, air enters","Air in","Inward","In","Inhalation"]],
-      ['Ribs move down and in', [546, 68, 140, 43], 'During quiet exhalation, the rib cage returns toward its resting position.', ["Down and in","Down and inward"]],
-      ['Relaxes and domes', [402, 263, 252, 46], 'During quiet exhalation, relaxation and elastic recoil reduce chest volume.', ["Diaphragm relaxes and domes","Relaxes","Domes","Moves up"]],
-      ['Air leaves', [372, 67, 142, 43], 'As the lungs recoil, alveolar pressure rises above atmospheric pressure and air flows out.', ["Volume falls, pressure rises, air leaves","Air out","Outward","Out","Exhalation"]]
+      ['Ribs move up and out', [81, 266, 279, 86], 'External intercostals contract to help lift and expand the rib cage.', ["Up and out","Up and outward"]],
+      ['Contracts and flattens', [519, 727, 326, 87], 'The diaphragm moves down, increasing the volume of the chest.', ["Diaphragm contracts and flattens","Contracts","Flattens","Moves down"]],
+      ['Air enters', [554, 248, 296, 86], 'Expansion lowers pressure in the alveoli below atmospheric pressure, so air flows in.', ["Volume rises, pressure falls, air enters","Air in","Inward","In","Inhalation"]],
+      ['Ribs move down and in', [1445, 266, 279, 86], 'During quiet exhalation, the rib cage returns toward its resting position.', ["Down and in","Down and inward"]],
+      ['Relaxes and domes', [1186, 727, 332, 87], 'During quiet exhalation, relaxation and elastic recoil reduce chest volume.', ["Diaphragm relaxes and domes","Relaxes","Domes","Moves up"]],
+      ['Air leaves', [977, 248, 294, 86], 'As the lungs recoil, alveolar pressure rises above atmospheric pressure and air flows out.', ["Volume falls, pressure rises, air leaves","Air out","Outward","Out","Exhalation"]]
     ]
   }
 ];
@@ -75,6 +59,7 @@ function respiratoryPractice() {
   const panel = RESPIRATORY_PANELS[respiratoryPanel];
   const round = respiratoryRounds[respiratoryPanel];
   const [left, top, width, height] = panel.viewBox;
+  const [image, imageWidth, imageHeight] = panel.image;
   const position = ([x, y, w, h]) =>
     `left:${(x-left)/width*100}%;top:${(y-top)/height*100}%;width:${w/width*100}%;height:${h/height*100}%`;
 
@@ -93,14 +78,19 @@ function respiratoryPractice() {
     </div>
     <p id="resp-status" role="status" aria-live="polite" style="margin:0;font-size:13px">${panel.targets.length} blanks · Type in a box and press Enter to check it.</p>
     <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio:${width/height};aspect-ratio:${width}/${height};overflow:hidden;background:white">
-      <svg viewBox="${panel.viewBox.join(' ')}" role="img" aria-label="${esc(panel.title)} diagram" style="display:block;width:100%;height:100%">${panel.drawing}</svg>
+      <svg viewBox="${panel.viewBox.join(' ')}" role="img" aria-label="${esc(panel.title)} diagram" style="display:block;width:100%;height:100%">
+        <image href="/resources/${image}" width="${imageWidth}" height="${imageHeight}"/>
+        <g fill="none" stroke="#23444a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          ${panel.callouts.map(path => `<path d="${path}"/>`).join('')}
+        </g>
+      </svg>
       ${panel.targets.map(([, box], index) => `<label class="anatomy-blank skeleton-blank" style="${position(box)}">
         <input id="resp-blank-${index}" aria-label="${esc(panel.title)} blank ${index+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(round.answers[index]||'')}" oninput="respiratoryEdit(${index},this.value)" onkeydown="respiratoryKey(event,${index})">
       </label>`).join('')}
     </div></div>
     <details><summary>Diagram notes and references</summary>
       <p>${esc(panel.instruction)}</p><ul id="resp-feedback" hidden></ul>
-      <p class="source">Lung illustration from the supplied Science Sauce reference. Insets adapted from the supplied respiratory-system and gas-exchange references. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange" target="_blank" rel="noopener">Gas exchange reference</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing" target="_blank" rel="noopener">Breathing mechanics reference</a></p>
+      <p class="source">Lungs overview adapted from the supplied Science Sauce illustration. Gas exchange and breathing mechanics redrawn from the supplied study diagrams. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange" target="_blank" rel="noopener">Gas exchange reference</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing" target="_blank" rel="noopener">Breathing mechanics reference</a></p>
     </details>
   </section>`;
   Object.entries(round.graded).forEach(([index, correct]) => respiratoryMark(index, correct));
