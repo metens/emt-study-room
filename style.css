@@ -809,3 +809,41 @@ body:has(.pharm-study) footer { display: none; }
   .pharm-study .med-call-patient[open] + .med-call-workbench { display: none; }
   .pharm-study .med-choose-treatment { display: inline-block; margin: 4px 0 0; }
 }
+
+.med-change-drug { display: none; }
+.pharm-study .med-card-grid .med-tile .medicture {
+  scale: 1.5;
+  margin-block: 13px 10px;
+}
+.pharm-study .med-card-open .med-tile { min-height: 108px; }
+@media (max-width: 650px), (max-height: 600px) {
+  .pharm-study .med-call-workbench:not(.med-has-drug) .med-dose-entry :is(label, input, [type="submit"]),
+  .pharm-study .med-call-workbench.med-has-drug .med-call-cabinet { display: none; }
+  .pharm-study .med-has-drug .med-change-drug:not([hidden]) { display: inline-block; }
+  .pharm-study .med-call-workbench.med-has-drug { grid-template-columns: minmax(0, 1fr); }
+  .pharm-study .med-call-workbench.med-has-drug #med-held { display: grid; }
+  .pharm-study .med-call-workbench.med-has-drug #med-held .medicture {
+    display: grid; scale: 1.3; margin-block: 11px 6px;
+  }
+  .pharm-study .med-call-workbench input { font-size: 16px; }
+  .pharm-study .med-card-grid .med-tile .medicture { scale: 1.24; margin-block: 9px 6px; }
+}
+@media (min-width: 800px) and (min-height: 650px) {
+  body:has(.pharm-study) { min-height: 100dvh; display: flex; flex-direction: column; }
+  body:has(.pharm-study) :is(main, #app) { flex: 1; width: 100%; display: flex; flex-direction: column; }
+  .pharm-study { flex: 1; display: flex; flex-direction: column; }
+  .pharm-study #pharm-game-panel { flex: 1; padding: clamp(12px, 2.5dvh, 24px); }
+  .pharm-study #pharm-game-panel:has(.med-card-grid:not(.med-card-open)) { display: flex; flex-direction: column; }
+  .pharm-study .med-card-grid:not(.med-card-open) { flex: 1; grid-template-rows: repeat(3,minmax(0,1fr)); }
+  .pharm-study .med-card-grid:not(.med-card-open) .med-tile { min-height: clamp(105px, 18dvh, 155px); font-size: 17px; }
+  .pharm-study .med-card-grid .med-tile .medicture { scale: 2; margin-block: 24px 22px; }
+  .pharm-study #pharm-game-panel:has(.med-card-open) {
+    display: grid; grid-template-columns: minmax(170px, .65fr) minmax(0, 1.35fr);
+    grid-template-rows: auto 1fr; gap: 8px 20px; align-items: stretch;
+  }
+  .pharm-study .med-picture-prompt { grid-column: 1 / -1; }
+  .pharm-study .med-card-open { grid-template-columns: 1fr; }
+  .pharm-study #pharm-card-back:not(:empty) { margin: 0; padding: clamp(14px, 3dvh, 28px); font-size: clamp(16px, 2.2dvh, 21px); }
+  .pharm-study .med-call-workbench { gap: clamp(14px, 3vw, 34px); margin-block: 12px; }
+  .pharm-study .med-call-workbench .med-tile { min-height: clamp(70px, 12dvh, 100px); }
+}

@@ -451,7 +451,7 @@ function medicationDispatch(panel) {
         <button type="button" class="med-choose-treatment">Choose treatment</button>
       </details>
       <div class="med-workbench med-call-workbench">
-        <div>
+        <div class="med-call-cabinet">
           <h3>EMT bag</h3><div class="med-grid">${shelf.map(tile).join('')}</div>
           ${nearby.length ? `<h3>Patient’s own medication</h3><div class="med-grid">${nearby.map(tile).join('')}</div>` : ''}
         </div>
@@ -460,13 +460,16 @@ function medicationDispatch(panel) {
             <span class="med-hand-art" aria-hidden="true">🖐</span><h3>EMT’s hand</h3>
             <p id="med-held" role="status">Drop a medication here</p>
           </div>
+          <div class="med-dose-entry">
           <label for="med-call-dose">${call.unit === 'L/min' ? 'Flow rate and units' : 'Dose and units'}</label>
           <input id="med-call-dose" name="dose" type="text" autocomplete="off" spellcheck="false" maxlength="36" placeholder="Enter dose + unit">
           <div class="actions">
             <button type="submit" class="primary">Check treatment</button>
+            <button type="button" class="med-change-drug">Change medication</button>
             <button type="button" id="med-call-next">${index === rounds.length - 1 ? 'Replay calls' : 'Next call'}</button>
           </div>
           <p id="med-call-feedback" role="status"></p>
+          </div>
         </form>
       </div>
       <p class="storage-note">Course practice with specified orders and products. Use your service’s <a href="https://www.washingtoncountyor.gov/ems/responder-resources">current protocols</a> for patient care.</p>`;
@@ -476,6 +479,7 @@ function medicationDispatch(panel) {
       patient.open = false;
       panel.querySelector('[data-medication]').focus({preventScroll: true});
     };
+    const workbench = panel.querySelector('.med-call-workbench');
     const form = panel.querySelector('#med-call-form');
     const hand = panel.querySelector('#med-call-hand');
     const input = panel.querySelector('#med-call-dose');
@@ -483,6 +487,16 @@ function medicationDispatch(panel) {
     const feedback = panel.querySelector('#med-call-feedback');
     const buttons = panel.querySelectorAll('[data-medication]');
     const next = panel.querySelector('#med-call-next');
+    const changeDrug = panel.querySelector('.med-change-drug');
+    changeDrug.onclick = () => {
+      selected = null;
+      workbench.classList.remove('med-has-drug');
+      input.value = '';
+      clearFeedback();
+      held.textContent = 'Drop a medication here';
+      for (const button of buttons) button.setAttribute('aria-pressed', 'false');
+      buttons[0].focus({preventScroll: true});
+    };
 
     function clearFeedback() {
       feedback.textContent = '';
@@ -494,7 +508,9 @@ function medicationDispatch(panel) {
     function select(id) {
       const drug = available.find(drug => drug.id === id);
       if (cleared || !drug) return;
+      if (selected && selected !== drug) input.value = '';
       selected = drug;
+      workbench.classList.add('med-has-drug');
       clearFeedback();
       for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.medication === id));
       held.innerHTML = `${medicationImage(drug)}<strong>${medicationName(drug)}</strong><small>${personalPrescriptions.has(id) ? 'Patient’s own medication' : 'From the EMT bag'}</small>`;
@@ -520,6 +536,7 @@ function medicationDispatch(panel) {
     form.onsubmit = event => {
       event.preventDefault();
       if (cleared) return;
+      input.blur();
       clearFeedback();
       if (!selected) {
         feedback.textContent = 'Place a medication in the EMT’s hand first.';
@@ -547,6 +564,7 @@ function medicationDispatch(panel) {
       cleared = true;
       input.classList.add('med-right');
       input.readOnly = true;
+      changeDrug.hidden = true;
       form.querySelector('[type="submit"]').disabled = true;
       for (const button of buttons) button.disabled = true;
       feedback.textContent = call.debrief;
