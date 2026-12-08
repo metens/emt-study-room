@@ -41,8 +41,8 @@ function navigate(next){const pharmRoute={'resp-emergencies-quiz':'quiz','pharm-
 const studyNavGroups = [
   ['Assessment',['vitals','mental-status','assessment','secondary-assessment','reassessment','medical','mnemonics','scenarios']],
   ['Emergencies',['ecg','cardiac-emergencies','respiratory-emergencies','shock','pharm','airway-slides']],
-  ['Anatomy',['anatomy-physiology','skeleton','organs','respiratory','diagrams']],
-  ['Study tools',['communication-documentation','hear','ichart','useful-files','notes','cards','quiz','exam','progress']]
+  ['Anatomy',['anatomy-physiology','skeleton','organs','respiratory']],
+  ['Study tools',['communication-documentation','hear','ichart','useful-files','notes','diagrams','cards','quiz','exam','progress']]
 ];
 function renderStudyNav(){
   const nav=document.querySelector('#nav');
