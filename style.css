@@ -539,3 +539,15 @@ body:has(.slide-deck-view) #app { min-height: 0; }
   border-color: #b45b65;
   color: #56232c;
 }
+
+.summary-review #cardiac-summary > .anatomy-toolbar {
+  height: auto;
+  min-height: 36px;
+  border-bottom: 0;
+}
+.summary-review #cardiac-summary .summary-answer-text {
+  gap: 5px;
+  padding-block: clamp(8px, 1vw, 13px);
+}
+.summary-review #cardiac-summary .summary-answer-text p { line-height: 1.5; }
+.summary-review #cardiac-summary .summary-answer-text [data-blank] { margin-block: 1px; }
