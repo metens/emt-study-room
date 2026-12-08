@@ -337,7 +337,6 @@ const CARDIAC_SUMMARY = {
     ['Patients with suspected ACS and hypoxemia may need supplemental ', 11,
       ' and prompt, safe ', 12, ' to definitive care. You may be able to assist patients who have their own ',
       13, ' according to your local protocol, when indicated and safe, to relieve ', 14, '.'],
-    ['Definitive treatment for an acute myocardial infarction occurs at the hospital. Treat suspected AMI as a time-sensitive disorder. Consider appropriate transportation destinations, activate systems of care, and obtain early 12-lead ECG, if possible.'],
     [15, ' may be used in the treatment of acute coronary syndrome when indicated and within local protocol.'],
     [16, ' is a chronic condition that can have life-threatening acute presentations. Recognize the signs and symptoms of acute pulmonary edema and treat aggressively.']
   ]
