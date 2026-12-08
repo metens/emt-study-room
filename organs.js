@@ -16,7 +16,7 @@ const ORGAN_SETS={
  ['Right ventricle',[5,535,190,46],['rv'],'Lower chamber pumping blood toward the lungs.',[396,479]],
  ['Left ventricle',[705,535,190,46],['lv'],'Lower chamber pumping blood into systemic circulation.',[549,469]]
  ]},
- throat:{title:'Throat & pharynx',image:'throat-study.webp',reference:'throat-reference.jpeg',width:1217,imageHeight:1293,crop:140,height:1153,note:'Use the colored key as three additional blanks: yellow, green, and purple. Hypopharynx and laryngopharynx are accepted as synonyms.',labels:[
+ throat:{title:'Throat & pharynx',image:'throat-refined.webp',reference:'throat-reference.jpeg',width:1216,imageHeight:1293,crop:140,height:1153,note:'Use the colored key as three additional blanks: yellow, green, and purple. Hypopharynx and laryngopharynx are accepted as synonyms.',labels:[
  ['Nasal cavity',[18,284,336,62],['nasal cavities'],'Space inside the nose.'],
  ['Nasopharynx',[776,255,329,64],[],'Yellow region: part of the pharynx behind the nasal cavity.'],
  ['Oropharynx',[776,323,329,64],[],'Green region: part of the pharynx behind the oral cavity.'],
