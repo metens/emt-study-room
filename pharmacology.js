@@ -54,3 +54,137 @@ window.PHARMACOLOGY = [
     "note": "Clarification: “severe glaucoma” should not be memorized as the sole universal contraindication. Labeling warns about narrow-angle glaucoma and eye exposure. Verify combination-product contents."
   }
 ];
+
+function medicationGames(root, studyItems) {
+  const drugs = window.PHARMACOLOGY;
+  const personalPrescriptions = new Set(['epinephrine', 'nitroglycerin', 'albuterol']);
+  const captions = {
+    oxygen: 'O₂',
+    epinephrine: 'EPI',
+    nitroglycerin: 'NTG',
+    naloxone: 'NARCAN',
+    charcoal: 'CHARCOAL',
+    aspirin: 'ASA',
+    glucose: 'GLUCOSE',
+    albuterol: 'MDI',
+    ipratropium: 'IPRA'
+  };
+  const packed = new Set();
+  let openCard = null;
+  let checked = false;
+  const panel = root.querySelector('#pharm-game-panel');
+  const picker = root.querySelector('#pharm-game-picker');
+  const image = drug => `<span class="medicture ${drug.id}" aria-hidden="true"><span>${captions[drug.id]}</span></span>`;
+  const name = drug => ({
+    epinephrine: 'EpiPen (epinephrine)',
+    albuterol: 'Albuterol inhaler',
+    nitroglycerin: 'Nitroglycerin'
+  })[drug.id] || drug.name;
+
+  function renderBag(focusId) {
+    panel.innerHTML = `<h2>Pack the EMT Bag</h2>
+      <p>Drag or tap each medication you’d stock for this classroom drill. Leave the patient’s own prescriptions on the shelf.</p>
+      <div class="med-workbench">
+        <div class="med-grid" id="pharm-shelf" aria-label="Medication shelf"></div>
+        <div class="med-bag" id="pharm-bag" aria-label="EMT bag">
+          <span class="med-bag-art" aria-hidden="true">✚</span><h3>EMT Bag</h3>
+          <p>${packed.size ? 'Tap an item to unpack it.' : 'Drop meds here'}</p>
+          <div class="med-grid" id="pharm-packed"></div>
+        </div>
+      </div>
+      <div class="actions"><button class="primary" id="pharm-check">Check bag</button><button id="pharm-reset">Reset</button></div>
+      <p role="status" id="pharm-score"></p>
+      <p class="storage-note">Classroom sorting rule. Actual stocking and administration depend on your service and medical direction. See the <a href="https://www.washingtoncountyor.gov/ems/responder-resources">Washington County EMS protocols</a>.</p>`;
+    let score = 0;
+    for (const drug of drugs) {
+      const inBag = packed.has(drug.id);
+      const correct = inBag !== personalPrescriptions.has(drug.id);
+      score += Number(correct);
+      const button = document.createElement('button');
+      button.id = 'pack-' + drug.id;
+      button.className = 'med-tile' + (checked ? (correct ? ' med-right' : ' med-wrong') : '');
+      button.type = 'button';
+      button.draggable = true;
+      button.innerHTML = image(drug) + `<strong>${name(drug)}</strong>` +
+        (checked ? `<small>${personalPrescriptions.has(drug.id) ? 'Patient’s own' : 'Stock in bag'}</small>` : '');
+      button.setAttribute('aria-label', `${name(drug)}, ${inBag ? 'unpack' : 'pack'}${checked ? (correct ? ', correctly placed' : ', move to the other area') : ''}`);
+      button.addEventListener('click', () => move(drug.id, !inBag));
+      button.addEventListener('dragstart', event => {
+        event.dataTransfer.setData('text/plain', drug.id);
+        event.dataTransfer.effectAllowed = 'move';
+      });
+      panel.querySelector(inBag ? '#pharm-packed' : '#pharm-shelf').append(button);
+    }
+    for (const [selector, toBag] of [['#pharm-bag', true], ['#pharm-shelf', false]]) {
+      const zone = panel.querySelector(selector);
+      zone.addEventListener('dragover', event => event.preventDefault());
+      zone.addEventListener('drop', event => {
+        event.preventDefault();
+        const id = event.dataTransfer.getData('text/plain');
+        if (drugs.some(drug => drug.id === id)) move(id, toBag);
+      });
+    }
+    panel.querySelector('#pharm-check').onclick = () => {
+      checked = true;
+      renderBag('pharm-check');
+    };
+    panel.querySelector('#pharm-reset').onclick = () => {
+      packed.clear();
+      checked = false;
+      renderBag('pharm-reset');
+    };
+    if (checked) panel.querySelector('#pharm-score').textContent = score === drugs.length
+      ? '9 of 9 placed correctly. Ready for dispatch!'
+      : `${score} of 9 placed correctly. Move the red cards to the other area.`;
+    if (focusId) document.getElementById(focusId)?.focus({preventScroll: true});
+  }
+
+  function move(id, toBag) {
+    if (toBag) packed.add(id);
+    else packed.delete(id);
+    renderBag('pack-' + id);
+  }
+
+  function renderCards(focusId) {
+    panel.innerHTML = `<h2>Medication Picture Cards</h2>
+      <p>Pick a picture to flip it. See how many details you can recall first.</p>
+      <div class="med-grid med-card-grid">${drugs.map(drug => `
+        <button type="button" id="picture-${drug.id}" class="med-tile" aria-expanded="${openCard === drug.id}" aria-controls="pharm-card-back">
+          ${image(drug)}<strong>${name(drug)}</strong>
+        </button>`).join('')}</div>
+      <div id="pharm-card-back"></div>`;
+    for (const drug of drugs) {
+      panel.querySelector('#picture-' + drug.id).onclick = () => {
+        openCard = openCard === drug.id ? null : drug.id;
+        renderCards(drug.id);
+      };
+    }
+    if (openCard) {
+      const drug = drugs.find(item => item.id === openCard);
+      const profile = studyItems.find(item => item.id === `pharm-${openCard}-note`);
+      const back = panel.querySelector('#pharm-card-back');
+      const title = document.createElement('h3');
+      title.textContent = name(drug);
+      const fields = document.createElement('dl');
+      for (const section of profile.body.split('\n\n')) {
+        const [label, ...lines] = section.split('\n');
+        const term = document.createElement('dt');
+        term.textContent = {'MEMORY HOOK': 'Study pearl', 'CHART CHECK': 'Chart check'}[label] || label;
+        const description = document.createElement('dd');
+        description.textContent = lines.join(' ');
+        fields.append(term, description);
+      }
+      back.append(title, fields);
+    }
+    if (focusId) {
+      document.getElementById('picture-' + focusId)?.focus({preventScroll: true});
+      if (openCard) panel.querySelector('#pharm-card-back').scrollIntoView({block: 'nearest'});
+    }
+  }
+
+  picker.onchange = () => {
+    if (picker.value === 'cards') renderCards();
+    else renderBag();
+  };
+  renderBag();
+}

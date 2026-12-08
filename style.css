@@ -551,3 +551,44 @@ body:has(.slide-deck-view) #app { min-height: 0; }
 }
 .summary-review #cardiac-summary .summary-answer-text p { line-height: 1.5; }
 .summary-review #cardiac-summary .summary-answer-text [data-blank] { margin-block: 1px; }
+
+/* Pharmacology picture games */
+.pharm-games { margin-bottom: 1.25rem; }
+.pharm-games .anatomy-study-picker { margin-bottom: 1rem; }
+.med-workbench { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; margin: 1rem 0; }
+.med-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; align-content: start; }
+.med-card-grid { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.med-tile { display: grid; justify-items: center; align-content: center; gap: .25rem; min-width: 0; min-height: 80px; padding: .35rem; margin: 0; text-align: center; line-height: 1.13; font-size: .78rem; overflow-wrap: anywhere; }
+.med-tile[aria-expanded="true"] { border-color: #b52148; background: #fff0f3; }
+.med-tile.med-right { border-color: #378456; background: #e0f4e7; }
+.med-tile.med-wrong { border-color: #c34454; background: #ffe2e6; }
+.med-bag { background: #fff0f3; border: 2px dashed #c55770; border-radius: 14px; padding: .6rem; text-align: center; min-width: 0; }
+.med-bag h3, .med-bag p { margin: .3rem 0 .55rem; }
+.med-bag-art { position: relative; display: inline-grid; place-items: center; width: 63px; height: 35px; margin-top: 7px; background: #ad254a; border-radius: 8px; color: white; font-size: 20px; }
+.med-bag-art::before { content: ""; position: absolute; top: -7px; width: 22px; height: 8px; border: 3px solid #ad254a; border-radius: 6px; }
+.medicture { position: relative; display: grid; place-items: center; width: 31px; height: 36px; margin: 7px 0 1px; border-radius: 6px 6px 4px 4px; background: #d4dce2; border: 1px solid #48546c; color: #172735; }
+.medicture::before { content: ""; position: absolute; inset: -6px 4px auto; height: 7px; border-radius: 3px 3px 0 0; background: #48546c; }
+.medicture span { background: #fff; font: 700 6px system-ui; padding: 2px 1px; border-radius: 2px; }
+.medicture.oxygen { width: 23px; background: #68b699; border-radius: 9px 9px 5px 5px; }
+.medicture.epinephrine { width: 16px; height: 42px; background: #fac858; border-radius: 5px; transform: rotate(19deg); }
+.medicture.epinephrine::before { inset-inline: 1px; background: #282e78; }
+.medicture.nitroglycerin { width: 23px; height: 29px; background: #ad5d32; }
+.medicture.naloxone { width: 39px; height: 20px; border-radius: 14px; background: #f5b9ae; }
+.medicture.naloxone::before { inset: -10px 15px auto; height: 12px; background: #fff; border: 1px solid #48546c; }
+.medicture.charcoal { width: 34px; background: #343745; }
+.medicture.aspirin { width: 36px; background: #e8aab2; border-style: dashed; }
+.medicture.aspirin::before { display: none; }
+.medicture.glucose { width: 26px; height: 38px; clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); background: #efb264; }
+.medicture.albuterol { width: 27px; background: #55a9d4; }
+.medicture.albuterol::after { content: ""; position: absolute; right: -10px; bottom: -1px; width: 12px; height: 12px; background: #55a9d4; border: 1px solid #48546c; border-left: 0; border-radius: 0 4px 4px 0; }
+.medicture.ipratropium { width: 15px; height: 37px; background: #bdaddc; border-radius: 5px; }
+.medicture.ipratropium::before { inset-inline: 3px; background: #6c5798; }
+#pharm-card-back:not(:empty) { padding: 1rem; margin-top: .75rem; border-radius: 12px; background: #fff0f3; }
+#pharm-card-back dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: .35rem; }
+#pharm-card-back dt { font-weight: 700; grid-column: 1 / -1; }
+#pharm-card-back dd { margin: 0 0 .45rem; grid-column: 1 / -1; }
+@media (max-width: 550px) {
+  .med-workbench { grid-template-columns: 1fr; gap: .5rem; }
+  .med-bag { padding: .4rem; }
+  .med-tile { min-height: 68px; }
+}
