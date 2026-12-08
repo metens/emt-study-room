@@ -477,4 +477,22 @@ function usefulFiles() {
 const initialHash=location.hash.slice(1);if(initialHash==='resp-emergencies-quiz'){view='quiz';selectedSet='resp-emergencies'}else if(initialHash==='vital-signs-exam'){view='exam';selectedSet='vitals-summary'}else if(['airway-deck-quiz','airway-deck-exam','airway-deck-cards'].includes(initialHash)){view={'airway-deck-quiz':'quiz','airway-deck-exam':'exam','airway-deck-cards':'cards'}[initialHash];selectedSet='airway-deck'}else if(['medical-quiz','medical-exam'].includes(initialHash)){view=initialHash==='medical-exam'?'exam':'quiz';selectedSet='medical-assessment'}else if(['shock-identify','shock-signs'].includes(initialHash)){view='quiz';selectedSet=initialHash}else if(initialHash==='pharm-dose-quiz'){view='quiz';selectedSet='pharmacology';fieldFilter='Dose / chart recall'}else if(['pharm-quiz','pharm-cards'].includes(initialHash)){view={'pharm-quiz':'quiz','pharm-cards':'cards'}[initialHash];selectedSet='pharmacology'}else if(initialHash==='airway-review'){view='quiz';selectedSet='airway-review'}else if(['airway-test','airway-quiz'].includes(initialHash)){view=initialHash==='airway-test'?'exam':'quiz';selectedSet='airway-images'}else{view=sections.some(x=>x[0]===initialHash)?initialHash:'home'}render();
 
 function pharmFilters(){return `<label class="filter-label">Medication<select onchange="drugFilter=this.value;updateList()"><option value="">All nine medications</option>${(window.PHARMACOLOGY||[]).map(d=>`<option value="${esc(d.name)}" ${drugFilter===d.name?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label><label class="filter-label">Recall category<select onchange="fieldFilter=this.value;updateList()"><option value="">All seven categories</option>${[...new Set(items.filter(x=>x.set==='pharmacology'&&x.field).map(x=>x.field))].map(f=>`<option value="${esc(f)}" ${fieldFilter===f?'selected':''}>${esc(f)}</option>`).join('')}</select></label>` }
-function pharmacology(){app.innerHTML=heading('Pharmacology','Practice with all nine medications from your course chart.')+`<section class="contentcard pharm-games"><div class="anatomy-study-picker"><label for="pharm-game-picker">Choose a brain game</label><select id="pharm-game-picker"><option value="bag">Pack the EMT Bag</option><option value="call">Medication Dispatch</option><option value="cards">Medication Picture Cards</option></select></div><div id="pharm-game-panel"></div></section>`+`<section class="hero"><div><div class="eyebrow">EMT PHARMACOLOGY · MEDICATION MEMORY LAB</div><h2>Test your medication recall.</h2><p>For each drug, recall: dose, indication, contraindications, precautions, route, action, and side effects.</p><div class="actions"><button class="primary" onclick="navigate('pharm-quiz')">Practice 63 questions</button><button onclick="navigate('pharm-dose-quiz')">Dose quiz · all 9 drugs →</button></div></div></section><section class="contentcard"><h2>A repeatable memory routine</h2><p>Say the drug’s <b>dose → reason to give → reasons to stop → precautions → route → action → side effects</b>. Use the medication and category filters to work on weak spots.</p><p class="storage-note">This is a study aid based on your chart, not a complete formulary or a standing order. Your chart’s “NREMT” and “OR” labels do not establish current scope of practice.</p></section>`;medicationPractice(app,items)}
+function pharmacology() {
+  app.innerHTML = `<section class="pharm-study">
+    <div class="shock-toolbar">
+      <h1>Pharmacology</h1>
+      <div class="shock-picker">
+        <label for="pharm-game-picker">Choose a brain game</label>
+        <select id="pharm-game-picker">
+          <option value="cards">Medication Picture Cards</option>
+          <option value="bag">Pack the EMT Bag</option>
+          <option value="call">Medication Dispatch</option>
+          <option value="pharm-quiz">Medication Quiz</option>
+          <option value="pharm-dose-quiz">Dose Quiz</option>
+        </select>
+      </div>
+    </div>
+    <div id="pharm-game-panel" class="contentcard pharm-games"></div>
+  </section>`;
+  medicationPractice(app, items);
+}

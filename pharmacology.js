@@ -156,11 +156,12 @@ function medicationBag(panel) {
 function medicationPictureCards(panel, studyItems) {
   const drugs = window.PHARMACOLOGY;
   let openCard = null;
+  let page = 0;
 
   function renderCards(focusId) {
     panel.innerHTML = `
-      <p>Pick a picture to flip it. See how many details you can recall first.</p>
-      <div class="med-grid med-card-grid">${drugs.map(drug => `
+      <p class="med-picture-prompt">Tap a medication to reveal its details.</p>
+      <div class="med-grid med-card-grid${openCard ? ' med-card-open' : ''}">${drugs.map(drug => `
         <button type="button" id="picture-${drug.id}" class="med-tile" aria-expanded="${openCard === drug.id}" aria-controls="pharm-card-back">
           ${medicationImage(drug)}<strong>${medicationName(drug)}</strong>
         </button>`).join('')}</div>
@@ -168,6 +169,7 @@ function medicationPictureCards(panel, studyItems) {
     for (const drug of drugs) {
       panel.querySelector('#picture-' + drug.id).onclick = () => {
         openCard = openCard === drug.id ? null : drug.id;
+        page = 0;
         renderCards(drug.id);
       };
     }
@@ -178,7 +180,16 @@ function medicationPictureCards(panel, studyItems) {
       const title = document.createElement('h3');
       title.textContent = medicationName(drug);
       const fields = document.createElement('dl');
-      for (const section of profile.body.split('\n\n')) {
+      const sections = profile.body.split('\n\n');
+      const pageSize = 2;
+      const pages = Math.ceil(sections.length / pageSize);
+      const controls = document.createElement('div');
+      controls.className = 'actions med-card-pages';
+      controls.innerHTML = `<button type="button" data-page="-1" ${page === 0 ? 'disabled' : ''}>Previous</button>
+        <span>${page + 1} / ${pages}</span>
+        <button type="button" data-page="1" ${page + 1 === pages ? 'disabled' : ''}>Next</button>
+        <button type="button" data-close-card>All medications</button>`;
+      for (const section of sections.slice(page * pageSize, (page + 1) * pageSize)) {
         const [label, ...lines] = section.split('\n');
         const term = document.createElement('dt');
         term.textContent = {'MEMORY HOOK': 'Study pearl', 'CHART CHECK': 'Chart check'}[label] || label;
@@ -186,11 +197,22 @@ function medicationPictureCards(panel, studyItems) {
         description.textContent = lines.join(' ');
         fields.append(term, description);
       }
-      back.append(title, fields);
+      back.append(title, fields, controls);
+      for (const button of controls.querySelectorAll('[data-page]')) {
+        button.onclick = () => {
+          page += Number(button.dataset.page);
+          renderCards();
+          const action = panel.querySelector(`[data-page="${button.dataset.page}"]:not([disabled])`);
+          (action || panel.querySelector('[data-close-card]')).focus({preventScroll: true});
+        };
+      }
+      controls.querySelector('[data-close-card]').onclick = () => {
+        openCard = null;
+        renderCards(drug.id);
+      };
     }
     if (focusId) {
       document.getElementById('picture-' + focusId)?.focus({preventScroll: true});
-      if (openCard) panel.querySelector('#pharm-card-back').scrollIntoView({block: 'nearest'});
     }
   }
 
@@ -383,11 +405,12 @@ function medicationPractice(root, studyItems) {
   const picker = root.querySelector('#pharm-game-picker');
   const panel = root.querySelector('#pharm-game-panel');
   picker.onchange = () => {
-    if (picker.value === 'call') medicationDispatch(panel);
+    if (picker.value.startsWith('pharm-')) navigate(picker.value);
+    else if (picker.value === 'call') medicationDispatch(panel);
     else if (picker.value === 'cards') medicationPictureCards(panel, studyItems);
     else medicationBag(panel);
   };
-  medicationBag(panel);
+  picker.onchange();
 }
 
 const lastMedicationCallKey = 'emt-last-medication-call-title';
@@ -423,16 +446,14 @@ function medicationDispatch(panel) {
     </button>`;
     panel.innerHTML = `
       <h2>Medication Dispatch</h2>
-      <section class="med-call-patient" aria-label="Patient condition">
-        <span class="tag">Call ${index + 1} of ${rounds.length}</span>
+      <details class="med-call-patient" open><summary>Patient condition · Call ${index + 1} of ${rounds.length}</summary>
         <h3>${call.title}</h3><p>${call.patient}</p>
-      </section>
-      <p>Drag or tap a medication to place it in the EMT’s hand. Then enter the dose and units.</p>
+        <button type="button" class="med-choose-treatment">Choose treatment</button>
+      </details>
       <div class="med-workbench med-call-workbench">
         <div>
           <h3>EMT bag</h3><div class="med-grid">${shelf.map(tile).join('')}</div>
-          <h3>Patient’s own medication</h3>
-          ${nearby.length ? `<div class="med-grid">${nearby.map(tile).join('')}</div>` : '<p class="muted">No personal medication nearby.</p>'}
+          ${nearby.length ? `<h3>Patient’s own medication</h3><div class="med-grid">${nearby.map(tile).join('')}</div>` : ''}
         </div>
         <form id="med-call-form">
           <div class="med-bag med-hand" id="med-call-hand" aria-label="EMT’s hand">
@@ -450,6 +471,11 @@ function medicationDispatch(panel) {
       </div>
       <p class="storage-note">Course practice with specified orders and products. Use your service’s <a href="https://www.washingtoncountyor.gov/ems/responder-resources">current protocols</a> for patient care.</p>`;
 
+    const patient = panel.querySelector('.med-call-patient');
+    panel.querySelector('.med-choose-treatment').onclick = () => {
+      patient.open = false;
+      panel.querySelector('[data-medication]').focus({preventScroll: true});
+    };
     const form = panel.querySelector('#med-call-form');
     const hand = panel.querySelector('#med-call-hand');
     const input = panel.querySelector('#med-call-dose');
@@ -516,7 +542,6 @@ function medicationDispatch(panel) {
           `Hint 3 of 3 · ${call.debrief}`
         ];
         feedback.textContent = `Correct medication. ${hints[Math.min(doseMisses, 3)]}`;
-        input.focus();
         return;
       }
       cleared = true;
@@ -525,7 +550,7 @@ function medicationDispatch(panel) {
       form.querySelector('[type="submit"]').disabled = true;
       for (const button of buttons) button.disabled = true;
       feedback.textContent = call.debrief;
-      next.focus();
+      next.focus({preventScroll: true});
     };
     next.onclick = () => {
       if (index + 1 === rounds.length) {
