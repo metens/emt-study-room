@@ -23,25 +23,6 @@ const RESPIRATORY_PANELS = [
     ]
   },
   {
-    title: 'Upper airway',
-    viewBox: [-105, 0, 825, 350],
-    instruction: 'Trace inhaled air from the nostril toward the trachea.',
-    drawing: `<path d="M330 42 C229 24 160 70 157 121 L123 160 Q116 171 137 177 L149 183 L153 213 Q157 241 200 239 L225 241 Q232 276 201 331 L386 331 Q345 281 354 231 Q401 186 404 126 Q404 67 330 42Z" fill="#f7decb" stroke="#76534a" stroke-width="3"/>
-      <path d="M141 172 Q145 132 197 124 Q248 119 281 145 L291 177 Q249 151 198 161 L146 179Z" fill="#f38699" stroke="#963f57" stroke-width="3"/>
-      <path d="M155 191 Q208 177 261 192 Q226 224 161 207Z" fill="#dc7b7c" stroke="#963f57" stroke-width="2"/>
-      <path d="M274 140 Q300 150 302 180 L302 230 Q295 244 280 237 L279 188 Q276 169 263 157Z" fill="#af85bf" stroke="#694671" stroke-width="2"/>
-      <path d="M278 229 Q294 220 310 232 L307 259 Q293 268 278 258Z" fill="#76b1da" stroke="#31546a" stroke-width="2"/>
-      <path d="M285 259 H308 L319 338 H294Z" fill="#a6ccdf" stroke="#31546a" stroke-width="2"/>
-      <path d="M287 272h23 m-21 14h23 m-21 14h23 m-21 14h23 m-21 14h23" stroke="#47768e" stroke-width="3"/>
-      <g fill="none" stroke="#264342" stroke-width="2"><path d="M142 177H63 M194 142L229 89H358 M292 191H488 M307 243L346 280H481"/></g>`,
-    targets: [
-      ['Nostril', [-99, 156, 163, 42], 'Air enters through the nostril during nasal breathing.', ["Naris","Nares","Nose"]],
-      ['Nasal cavity', [356, 68, 167, 42], 'Helps warm, moisten and filter inhaled air.'],
-      ['Pharynx', [485, 170, 169, 42], 'A shared passage for air and food behind the nose and mouth.'],
-      ['Larynx', [479, 259, 164, 42], 'The voice box connects the pharynx to the trachea.', ["Voice box","Voicebox"]]
-    ]
-  },
-  {
     title: 'Alveolar gas exchange',
     viewBox: [-70, 0, 900, 310],
     instruction: 'Label the two structures and the direction of each gas. The upper chamber contains alveolar air and the lower channel contains blood.',
