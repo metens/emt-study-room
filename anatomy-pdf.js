@@ -624,68 +624,6 @@ const ANATOMY_PDF_ROUNDS = [
   }
  },
  {
-  "title": "Abdominal quadrants and diaphragm",
-  "width": 1100,
-  "height": 560,
-  "diagram": "/diagrams/abdominal-quadrants.svg",
-  "reference": "/diagrams/abdominal-quadrants-reference.svg",
-  "referenceSize": [
-   1100,
-   560
-  ],
-  "labels": [
-   [
-    279,
-    57,
-    157,
-    31,
-    [
-     "Right upper quadrant",
-     "RUQ"
-    ]
-   ],
-   [
-    664,
-    57,
-    157,
-    31,
-    [
-     "Left upper quadrant",
-     "LUQ"
-    ]
-   ],
-   [
-    279,
-    453,
-    157,
-    31,
-    [
-     "Right lower quadrant",
-     "RLQ"
-    ]
-   ],
-   [
-    664,
-    453,
-    157,
-    31,
-    [
-     "Left lower quadrant",
-     "LLQ"
-    ]
-   ],
-   [
-    44,
-    79,
-    200,
-    32,
-    [
-     "Diaphragm"
-    ]
-   ]
-  ]
- },
- {
   "title": "Abdominal organs and quadrants",
   "width": 1100,
   "height": 560,
