@@ -722,8 +722,8 @@ const ANATOMY_PDF_ROUNDS = [
     200,
     32,
     [
-     "Colon",
      "Large intestine",
+     "Colon",
      "Ascending colon"
     ]
    ],
