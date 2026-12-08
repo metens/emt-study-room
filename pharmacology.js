@@ -84,16 +84,21 @@ function medicationBag(panel) {
   function renderBag(focusId) {
     panel.innerHTML = `<h2>Pack the EMT Bag</h2>
       <p>Drag or tap each medication you’d stock for this classroom drill. Leave the patient’s own prescriptions on the shelf.</p>
-      <div class="med-workbench">
-        <div class="med-grid" id="pharm-shelf" aria-label="Medication shelf"></div>
+      <div class="med-workbench med-pack-workbench">
+        <section class="med-pack-shelf" aria-labelledby="pharm-shelf-heading">
+          <h3 id="pharm-shelf-heading">Medication shelf</h3>
+          <div class="med-grid" id="pharm-shelf"></div>
+        </section>
         <div class="med-bag" id="pharm-bag" aria-label="EMT bag">
           <span class="med-bag-art" aria-hidden="true">✚</span><h3>EMT Bag</h3>
           <p>${packed.size ? 'Tap an item to unpack it.' : 'Drop meds here'}</p>
           <div class="med-grid" id="pharm-packed"></div>
         </div>
       </div>
-      <div class="actions"><button class="primary" id="pharm-check">Check bag</button><button id="pharm-reset">Reset</button></div>
-      <p role="status" id="pharm-score"></p>
+      <div class="med-pack-footer">
+        <div class="actions"><button class="primary" id="pharm-check">Check bag</button><button id="pharm-reset">Reset</button></div>
+        <p role="status" id="pharm-score"></p>
+      </div>
       <p class="storage-note">Classroom sorting rule. Actual stocking and administration depend on your service and medical direction. See the <a href="https://www.washingtoncountyor.gov/ems/responder-resources">Washington County EMS protocols</a>.</p>`;
     let score = 0;
     for (const drug of bagOrder) {
@@ -590,6 +595,7 @@ function medicationDispatch(panel) {
       event.preventDefault();
       if (cleared) return;
       input.blur();
+      patient.open = false;
       clearFeedback();
       if (!selected) {
         feedback.textContent = 'Place a medication in the EMT’s hand first.';
