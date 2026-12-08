@@ -45,7 +45,36 @@ let organSet='heart';const organRounds={heart:{},throat:{},lungs:{}};let organRe
 function organNormalize(v){return String(v??'').toLowerCase().trim().replace(/[()]/g,'').replace(/[-–]/g,' ').replace(/\s+/g,' ')}
 function organCorrect(x,v){return [x.answer,...x.aliases].some(a=>organNormalize(a)===organNormalize(v))}
 function switchOrgan(key){if(!ORGAN_SETS[key])return;organSet=key;organRevealed=false;organPractice()}
-function organPractice(){const set=ORGAN_SETS[organSet],answers=organRounds[organSet];app.innerHTML=heading('Heart, throat & lung anatomy.','Fill the blanks on your three supplied diagrams. Each activity keeps its own answers while you switch tabs.')+`<div class="toolbar">${Object.entries(ORGAN_SETS).map(([key,s])=>`<button aria-pressed="${key===organSet}" class="${key===organSet?'primary':''}" onclick="switchOrgan('${key}')">${s.title} · ${s.labels.length}</button>`).join('')}</div><div class="toolbar"><button class="primary" onclick="checkOrgan()">Check answers</button><button onclick="revealOrgan()">Reveal answers</button><button onclick="resetOrgan()">Try again</button><a class="button" href="/resources/${set.image}" target="_blank" rel="noopener">Original reference ↗</a></div><p class="notice">${esc(set.note)}</p><p id="organ-status" role="status" aria-live="polite">${set.labels.length} blanks · Type directly into the boxes on the diagram. Common synonyms and capitalization are accepted.</p><div class="anatomy-scroll" tabindex="0" aria-label="Anatomy diagram. Scroll sideways on small screens."><div class="skeleton-canvas" style="height:${set.height}px"><img src="/resources/${set.image}" style="top:-${set.crop}px" alt="${set.title} organ with numbered blanks replacing bone labels.">${(set.masks||[]).map(([x,y,w,h])=>`<span class="anatomy-mask" style="left:${x}px;top:${y-set.crop}px;width:${w}px;height:${h}px;font:12px system-ui;padding:5px">Posterior skull not shown</span>`).join('')}${set.labels.map(x=>{const [left,top,width,height]=x.box;return `<label class="anatomy-blank skeleton-blank" style="left:${left}px;top:${top-set.crop}px;width:${width}px;height:${height}px"><span>${x.id+1}</span><input id="organ-${x.id}" aria-label="Organ blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="" value="${esc(answers[x.id]||'')}" oninput="editOrgan(${x.id},this.value)"></label>`}).join('')}</div></div><p class="source">User-supplied references: heart — Cardiology Associates of Michigan; pharynx — Cleveland Clinic; lungs — WisTech Open / OpenStax-derived illustration. Practice overlays added. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy" target="_blank" rel="noopener">Heart reference ↗</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system" target="_blank" rel="noopener">Airway reference ↗</a></p>`}
+function organPractice(){
+  const set=ORGAN_SETS[organSet], answers=organRounds[organSet];
+  const width=709, imageHeight=1536;
+  const position=([x,y,w,h])=>`left:${x/width*100}%;top:${(y-set.crop)/set.height*100}%;width:${w/width*100}%;height:${h/set.height*100}%`;
+  app.innerHTML=`<section class="anatomy-compact skeleton-study">
+    <div class="anatomy-toolbar">
+      <h1>Heart, throat &amp; lung anatomy</h1>
+      <div class="anatomy-actions">
+        <button class="primary" onclick="checkOrgan()">Check answers</button>
+        <button onclick="revealOrgan()">Reveal answers</button>
+        <button onclick="resetOrgan()">Try again</button>
+      </div>
+    </div>
+    <div class="anatomy-actions" style="justify-content:center">
+      ${Object.entries(ORGAN_SETS).map(([key,diagram])=>`<button aria-pressed="${key===organSet}" class="${key===organSet?'primary':''}" onclick="switchOrgan('${key}')">${diagram.title} · ${diagram.labels.length}</button>`).join('')}
+    </div>
+    <p id="organ-status" role="status" aria-live="polite" style="margin:0;font-size:13px">${set.labels.length} blanks · Type in the boxes.</p>
+    <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio:${width/set.height};aspect-ratio:${width}/${set.height};overflow:hidden;background:white">
+      <img src="/resources/${set.image}" alt="${set.title} diagram with answer blanks" style="position:absolute;top:-${set.crop/set.height*100}%;height:${imageHeight/set.height*100}%">
+      ${(set.masks||[]).map(box=>`<span class="anatomy-mask" aria-hidden="true" style="${position(box)}"></span>`).join('')}
+      ${set.labels.map(label=>`<label class="anatomy-blank skeleton-blank" style="${position(label.box)}">
+        <input id="organ-${label.id}" aria-label="Organ blank ${label.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(answers[label.id]||'')}" oninput="editOrgan(${label.id},this.value)">
+      </label>`).join('')}
+    </div></div>
+    <details><summary>Diagram notes and references</summary>
+      <p>${esc(set.note)}</p><a href="/resources/${set.image}" target="_blank" rel="noopener">Original reference ↗</a>
+      <p class="source">User-supplied references: heart — Cardiology Associates of Michigan; pharynx — Cleveland Clinic; lungs — WisTech Open / OpenStax-derived illustration. Practice overlays added. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy" target="_blank" rel="noopener">Heart reference ↗</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system" target="_blank" rel="noopener">Airway reference ↗</a></p>
+    </details>
+  </section>`;
+}
 function editOrgan(id,value){
   if(!ORGAN_SETS[organSet].labels[id])return;
   organRounds[organSet][id]=value;
