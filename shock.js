@@ -388,19 +388,22 @@ const shockCases = [
 ].map(([title, prompt, answer, explanation]) => ({title, prompt, answer, explanation}));
 
 function shockStudy() {
-  app.innerHTML = heading('Types of shock', 'Recognize the mechanism from a picture, a description, or a patient’s findings.') + `
-    <section class="contentcard">
-      <div class="anatomy-study-picker">
+  app.innerHTML = `
+    <section class="shock-study">
+      <div class="shock-toolbar">
+        <h1>Types of shock</h1>
+        <div class="shock-picker">
         <label for="shock-mode">Choose a brain game</label>
         <select id="shock-mode">
           <option value="pictures">Shock Picture Cards</option>
           <option value="identify">Identify the Shock</option>
           <option value="cases">Patient Scenarios</option>
         </select>
+        </div>
       </div>
-      <div id="shock-game"></div>
-    </section>
-    <button onclick="navigate('shock-signs')">Practice matching signs and symptoms</button>`;
+      <div id="shock-game" class="contentcard"></div>
+      <button class="shock-extra" onclick="navigate('shock-signs')">Practice matching signs and symptoms</button>
+    </section>`;
   const panel = app.querySelector('#shock-game');
   const picker = app.querySelector('#shock-mode');
   picker.onchange = () => {
@@ -450,15 +453,16 @@ function shockRounds(panel, questions, title) {
   let index = 0;
   function renderRound() {
     const question = rounds[index];
-    panel.innerHTML = `<h2 tabindex="-1">${esc(title)}</h2>
-      <p class="tag">${index + 1} of ${rounds.length}</p>
-      ${question.title ? `<h3>${esc(question.title)}</h3>` : ''}
-      <p>${esc(question.prompt)}</p>
-      ${question.title ? '<p><strong>Which type of shock best fits this presentation?</strong></p>' : ''}
-      <div class="shock-answer-grid">${shuffle(SHOCK_PROFILES).map(profile =>
+    panel.innerHTML = `<div class="shock-round-heading"><h2 tabindex="-1">${esc(title)}</h2>
+      <span class="tag">${index + 1} of ${rounds.length}</span></div>
+      <div class="shock-round"><div class="shock-prompt">
+        ${question.title ? `<h3>${esc(question.title)}</h3>` : ''}
+        <p>${esc(question.prompt)}</p>
+      </div><div class="shock-response">
+      <div class="shock-answer-grid" aria-label="Which type of shock best fits?">${shuffle(SHOCK_PROFILES).map(profile =>
         `<button type="button" data-answer="${profile.id}">${esc(profile.name)}</button>`).join('')}</div>
       <p id="shock-feedback" role="status"></p>
-      <button type="button" class="primary" id="shock-next" hidden>${index === rounds.length - 1 ? 'Replay' : 'Next'}</button>`;
+      <button type="button" class="primary" id="shock-next" hidden>${index === rounds.length - 1 ? 'Replay' : 'Next'}</button></div></div>`;
     const answers = panel.querySelectorAll('[data-answer]');
     const next = panel.querySelector('#shock-next');
     for (const button of answers) {
