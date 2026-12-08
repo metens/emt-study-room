@@ -693,3 +693,36 @@ body:has(.shock-study) main > header, body:has(.shock-study) footer { display: n
     grid-template-columns: repeat(2,minmax(0,1fr)); align-self: start;
   }
 }
+
+.shock-card-controls { display: none; }
+@media (max-width: 560px), (max-height: 520px) {
+  body:has(.shock-study) .site-topbar { display: flex; flex-wrap: wrap; gap: 0 10px; padding-block: 4px; }
+  body:has(.shock-study) .site-topbar .brand { font-size: 14px; }
+  body:has(.shock-study) .site-topbar .brand .mark { width: 26px; height: 26px; }
+  body:has(.shock-study) .site-topbar nav { flex: 1 1 265px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  body:has(.shock-study) .study-nav-group summary { min-height: 24px; padding: 2px; font-size: 11px; }
+  body:has(.shock-study) main { padding-inline: 8px; }
+  .shock-study { padding-block: 4px; }
+  .shock-toolbar { margin-bottom: 4px; }
+  .shock-study #shock-game { padding: 7px; }
+  .shock-study .shock-picture-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shock-study .shock-picture-card img { max-height: min(32dvh, 215px); }
+  .shock-study:has(#shock-card-detail:not(:empty)) #shock-game > p { display: none; }
+  .shock-study:has(#shock-card-detail:not(:empty)) .shock-picture-grid { grid-template-columns: 1fr; }
+  .shock-study:has(#shock-card-detail:not(:empty)) .shock-picture-card[aria-expanded="false"] { display: none; }
+  .shock-study .shock-picture-card[aria-expanded="true"] { outline: 0; }
+  .shock-study .shock-picture-card[aria-expanded="true"] img { max-height: min(25dvh, 172px); }
+  .shock-study .shock-card-section:not([data-current]) { display: none; }
+  .shock-card-controls { display: flex; flex-wrap: wrap; gap: 4px; }
+  .shock-card-controls button { margin: 0; padding: 4px 7px; min-height: 34px; font-size: 12px; }
+  .shock-card-controls [aria-pressed="true"] { background: #fff; border-color: #ad254a; }
+  .shock-study .shock-round:has(#shock-next:not([hidden])) .shock-prompt { display: none; }
+  .shock-study .shock-round:has(#shock-next:not([hidden])) { display: block; }
+}
+@media (max-height: 520px) and (min-width: 520px) {
+  .shock-study .shock-picture-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .shock-study .shock-picture-card img { max-height: 54dvh; }
+  .shock-study:has(#shock-card-detail:not(:empty)) #shock-game { display: grid; grid-template-columns: minmax(105px,.5fr) minmax(0,1.5fr); gap: 4px 10px; }
+  .shock-study:has(#shock-card-detail:not(:empty)) #shock-game > h2 { grid-column: 1 / -1; }
+  .shock-study .shock-picture-card[aria-expanded="true"] img { max-height: min(52dvh, 180px); }
+}

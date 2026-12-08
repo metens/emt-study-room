@@ -439,9 +439,36 @@ function shockPictures(panel) {
       for (const option of buttons) option.setAttribute('aria-expanded', String(opening && option === button));
       const profile = SHOCK_PROFILES.find(item => item.id === button.dataset.shock);
       detail.innerHTML = opening ? `<h3>${esc(profile.name)} · ${esc(profile.hook)}</h3>
-        <p>${esc(profile.mechanism)}</p><p><strong>Common causes</strong> ${esc(profile.causes)}</p>
-        <p><strong>Findings</strong> ${esc(profile.signs)}</p><p>${esc(profile.distinction)}</p>
-        <a href="${esc(profile.url)}" target="_blank" rel="noopener">Clinical reference ↗</a>` : '';
+        <div class="shock-card-sections">
+          <section class="shock-card-section" data-current>
+            <p>${esc(profile.mechanism)}</p><p><strong>Common causes</strong> ${esc(profile.causes)}</p>
+          </section>
+          <section class="shock-card-section"><p><strong>Findings</strong> ${esc(profile.signs)}</p></section>
+          <section class="shock-card-section"><p>${esc(profile.distinction)}</p>
+            <a href="${esc(profile.url)}" target="_blank" rel="noopener">Clinical reference ↗</a>
+          </section>
+        </div>
+        <div class="shock-card-controls">
+          <button type="button" data-card-section="0" aria-pressed="true">Overview</button>
+          <button type="button" data-card-section="1" aria-pressed="false">Findings</button>
+          <button type="button" data-card-section="2" aria-pressed="false">Study tip</button>
+          <button type="button" class="shock-card-back">All cards</button>
+        </div>` : '';
+      if (!opening) return;
+      const sections = detail.querySelectorAll('.shock-card-section');
+      const tabs = detail.querySelectorAll('[data-card-section]');
+      for (const tab of tabs) {
+        tab.onclick = () => {
+          for (const [index, section] of sections.entries()) {
+            section.toggleAttribute('data-current', index === Number(tab.dataset.cardSection));
+          }
+          for (const option of tabs) option.setAttribute('aria-pressed', String(option === tab));
+        };
+      }
+      detail.querySelector('.shock-card-back').onclick = () => {
+        button.click();
+        button.focus({preventScroll: true});
+      };
     };
   }
 }
@@ -475,7 +502,7 @@ function shockRounds(panel, questions, title) {
         panel.querySelector('#shock-feedback').textContent =
           `${correct ? 'Correct.' : 'Best answer: ' + profile.name + '.'} ${question.explanation}`;
         next.hidden = false;
-        next.focus();
+        next.focus({preventScroll: true});
       };
     }
     next.onclick = () => {
@@ -487,7 +514,7 @@ function shockRounds(panel, questions, title) {
         index = 0;
       }
       renderRound();
-      panel.querySelector('h2').focus();
+      panel.querySelector('h2').focus({preventScroll: true});
     };
   }
   renderRound();
