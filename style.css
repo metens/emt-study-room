@@ -972,3 +972,39 @@ body:has(.flow-practice) main > header, body:has(.flow-practice) footer { displa
   .flow-practice .assessment-canvas { width: min(100%, calc(100cqh * 890 / 1076)); }
   .flow-bank { align-self: start; }
 }
+
+.flow-mobile-controls { display: none; }
+.flow-art { position: relative; }
+.flow-art > img { display: block; width: 100%; height: auto; pointer-events: none; }
+@media (max-width: 700px), (max-height: 600px) {
+  .flow-mobile-controls { display: grid; gap: 3px; min-width: 0; }
+  .flow-part-switch { display: flex; gap: 4px; }
+  .flow-part-switch button { flex: 1; margin: 0; min-height: 29px; padding: 3px 4px; font-size: 12px; }
+  .flow-part-switch [aria-pressed="true"] { background: #274774; color: white; }
+  .flow-practice .assessment-canvas {
+    --chart-ratio: 830 / 635;
+    --chart-width: 107.23%;
+    --chart-shift: 0%;
+    width: min(100%, calc(max(115px, 100dvh - 288px) * var(--chart-ratio)));
+    aspect-ratio: var(--chart-ratio);
+    overflow: clip;
+  }
+  .flow-practice[data-flow-view="lower"] .assessment-canvas {
+    --chart-ratio: 575 / 476;
+    --chart-width: 154.79%;
+    --chart-shift: -55.762%;
+  }
+  .flow-practice .flow-art { position: absolute; inset: 0 auto auto 0; width: var(--chart-width); transform: translateY(var(--chart-shift)); }
+  .flow-practice[data-flow-view="upper"] [data-chart-part="lower"],
+  .flow-practice[data-flow-view="lower"] [data-chart-part="upper"] { display: none; }
+  .flow-practice .assessment-slot { overflow: visible; font-size: clamp(8px, 2.1cqw, 12px); }
+  .flow-practice .assessment-slot span { max-height: 100%; overflow: hidden; }
+  .flow-practice .assessment-slot::before { content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, 24px); transform: translateY(-50%); }
+  .flow-practice .assessment-slot:focus-visible { z-index: 2; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 520px) {
+  .flow-board { grid-template-columns: minmax(0,1.6fr) minmax(150px,1fr); }
+  .flow-mobile-controls { grid-column: 2; grid-row: 1; }
+  .flow-diagram { grid-column: 1; grid-row: 1; }
+  .flow-practice .assessment-canvas { width: min(100%, calc(max(105px, 100dvh - 168px) * var(--chart-ratio))); }
+}

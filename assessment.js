@@ -22,6 +22,13 @@ const ASSESSMENT_STEPS=[
  ['priority','Orange intervention used → chart says Code 3',[299,1004,153,43]]
 ].map(([id,label,box],i)=>({id,label,box,number:i+1}));
 let assessmentState=null;
+let flowPart = 'upper';
+
+function switchFlowPart(part) {
+  flowPart = part;
+  assessmentPractice();
+  document.querySelector(`[data-flow-part="${part}"]`)?.focus({preventScroll: true});
+}
 function initAssessment(){if(!assessmentState)resetAssessment(false)}
 function resetAssessment(draw=true){assessmentState={placements:{},selected:null,checked:false,revealed:false,order:shuffle(ASSESSMENT_STEPS.map(s=>s.id)),message:'Select a label, then tap a blank, or drag it into place.'};if(draw)assessmentPractice()}
 function assessmentPractice() {
@@ -30,7 +37,7 @@ function assessmentPractice() {
   const used = Object.values(s.placements);
   const correct = ASSESSMENT_STEPS.filter(step => s.placements[step.id] === step.id).length;
   const ordered = s.order.map(id => ASSESSMENT_STEPS.find(step => step.id === id));
-  app.innerHTML = `<section class="flow-practice">
+  app.innerHTML = `<section class="flow-practice" data-flow-view="${flowPart}">
     <div class="flow-toolbar">
       <h1>Primary assessment flowchart</h1>
       <div class="flow-actions">
@@ -43,26 +50,34 @@ function assessmentPractice() {
     </div>
     <div class="assessment-status" role="status">${esc(s.message)} <b>${used.length}/${ASSESSMENT_STEPS.length} placed${s.checked ? ' · '+correct+'/'+ASSESSMENT_STEPS.length+' correct' : ''}</b></div>
     <div class="flow-board">
-      <div class="flow-label-picker">
+      <div class="flow-mobile-controls">
+        <div class="flow-part-switch" role="group" aria-label="Chart view">
+          <button type="button" data-flow-part="upper" aria-pressed="${flowPart === 'upper'}" onclick="switchFlowPart('upper')">Top of chart</button>
+          <button type="button" data-flow-part="lower" aria-pressed="${flowPart === 'lower'}" onclick="switchFlowPart('lower')">Bottom of chart</button>
+        </div>
+        <div class="flow-label-picker">
         <label for="flow-label">Choose a label</label>
         <select id="flow-label" onchange="selectAssessment(this.value)">
           <option value="">Select an answer</option>
           ${ordered.filter(step => !used.includes(step.id)).map(step => `<option value="${step.id}" ${s.selected === step.id ? 'selected' : ''}>${esc(step.label)}</option>`).join('')}
         </select>
+        </div>
       </div>
       <div class="flow-diagram" aria-label="Primary assessment flowchart">
         <div class="assessment-canvas">
+          <div class="flow-art">
           <img src="/resources/primary-assessment-original.png" alt="Course flowchart with 20 answer blanks">
           ${ASSESSMENT_STEPS.map(step => {
             const placed = ASSESSMENT_STEPS.find(item => item.id === s.placements[step.id]);
             const [left, top, width, height] = step.box;
-            return `<button type="button" id="assessment-slot-${step.id}" class="assessment-slot ${placed ? 'filled' : ''} ${s.checked ? (placed?.id === step.id ? 'is-correct' : 'is-wrong') : ''}"
+            return `<button type="button" id="assessment-slot-${step.id}" data-chart-part="${top + height / 2 < 620 ? 'upper' : 'lower'}" class="assessment-slot ${placed ? 'filled' : ''} ${s.checked ? (placed?.id === step.id ? 'is-correct' : 'is-wrong') : ''}"
               style="left:${left/890*100}%;top:${top/1076*100}%;width:${width/890*100}%;height:${height/1076*100}%"
               onclick="placeAssessment('${step.id}')" ondragover="event.preventDefault();event.dataTransfer.dropEffect='move'" ondrop="dropAssessment(event,'${step.id}')"
               aria-label="Blank ${step.number}${placed ? ', '+esc(placed.label) : ', empty'}${s.checked ? (placed?.id === step.id ? ', correct' : ', incorrect') : ''}">
               <span>${placed ? esc(placed.label) : step.number}</span>
             </button>`;
           }).join('')}
+          </div>
         </div>
       </div>
       <section class="flow-bank" aria-label="Draggable answer bank">
@@ -77,7 +92,7 @@ function assessmentPractice() {
 }
 
 function selectAssessment(id){initAssessment();if(Object.values(assessmentState.placements).includes(id))return;assessmentState.selected=!id||assessmentState.selected===id?null:id;assessmentState.message=assessmentState.selected?'Selected: '+ASSESSMENT_STEPS.find(x=>x.id===id).label+'. Choose a numbered blank.':'Selection cleared.';assessmentPractice()}
-function placeAssessment(slot,id=assessmentState?.selected){initAssessment();if(!ASSESSMENT_STEPS.some(x=>x.id===slot))return;const s=assessmentState;if(id&&ASSESSMENT_STEPS.some(x=>x.id===id)){for(const k of Object.keys(s.placements))if(s.placements[k]===id)delete s.placements[k];s.placements[slot]=id;s.message='Placed: '+ASSESSMENT_STEPS.find(step=>step.id===id).label+'.'}else if(s.placements[slot]){delete s.placements[slot];s.message='Label returned to the answer bank.'}else{s.message='Choose a label from the answer bank first.'}s.selected=null;s.checked=false;s.revealed=false;assessmentPractice();document.getElementById('assessment-slot-'+slot)?.focus({preventScroll:true})}
+function placeAssessment(slot,id=assessmentState?.selected){initAssessment();if(!ASSESSMENT_STEPS.some(x=>x.id===slot))return;const s=assessmentState;if(s.revealed&&!id){s.message=ASSESSMENT_STEPS.find(step=>step.id===slot).label;assessmentPractice();document.getElementById('assessment-slot-'+slot)?.focus({preventScroll:true});return}if(id&&ASSESSMENT_STEPS.some(x=>x.id===id)){for(const k of Object.keys(s.placements))if(s.placements[k]===id)delete s.placements[k];s.placements[slot]=id;s.message='Placed: '+ASSESSMENT_STEPS.find(step=>step.id===id).label+'.'}else if(s.placements[slot]){delete s.placements[slot];s.message='Label returned to the answer bank.'}else{s.message='Choose a label from the answer bank first.'}s.selected=null;s.checked=false;s.revealed=false;assessmentPractice();document.getElementById('assessment-slot-'+slot)?.focus({preventScroll:true})}
 function dragAssessment(event,id){event.dataTransfer.setData('text/plain',id);event.dataTransfer.effectAllowed='move';assessmentState.selected=id;const el=document.querySelector('.assessment-status');if(el)el.innerHTML='Dragging a label. Drop it into a numbered blank. <b>'+Object.keys(assessmentState.placements).length+'/20 placed</b>'}
 function dropAssessment(event,slot){event.preventDefault();const id=event.dataTransfer.getData('text/plain');if(ASSESSMENT_STEPS.some(x=>x.id===id))placeAssessment(slot,id)}
 function endAssessmentDrag(){if(assessmentState)assessmentState.selected=null}
