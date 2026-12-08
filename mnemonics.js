@@ -21,11 +21,78 @@ let historyMode='sample',historyRounds={};
 function historyRound(){if(!historyRounds[historyMode])resetHistory(false);return historyRounds[historyMode]}
 function resetHistory(draw=true){historyRounds[historyMode]={placed:{},selected:null,checked:false,revealed:false,order:shuffle(HISTORY_PRACTICE[historyMode].steps.map(x=>x[0])),message:'Drag a question into a letter section, or tap a question and then a section.'};if(draw)historyPractice()}
 function changeHistoryMode(mode){if(!HISTORY_PRACTICE[mode])return;historyMode=mode;historyPractice()}
-function historyPractice(){const activity=HISTORY_PRACTICE[historyMode],s=historyRound(),used=Object.values(s.placed),correct=activity.steps.filter(x=>s.placed[x[0]]===x[0]).length;app.innerHTML=heading('Ask the right question.','A quick matching practice for SAMPLE and OPQRST.')+`<div class="mnemonic-tabs" role="group" aria-label="Choose an acronym">${Object.entries(HISTORY_PRACTICE).map(([key,x])=>`<button class="${historyMode===key?'primary':''}" aria-pressed="${historyMode===key}" onclick="changeHistoryMode('${key}')">${x.name}</button>`).join('')}</div><section class="contentcard mnemonic-intro"><span class="tag">${activity.name} · 6 question cards</span><h2>${activity.title}</h2><p class="muted">${activity.sub}</p><div class="mnemonic-actions"><button class="primary" onclick="checkHistory()">Check answers</button><button onclick="revealHistory()">Show answers</button><button onclick="resetHistory()">Reset & shuffle</button></div></section><div class="mnemonic-status" role="status" aria-live="polite"><span>${esc(s.message)}</span><b>${used.length}/6 placed${s.checked?' · '+correct+'/6 correct':''}</b></div><div class="mnemonic-layout"><section class="mnemonic-bank"><h2>Question bank</h2><p class="muted">Choose a question. Tap a filled section to return its card.</p>${s.order.map(id=>{const x=activity.steps.find(q=>q[0]===id);return `<button class="mnemonic-card ${s.selected===id?'picked':''}" draggable="${!used.includes(id)}" ${used.includes(id)?'disabled':''} aria-pressed="${s.selected===id}" onclick="selectHistory('${id}')" ondragstart="dragHistory(event,'${id}')" ondragend="endHistoryDrag()">${esc(x[3])}</button>`}).join('')}</section><section class="mnemonic-sections" aria-label="${activity.name} answer sections">${activity.steps.map(x=>{const placed=activity.steps.find(q=>q[0]===s.placed[x[0]]),right=placed?.[0]===x[0];return `<article class="mnemonic-section ${s.checked?(right?'is-correct':'is-wrong'):''}"><button class="mnemonic-target" onclick="placeHistory('${x[0]}')" ondragover="event.preventDefault();event.dataTransfer.dropEffect='move'" ondrop="dropHistory(event,'${x[0]}')" aria-label="${x[1]} — ${esc(x[2])}, ${placed?esc(placed[3]):'empty'}"><span class="mnemonic-letter">${x[1]}</span><span><b>${esc(x[2])}</b><span class="mnemonic-answer">${placed?esc(placed[3]):'Drop a question here, or tap to place your selection.'}</span></span></button>${s.checked?`<p class="mnemonic-feedback">${right?'✓ Correct. '+esc(x[4]):'↻ '+(placed?'Try a different question here.':'This section still needs a question.')}</p>`:''}</article>`}).join('')}</section></div><section class="contentcard"><h2>Make it stick</h2><p><b>SAMPLE</b> gathers the broader medical history. <b>OPQRST</b> explores the presenting symptom. Practice each set, then ask the questions aloud without looking.</p><details><summary>Course wording and timing clarification</summary><p>Your “last ins and outs” questions are included under L. For OPQRST, O asks when and how the problem started; T explores duration, recurrence, and changes. “Have you ever had this before?” is included as a follow-up under T. Severity uses a clearly defined scale; this activity uses 0–10.</p><a class="textlink" href="https://www.ems.gov/assets/EMT_Instructional_Guidelines.pdf" target="_blank" rel="noopener">EMS instructional reference ↗</a></details><p class="storage-note">Built from your supplied study notes. This matching activity supports recall; it does not replace immediate assessment and treatment of life threats.</p></section>`}
-function selectHistory(id){const s=historyRound();if(!HISTORY_PRACTICE[historyMode].steps.some(x=>x[0]===id)||Object.values(s.placed).includes(id))return;s.selected=s.selected===id?null:id;s.message=s.selected?'Question selected. Choose its letter section.':'Selection cleared.';historyPractice()}
-function placeHistory(slot,id=historyRound().selected){const s=historyRound(),valid=HISTORY_PRACTICE[historyMode].steps.map(x=>x[0]);if(!valid.includes(slot))return;if(id&&valid.includes(id)){for(const k of Object.keys(s.placed))if(s.placed[k]===id)delete s.placed[k];s.placed[slot]=id;s.message='Question placed. Choose another card or check your answers.'}else if(s.placed[slot]){delete s.placed[slot];s.message='Question returned to the bank.'}else{s.message='Select a question card first.'}s.selected=null;s.checked=false;s.revealed=false;historyPractice()}
+function historyPractice() {
+  const activity = HISTORY_PRACTICE[historyMode];
+  const s = historyRound();
+  const used = Object.values(s.placed);
+  const correct = activity.steps.filter(step => s.placed[step[0]] === step[0]).length;
+  const ordered = s.order.map(id => activity.steps.find(step => step[0] === id));
+  const selected = ordered.find(step => step[0] === s.selected);
+  const detail = activity.steps.find(step => step[0] === s.detail);
+  app.innerHTML = `<section class="history-study">
+    <div class="history-heading">
+      <h1>${activity.name} practice</h1>
+      <label for="history-mode">Choose a practice
+        <select id="history-mode" onchange="changeHistoryMode(this.value)">
+          <option value="sample" ${historyMode === 'sample' ? 'selected' : ''}>SAMPLE practice</option>
+          <option value="opqrst" ${historyMode === 'opqrst' ? 'selected' : ''}>OPQRST practice</option>
+        </select>
+      </label>
+    </div>
+    <div class="history-controls">
+      <button type="button" class="primary" onclick="checkHistory()">Check answers</button>
+      <button type="button" onclick="revealHistory()">Show answers</button>
+      <button type="button" onclick="resetHistory()">Reset &amp; shuffle</button>
+    </div>
+    <div class="mnemonic-status" role="status">
+      <span>${esc(s.message)}</span><b>${used.length}/6 placed${s.checked ? ' · '+correct+'/6 correct' : ''}</b>
+    </div>
+    <div class="history-workspace">
+      <section class="mnemonic-bank" aria-label="Question bank">
+        <h2>Question bank</h2>
+        ${ordered.map(([id,,, prompt]) => `<button type="button" class="mnemonic-card ${s.selected === id ? 'picked' : ''}"
+          draggable="${!used.includes(id)}" ${used.includes(id) ? 'disabled' : ''} aria-pressed="${s.selected === id}"
+          onclick="selectHistory('${id}')" ondragstart="dragHistory(event,'${id}')" ondragend="endHistoryDrag()">${esc(prompt)}</button>`).join('')}
+      </section>
+      <div class="history-phone-bank">
+        <label for="history-question">Question bank</label>
+        <select id="history-question" onchange="selectHistory(this.value)" ${used.length === 6 ? 'disabled' : ''}>
+          <option value="">${used.length === 6 ? 'All questions placed' : 'Choose a question'}</option>
+          ${ordered.filter(step => !used.includes(step[0])).map(([id,,,prompt]) =>
+            `<option value="${id}" ${s.selected === id ? 'selected' : ''}>${esc(prompt)}</option>`).join('')}
+        </select>
+        ${selected ? `<p>${esc(selected[3])}</p>` : ''}
+      </div>
+      <section class="mnemonic-sections" aria-label="${activity.name} answer sections">
+        ${activity.steps.map(([id, letter, category]) => {
+          const placed = activity.steps.find(step => step[0] === s.placed[id]);
+          const right = placed?.[0] === id;
+          return `<article class="mnemonic-section ${s.checked ? (right ? 'is-correct' : 'is-wrong') : ''}">
+            <button type="button" class="mnemonic-target" onclick="placeHistory('${id}')" ondragover="event.preventDefault();event.dataTransfer.dropEffect='move'" ondrop="dropHistory(event,'${id}')"
+              aria-label="${letter} — ${esc(category)}, ${placed ? esc(placed[3]) : 'empty'}${s.checked ? (right ? ', correct' : ', incorrect') : ''}">
+              <span class="mnemonic-letter">${letter}</span><span><b>${esc(category)}</b>
+              <span class="mnemonic-answer">${placed ? esc(placed[3]) : 'Place a question here'}</span></span>
+            </button>
+            ${s.checked && right ? `<button type="button" class="history-why" onclick="showHistoryDetail('${id}')">Why?</button>` : ''}
+          </article>`;
+        }).join('')}
+      </section>
+    </div>
+    ${detail ? `<div class="history-detail" role="status"><strong>${esc(detail[2])}</strong>
+      <p>${esc(detail[3])} ${esc(detail[4])}</p>
+      <button type="button" onclick="showHistoryDetail('')">Close explanation</button></div>` : ''}
+  </section>`;
+}
+
+function showHistoryDetail(id) {
+  historyRound().detail = id;
+  historyPractice();
+}
+
+function selectHistory(id){const s=historyRound();if(id&&(!HISTORY_PRACTICE[historyMode].steps.some(x=>x[0]===id)||Object.values(s.placed).includes(id)))return;s.selected=!id||s.selected===id?null:id;s.message=s.selected?'Question selected. Choose its letter section.':'Selection cleared.';historyPractice()}
+function placeHistory(slot,id=historyRound().selected){const s=historyRound(),valid=HISTORY_PRACTICE[historyMode].steps.map(x=>x[0]);if(!valid.includes(slot))return;if(id&&valid.includes(id)){for(const k of Object.keys(s.placed))if(s.placed[k]===id)delete s.placed[k];s.placed[slot]=id;s.message='Question placed. Choose another card or check your answers.'}else if(s.placed[slot]){delete s.placed[slot];s.message='Question returned to the bank.'}else{s.message='Select a question card first.'}s.selected=null;s.checked=false;s.revealed=false;s.detail=null;historyPractice()}
 function dragHistory(event,id){event.dataTransfer.setData('text/plain',historyMode+':'+id);event.dataTransfer.effectAllowed='move';const el=document.querySelector('.mnemonic-status span');if(el)el.textContent='Dragging a question. Drop it into its letter section.'}
 function endHistoryDrag(){historyRound().selected=null}
 function dropHistory(event,slot){event.preventDefault();const [mode,id]=event.dataTransfer.getData('text/plain').split(':');if(mode===historyMode&&HISTORY_PRACTICE[mode]?.steps.some(x=>x[0]===id))placeHistory(slot,id)}
-function checkHistory(){const s=historyRound();s.selected=null;s.checked=true;s.message=HISTORY_PRACTICE[historyMode].steps.every(x=>s.placed[x[0]]===x[0])?'All six correct. Say the questions aloud, then reset for another round.':'Check the feedback under each section. Correct matches include a short explanation.';historyPractice()}
+function checkHistory(){const s=historyRound();s.selected=null;s.checked=true;s.message=HISTORY_PRACTICE[historyMode].steps.every(x=>s.placed[x[0]]===x[0])?'All six correct. Say the questions aloud, then reset for another round.':'Green matches are correct. Review the red sections.';historyPractice()}
 function revealHistory(){const s=historyRound();for(const x of HISTORY_PRACTICE[historyMode].steps)s.placed[x[0]]=x[0];s.selected=null;s.checked=true;s.revealed=true;s.message='Answer key shown. Reset to test yourself again.';historyPractice()}
