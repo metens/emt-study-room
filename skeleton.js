@@ -1,5 +1,310 @@
 'use strict';
 const SKELETON_SETS={
+ overlay:{
+ "title": "Skeleton overlay",
+ "image": "skeleton-overlay.svg",
+ "practice": "/diagrams/skeleton-overlay-practice.svg",
+ "crop": 0,
+ "height": 706,
+ "note": "Use the callout lines to identify bones in the anterior view.",
+ "masks": [],
+ "labels": [
+  [
+   "Skull",
+   [
+    8,
+    19,
+    151,
+    26
+   ],
+   [
+    "cranium"
+   ],
+   ""
+  ],
+  [
+   "Mandible",
+   [
+    8,
+    62,
+    151,
+    26
+   ],
+   [
+    "lower jaw"
+   ],
+   ""
+  ],
+  [
+   "Clavicle",
+   [
+    8,
+    111,
+    151,
+    26
+   ],
+   [
+    "collarbone"
+   ],
+   ""
+  ],
+  [
+   "Humerus",
+   [
+    8,
+    173,
+    151,
+    26
+   ],
+   [
+    "upper arm bone"
+   ],
+   ""
+  ],
+  [
+   "Radius",
+   [
+    8,
+    229,
+    151,
+    26
+   ],
+   [],
+   ""
+  ],
+  [
+   "Carpals",
+   [
+    8,
+    275,
+    151,
+    26
+   ],
+   [
+    "wrist bones"
+   ],
+   ""
+  ],
+  [
+   "Metacarpals",
+   [
+    8,
+    317,
+    151,
+    26
+   ],
+   [
+    "palm bones"
+   ],
+   ""
+  ],
+  [
+   "Hand phalanges",
+   [
+    8,
+    363,
+    151,
+    26
+   ],
+   [
+    "phalanges",
+    "finger bones"
+   ],
+   ""
+  ],
+  [
+   "Femur",
+   [
+    8,
+    420,
+    151,
+    26
+   ],
+   [
+    "thigh bone"
+   ],
+   ""
+  ],
+  [
+   "Patella",
+   [
+    8,
+    486,
+    151,
+    26
+   ],
+   [
+    "kneecap"
+   ],
+   ""
+  ],
+  [
+   "Tibia",
+   [
+    8,
+    562,
+    151,
+    26
+   ],
+   [
+    "shinbone"
+   ],
+   ""
+  ],
+  [
+   "Cervical vertebrae",
+   [
+    550,
+    82,
+    151,
+    26
+   ],
+   [
+    "cervical spine"
+   ],
+   ""
+  ],
+  [
+   "Scapula",
+   [
+    550,
+    117,
+    151,
+    26
+   ],
+   [
+    "shoulder blade"
+   ],
+   ""
+  ],
+  [
+   "Sternum",
+   [
+    550,
+    152,
+    151,
+    26
+   ],
+   [
+    "breastbone"
+   ],
+   ""
+  ],
+  [
+   "Ribs",
+   [
+    550,
+    200,
+    151,
+    26
+   ],
+   [
+    "rib cage"
+   ],
+   ""
+  ],
+  [
+   "Lumbar vertebrae",
+   [
+    550,
+    242,
+    151,
+    26
+   ],
+   [
+    "lumbar spine"
+   ],
+   ""
+  ],
+  [
+   "Pelvis",
+   [
+    550,
+    282,
+    151,
+    26
+   ],
+   [
+    "hip bones",
+    "pelvic girdle"
+   ],
+   ""
+  ],
+  [
+   "Ulna",
+   [
+    550,
+    321,
+    151,
+    26
+   ],
+   [],
+   ""
+  ],
+  [
+   "Sacrum",
+   [
+    550,
+    358,
+    151,
+    26
+   ],
+   [],
+   ""
+  ],
+  [
+   "Fibula",
+   [
+    550,
+    552,
+    151,
+    26
+   ],
+   [],
+   ""
+  ],
+  [
+   "Tarsals",
+   [
+    550,
+    592,
+    151,
+    26
+   ],
+   [
+    "ankle bones"
+   ],
+   ""
+  ],
+  [
+   "Metatarsals",
+   [
+    550,
+    627,
+    151,
+    26
+   ],
+   [
+    "foot metatarsals"
+   ],
+   ""
+  ],
+  [
+   "Foot phalanges",
+   [
+    550,
+    665,
+    151,
+    26
+   ],
+   [
+    "toe bones",
+    "phalanges"
+   ],
+   ""
+  ]
+ ]
+},
  detail:{title:'Detailed skeleton',image:'skeleton-detail.jpeg',crop:190,height:960,note:'The handwritten reference swaps the jaw labels: upper jaw = maxilla; lower jaw = mandible. Its occipital callout is not a valid anterior-view target, so it is excluded from scoring. Some hand labels are cut off; use the numbered list to type comfortably.',masks:[[422,300,229,30]],labels:[
  ['Skull',[207,233,69,31],['cranium'],'Bones of the head.'],
  ['Frontal bone',[414,196,190,32],['frontal'],'Forehead.'],
@@ -60,11 +365,11 @@ const SKELETON_SETS={
  ]}
 };
 for(const set of Object.values(SKELETON_SETS))set.labels=set.labels.map(([answer,box,aliases,hint],id)=>({id,answer,box,aliases,hint}));
-let skeletonSet='detail';const skeletonRounds={detail:{},overview:{}};let skeletonRevealed=false;
+let skeletonSet='overlay';const skeletonRounds={overlay:{},detail:{},overview:{}};let skeletonRevealed=false;
 function skeletonNormalize(v){return String(v??'').toLowerCase().trim().replace(/[()]/g,'').replace(/[-–]/g,' ').replace(/\s+/g,' ')}
 function skeletonCorrect(x,v){return [x.answer,...x.aliases].some(a=>skeletonNormalize(a)===skeletonNormalize(v))}
 function switchSkeleton(key){if(!SKELETON_SETS[key])return;skeletonSet=key;skeletonRevealed=false;skeletonPractice()}
-function skeletonPractice(){const set=SKELETON_SETS[skeletonSet],answers=skeletonRounds[skeletonSet];app.innerHTML=heading('Skeletal system: name each bone.','Fill the blanks on both supplied diagrams. Switch views to practice different landmarks.')+`<details class="contentcard"><summary>View the full skeleton overlay</summary><img src="/diagrams/skeleton-overlay.svg" width="410" height="706" alt="Anterior skeleton over the standing anatomical figure" style="display:block;width:auto;height:auto;max-width:100%;max-height:76dvh;margin:12px auto 0"></details><div class="toolbar">${Object.entries(SKELETON_SETS).map(([key,s])=>`<button aria-pressed="${key===skeletonSet}" class="${key===skeletonSet?'primary':''}" onclick="switchSkeleton('${key}')">${s.title} · ${s.labels.length}</button>`).join('')}</div><div class="toolbar"><button class="primary" onclick="checkSkeleton()">Check answers</button><button onclick="revealSkeleton()">Reveal answers</button><button onclick="resetSkeleton()">Try again</button><a class="button" href="/resources/${set.image}" target="_blank" rel="noopener">Original reference ↗</a></div><p class="notice">${esc(set.note)}</p><p id="skeleton-status" role="status" aria-live="polite">${set.labels.length} blanks · Type directly into the boxes on the diagram. Common synonyms and capitalization are accepted.</p><div class="anatomy-scroll" tabindex="0" aria-label="Skeletal diagram. Scroll sideways on small screens."><div class="skeleton-canvas" style="height:${set.height}px"><img src="/resources/${set.image}" style="top:-${set.crop}px" alt="${set.title} skeleton with numbered blanks replacing bone labels.">${set.masks.map(([x,y,w,h])=>`<span class="anatomy-mask" style="left:${x}px;top:${y-set.crop}px;width:${w}px;height:${h}px;font:12px system-ui;padding:5px">Posterior skull not shown</span>`).join('')}${set.labels.map(x=>{const [left,top,width,height]=x.box;return `<label class="anatomy-blank skeleton-blank" style="left:${left}px;top:${top-set.crop}px;width:${width}px;height:${height}px"><span>${x.id+1}</span><input id="skeleton-${x.id}" aria-label="Skeleton blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="" value="${esc(answers[x.id]||'')}" oninput="editSkeleton(${x.id},this.value)"></label>`}).join('')}</div></div><p class="source">User-supplied diagrams. Overview illustration: OpenStax, CC BY 4.0; handwritten illustration credited to Dr. Jay Variya in the reference. Practice overlays and corrected jaw labels added. <a href="https://openstax.org/books/biology-2e/pages/38-1-types-of-skeletal-systems" target="_blank" rel="noopener">Skeletal-system reference ↗</a></p>`}
+function skeletonPractice(){const set=SKELETON_SETS[skeletonSet],answers=skeletonRounds[skeletonSet];app.innerHTML=heading('Skeletal system: name each bone.','Fill the blanks to identify bones. Switch diagrams to practice different landmarks.')+`<div class="toolbar">${Object.entries(SKELETON_SETS).map(([key,s])=>`<button aria-pressed="${key===skeletonSet}" class="${key===skeletonSet?'primary':''}" onclick="switchSkeleton('${key}')">${s.title} · ${s.labels.length}</button>`).join('')}</div><div class="toolbar"><button class="primary" onclick="checkSkeleton()">Check answers</button><button onclick="revealSkeleton()">Reveal answers</button><button onclick="resetSkeleton()">Try again</button><a class="button" href="${set.practice?'/diagrams/'+set.image:'/resources/'+set.image}" target="_blank" rel="noopener">Original reference ↗</a></div><p class="notice">${esc(set.note)}</p><p id="skeleton-status" role="status" aria-live="polite">${set.labels.length} blanks · Type directly into the boxes on the diagram. Common synonyms and capitalization are accepted.</p><div class="anatomy-scroll" tabindex="0" aria-label="Skeletal diagram. Scroll sideways on small screens."><div class="skeleton-canvas" style="height:${set.height}px"><img src="${set.practice||'/resources/'+set.image}" style="top:-${set.crop}px${set.practice?';height:706px':''}" alt="${set.title} with answer blanks.">${set.masks.map(([x,y,w,h])=>`<span class="anatomy-mask" style="left:${x}px;top:${y-set.crop}px;width:${w}px;height:${h}px;font:12px system-ui;padding:5px">Posterior skull not shown</span>`).join('')}${set.labels.map(x=>{const [left,top,width,height]=x.box;return `<label class="anatomy-blank skeleton-blank" style="left:${left}px;top:${top-set.crop}px;width:${width}px;height:${height}px">${set.practice?'':`<span>${x.id+1}</span>`}<input id="skeleton-${x.id}" aria-label="Skeleton blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="" value="${esc(answers[x.id]||'')}" oninput="editSkeleton(${x.id},this.value)"></label>`}).join('')}</div></div><p class="source">User-supplied diagrams. Overview illustration: OpenStax, CC BY 4.0; handwritten illustration credited to Dr. Jay Variya in the reference. Practice overlays and corrected jaw labels added. <a href="https://openstax.org/books/biology-2e/pages/38-1-types-of-skeletal-systems" target="_blank" rel="noopener">Skeletal-system reference ↗</a></p>`}
 function editSkeleton(id,value){
   if(!SKELETON_SETS[skeletonSet].labels[id])return;
   skeletonRounds[skeletonSet][id]=value;
