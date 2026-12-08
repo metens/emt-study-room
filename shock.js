@@ -387,6 +387,21 @@ const shockCases = [
   ['Weakness after a neck injury', 'After a high cervical injury, a patient has new weakness in all four limbs, warm dry skin, BP 78/46, and pulse 48. Breath sounds are equal, and the initial evaluation finds no evidence of major bleeding.', 'distributive', 'A high cord injury with hypotension and a slow pulse suggests neurogenic shock from loss of sympathetic tone. Continue considering occult bleeding in trauma.']
 ].map(([title, prompt, answer, explanation]) => ({title, prompt, answer, explanation}));
 
+const shockMechanismQuestions = [
+  ['Venous return falls because blood has left the circulation. The heart muscle can still contract. Which mechanism fits?', 'hypovolemic', 'Blood loss reduces the volume available to fill the heart.'],
+  ['Severe diarrhea removes enough fluid that the ventricles have too little blood to eject. Which shock type fits?', 'hypovolemic', 'Loss of water and electrolytes can reduce circulating volume enough to cause shock.'],
+  ['Blood collects in the abdomen after a solid-organ injury. Which shock mechanism does that blood loss cause?', 'hypovolemic', 'Blood in the abdomen is outside the circulation, leaving less volume to perfuse tissues.'],
+  ['After a large myocardial infarction, weakened ventricular contraction reduces forward flow. Which type fits?', 'cardiogenic', 'Damaged heart muscle cannot generate adequate cardiac output.'],
+  ['Complete heart block leaves the ventricular rate too slow to maintain perfusion. Which shock mechanism fits?', 'cardiogenic', 'A primary rhythm disturbance can reduce cardiac output enough to cause cardiogenic shock.'],
+  ['The left ventricle ejects too little blood and pressure backs up into the lungs. Which shock type fits?', 'cardiogenic', 'The ventricle’s poor forward output causes hypoperfusion, while elevated filling pressure can cause pulmonary congestion.'],
+  ['Fluid under pressure around the heart prevents the chambers from filling. Which type of shock fits?', 'obstructive', 'Cardiac tamponade restricts filling by compressing the heart from outside.'],
+  ['Rising pressure in one side of the chest compresses major veins and limits blood returning to the heart. Which mechanism fits?', 'obstructive', 'A tension pneumothorax can create a mechanical barrier to venous return.'],
+  ['A large clot blocks blood flow through the pulmonary arteries and reduces blood reaching the left heart. Which type fits?', 'obstructive', 'A large pulmonary embolism creates a mechanical obstruction between the right and left sides of the heart.'],
+  ['An overwhelming response to infection makes blood vessels lose tone and dilate. Which shock mechanism does this describe?', 'distributive', 'In sepsis, widespread vasodilation can contribute to inadequate tissue perfusion.'],
+  ['An immediate allergic reaction causes widespread vasodilation and capillary leakage. Which type fits?', 'distributive', 'Anaphylaxis can impair perfusion through both loss of vascular tone and fluid leakage.'],
+  ['A high spinal cord injury interrupts sympathetic signals that normally maintain blood vessel tone. Which type fits?', 'distributive', 'Loss of sympathetic tone can dilate blood vessels and cause neurogenic shock.']
+].map(([prompt, answer, explanation]) => ({prompt, answer, explanation}));
+
 function shockStudy() {
   app.innerHTML = `
     <section class="shock-study">
@@ -408,11 +423,11 @@ function shockStudy() {
   picker.onchange = () => {
     if (picker.value === 'pictures') shockPictures(panel);
     else if (picker.value === 'cases') shockRounds(panel, shockCases, 'Patient Scenarios');
-    else shockRounds(panel, items.filter(item => /^shock-identify-[1-4]$/.test(item.id)).map(item => ({
+    else shockRounds(panel, [...items.filter(item => /^shock-identify-[1-4]$/.test(item.id)).map(item => ({
       prompt: item.title,
       answer: SHOCK_PROFILES.find(profile => profile.name === item.options[item.correct]).id,
       explanation: item.body
-    })), 'Identify the Shock');
+    })), ...shockMechanismQuestions], 'Identify the Shock');
   };
   shockPictures(panel);
 }
