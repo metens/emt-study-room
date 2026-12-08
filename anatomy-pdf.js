@@ -2,68 +2,67 @@
 'use strict';
 const ANATOMY_PDF_ROUNDS = [
  {
-  "title": "Body positions",
-  "page": 1,
-  "width": 491,
-  "height": 696,
-  "asset": 1,
+  "width": 760,
+  "height": 744,
+  "diagram": "/diagrams/body-positions.svg",
   "labels": [
    [
-    25,
-    4,
-    195,
-    21,
+    74,
+    14,
+    232,
+    35,
     [
      "Anatomic position",
      "anatomical position"
     ]
    ],
    [
-    326,
-    4,
-    85,
-    21,
+    454,
+    14,
+    232,
+    35,
     [
      "Supine"
     ]
    ],
    [
-    89,
-    239,
-    70,
-    22,
+    74,
+    262,
+    232,
+    35,
     [
      "Prone"
     ]
    ],
    [
-    277,
-    239,
-    186,
-    22,
+    454,
+    262,
+    232,
+    35,
     [
      "Lateral recumbent",
-     "side lying"
+     "side lying",
+     "lateral position"
     ]
    ],
    [
-    16,
-    459,
-    217,
-    23,
+    74,
+    510,
+    232,
+    35,
     [
      "High Fowler’s",
      "Fowler",
-     "Fowler's",
+     "Fowler’s",
      "high fowler",
      "high fowlers"
     ]
    ],
    [
-    295,
-    459,
-    145,
-    23,
+    454,
+    510,
+    232,
+    35,
     [
      "Semi-Fowler’s",
      "semi fowler",
@@ -71,44 +70,50 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ]
   ],
-  "masks": [
-   [
-    11,
-    209,
-    223,
-    17
-   ],
-   [
-    319,
-    209,
-    100,
-    17
-   ],
-   [
-    71,
-    424,
-    104,
-    17
-   ],
-   [
-    336,
-    424,
-    62,
-    17
-   ],
-   [
-    53,
-    670,
-    140,
-    17
-   ],
-   [
-    305,
-    670,
-    130,
-    17
+  "title": "Body positions",
+  "wide": {
+   "width": 1140,
+   "height": 496,
+   "diagram": "/diagrams/body-positions-wide.svg",
+   "positions": [
+    [
+     74,
+     14,
+     232,
+     35
+    ],
+    [
+     454,
+     14,
+     232,
+     35
+    ],
+    [
+     834,
+     14,
+     232,
+     35
+    ],
+    [
+     74,
+     262,
+     232,
+     35
+    ],
+    [
+     454,
+     262,
+     232,
+     35
+    ],
+    [
+     834,
+     262,
+     232,
+     35
+    ]
    ]
-  ]
+  }
  },
  {
   "width": 1280,
