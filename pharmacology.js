@@ -200,44 +200,38 @@ function medicationPictureCards(panel, studyItems) {
 const medicationCalls = [
   {
     title: 'Pressure at the bus stop',
-    patient: 'A 57-year-old has new central chest pressure with sweating and nausea. BP 118/76, SpO₂ 97%. They can chew and swallow and report no aspirin allergy, recent GI bleeding, or aspirin taken today.',
-    order: 'Choose the medication and enter the full adult chewable dose used in this drill for suspected acute coronary syndrome. The kit has 81 mg tablets.',
-    drug: 'aspirin', amount: 324, unit: 'mg',
+    patient: 'A 57-year-old has new central chest pressure with sweating and nausea. BP 118/76, SpO₂ 97%. They can chew and swallow and report no medication allergies, recent GI bleeding, or treatment for this episode.',
+    drug: 'aspirin', amount: 324, unit: 'mg', ballpark: '300–350',
     debrief: 'Give 324 mg chewed by mouth. The four 81 mg tablets make up one total dose.'
   },
   {
     title: 'The missed lunch',
     patient: 'A 38-year-old with diabetes took insulin and missed lunch. They are sweaty and shaky. Blood glucose is 48 mg/dL. They are alert, follow commands, and can swallow safely.',
-    order: 'Choose the medication and enter the standard adult starting dose in grams from your course chart.',
-    drug: 'glucose', amount: 15, unit: 'g',
+    drug: 'glucose', amount: 15, unit: 'g', ballpark: '10–20',
     debrief: 'Give 15 g by mouth in this drill. Safe swallowing matters, and the dose is measured in grams.'
   },
   {
     title: 'Slow breathing in the lobby',
     patient: 'An adult is difficult to wake, has pinpoint pupils, and is breathing four times per minute. A pulse is present and your partner has started bag-mask ventilation. A friend reports recent opioid use.',
-    order: 'Select the bag’s single-use branded Narcan nasal spray and enter the dose in one full spray.',
-    drug: 'naloxone', amount: 4, unit: 'mg',
+    drug: 'naloxone', amount: 4, unit: 'mg', ballpark: '3–5',
     debrief: 'Give 4 mg intranasally as one spray in one nostril with this product. Continue supporting ventilation.'
   },
   {
     title: 'Wheezing after practice',
-    patient: 'A 21-year-old with asthma has expiratory wheezing and difficulty breathing. They are alert and able to use their prescribed rescue inhaler. They have taken no puffs during this episode.',
-    order: 'Assist with their prescribed initial dose of two puffs. Enter the total amount of albuterol at 90 mcg per puff, or enter the number of puffs.',
-    nearby: ['albuterol'], drug: 'albuterol', amount: 180, unit: 'mcg', puffs: 2,
+    patient: 'A 21-year-old with asthma has expiratory wheezing and difficulty breathing. They are alert and able to speak. Their prescribed respiratory medication is in their gym bag, and they haven’t taken it during this episode.',
+    nearby: ['albuterol'], drug: 'albuterol', amount: 180, unit: 'mcg', ballpark: '150–200', puffs: 2,
     debrief: 'Assist with two inhaled puffs, totaling 180 mcg with this inhaler. Reassess breathing and response.'
   },
   {
     title: 'A sting at the picnic',
-    patient: 'A 72 kg adult develops widespread hives, wheezing, and dizziness after a bee sting. BP is 86/54. Their prescribed adult EpiPen is next to them.',
-    order: 'Select the patient’s auto-injector and enter the initial dose for this weight and device.',
-    nearby: ['epinephrine'], drug: 'epinephrine', amount: 0.3, unit: 'mg',
+    patient: 'A 72 kg adult develops widespread hives, wheezing, and dizziness after a bee sting. BP is 86/54. A friend has their prescribed emergency medication.',
+    nearby: ['epinephrine'], drug: 'epinephrine', amount: 0.3, unit: 'mg', ballpark: '0.2–0.4',
     debrief: 'The adult EpiPen delivers 0.3 mg into the outer thigh in this drill. Breathing symptoms and hypotension after the sting point to anaphylaxis.'
   },
   {
     title: 'Chest pressure on the stairs',
-    patient: 'A 64-year-old with known angina has persistent chest pressure. They already chewed 324 mg aspirin. BP is 136/82. They report no recent erectile-dysfunction medication or other medication interactions and have their own prescribed nitro.',
-    order: 'Medical direction authorizes assisting with one of the patient’s 0.4 mg sublingual tablets. Enter the total amount.',
-    nearby: ['nitroglycerin'], drug: 'nitroglycerin', amount: 0.4, unit: 'mg',
+    patient: 'A 64-year-old with known angina has persistent chest pressure. They already received the initial antiplatelet dose. BP is 136/82. They report no recent erectile-dysfunction medication or other medication interactions and have their own prescribed medication for angina. Medical direction authorizes assisting with one dose if indicated.',
+    nearby: ['nitroglycerin'], drug: 'nitroglycerin', amount: 0.4, unit: 'mg', ballpark: '0.3–0.5',
     debrief: 'Assist with one 0.4 mg tablet under the tongue as ordered in this case. Recheck blood pressure and symptoms.'
   }
 ];
@@ -265,19 +259,33 @@ function medicationPractice(root, studyItems) {
   medicationBag(panel);
 }
 
+const lastMedicationCallKey = 'emt-last-medication-call';
+let lastMedicationCall;
+
+function shuffledMedicationCalls() {
+  const rounds = shuffle(medicationCalls);
+  let previous = lastMedicationCall;
+  try { previous ||= window.sessionStorage.getItem(lastMedicationCallKey); } catch {}
+  if (rounds[0].drug === previous) [rounds[0], rounds[1]] = [rounds[1], rounds[0]];
+  return rounds;
+}
+
 function medicationDispatch(panel) {
   const drugs = window.PHARMACOLOGY;
   const bag = drugs.filter(drug => !personalPrescriptions.has(drug.id));
-  let rounds = shuffle(medicationCalls);
+  let rounds = shuffledMedicationCalls();
   let index = 0;
 
   function renderCall() {
     const call = rounds[index];
+    lastMedicationCall = call.drug;
+    try { window.sessionStorage.setItem(lastMedicationCallKey, lastMedicationCall); } catch {}
     const shelf = shuffle(bag);
     const nearby = drugs.filter(drug => call.nearby?.includes(drug.id));
     const available = [...shelf, ...nearby];
     let selected;
     let cleared = false;
+    let doseMisses = 0;
     const tile = drug => `<button type="button" class="med-tile"
       data-medication="${drug.id}" draggable="true" aria-pressed="false">
       ${medicationImage(drug)}<strong>${medicationName(drug)}</strong>
@@ -286,7 +294,7 @@ function medicationDispatch(panel) {
       <h2>Medication Dispatch</h2>
       <section class="med-call-patient" aria-label="Patient condition">
         <span class="tag">Call ${index + 1} of ${rounds.length}</span>
-        <h3>${call.title}</h3><p>${call.patient}</p><p>${call.order}</p>
+        <h3>${call.title}</h3><p>${call.patient}</p>
       </section>
       <p>Drag or tap a medication to place it in the EMT’s hand. Then enter the dose and units.</p>
       <div class="med-workbench med-call-workbench">
@@ -348,7 +356,10 @@ function medicationDispatch(panel) {
       event.preventDefault();
       select(event.dataTransfer.getData('application/x-emt-medication'));
     });
-    input.oninput = clearFeedback;
+    input.oninput = () => {
+      input.classList.remove('med-wrong');
+      input.removeAttribute('aria-invalid');
+    };
     form.onsubmit = event => {
       event.preventDefault();
       if (cleared) return;
@@ -359,16 +370,21 @@ function medicationDispatch(panel) {
       }
       if (selected.id !== call.drug) {
         hand.classList.add('med-wrong');
-        feedback.textContent = 'Recheck the patient’s condition and the treatment order.';
+        feedback.textContent = 'Recheck the patient’s symptoms, history, and vitals.';
         return;
       }
       hand.classList.add('med-right');
       if (!medicationDoseMatches(input.value, call)) {
         input.classList.add('med-wrong');
         input.setAttribute('aria-invalid', 'true');
-        feedback.textContent = input.value.trim()
-          ? 'Medication selected correctly. Recheck the dose and units.'
-          : 'Medication selected correctly. Enter the dose with its unit.';
+        if (input.value.trim()) doseMisses += 1;
+        const hints = [
+          'Enter the dose with its unit.',
+          `Hint 1 of 3 · The number is roughly ${call.ballpark}.`,
+          `Hint 2 of 3 · Use ${call.unit}${call.puffs ? ' or enter the number of puffs' : ''}.`,
+          `Hint 3 of 3 · ${call.debrief}`
+        ];
+        feedback.textContent = `Correct medication. ${hints[Math.min(doseMisses, 3)]}`;
         input.focus();
         return;
       }
@@ -382,9 +398,7 @@ function medicationDispatch(panel) {
     };
     next.onclick = () => {
       if (index + 1 === rounds.length) {
-        const previous = rounds[index];
-        rounds = shuffle(medicationCalls);
-        if (rounds[0] === previous) [rounds[0], rounds[1]] = [rounds[1], rounds[0]];
+        rounds = shuffledMedicationCalls();
         index = 0;
       } else {
         index += 1;
