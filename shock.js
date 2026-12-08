@@ -419,20 +419,19 @@ function shockStudy() {
 }
 
 function shockPictures(panel) {
-  const illustrations = {
-    hypovolemic: ['A reservoir with a low fluid level', '<i></i>'],
-    cardiogenic: ['A heart with a faint pulse line', '♥ <i>⌁</i>'],
-    obstructive: ['Flow through a vessel stops at a barrier', '→ <i></i>'],
-    distributive: ['Flow spreads through a widened vessel', '↗ → ↘']
-  };
+  const illustrations = [
+    ['hypovolemic', 'Blood bag with a low fluid level'],
+    ['cardiogenic', 'Heart with a small pulse trace'],
+    ['distributive', 'Person surrounded by outward arrows'],
+    ['obstructive', 'Lungs beside a vessel blocked by a clot']
+  ];
   panel.innerHTML = `<h2>Shock Picture Cards</h2>
     <p>Name the shock type, then tap the picture to check your recall.</p>
-    <div class="shock-picture-grid">${SHOCK_PROFILES.map(profile => {
-      const [description, art] = illustrations[profile.id];
-      return `<button type="button" class="shock-picture-card" data-shock="${profile.id}" aria-expanded="false" aria-controls="shock-card-detail" aria-label="${description}">
-        <span class="shock-art ${profile.id}" aria-hidden="true">${art}</span>
-      </button>`;
-    }).join('')}</div><div id="shock-card-detail" role="region" aria-live="polite"></div>`;
+    <div class="shock-picture-grid">${illustrations.map(([id, description]) =>
+      `<button type="button" class="shock-picture-card" data-shock="${id}" aria-expanded="false" aria-controls="shock-card-detail">
+        <img src="/diagrams/shock-${id}.webp" alt="${description}" width="420" height="548">
+      </button>`
+    ).join('')}</div><div id="shock-card-detail" role="region" aria-live="polite"></div>`;
   const detail = panel.querySelector('#shock-card-detail');
   const buttons = panel.querySelectorAll('[data-shock]');
   for (const button of buttons) {
