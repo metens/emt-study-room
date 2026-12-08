@@ -70,6 +70,7 @@ function medicationGames(root, studyItems) {
     ipratropium: 'IPRA'
   };
   const packed = new Set();
+  let bagOrder = shuffle(drugs);
   let openCard = null;
   let checked = false;
   const panel = root.querySelector('#pharm-game-panel');
@@ -96,7 +97,7 @@ function medicationGames(root, studyItems) {
       <p role="status" id="pharm-score"></p>
       <p class="storage-note">Classroom sorting rule. Actual stocking and administration depend on your service and medical direction. See the <a href="https://www.washingtoncountyor.gov/ems/responder-resources">Washington County EMS protocols</a>.</p>`;
     let score = 0;
-    for (const drug of drugs) {
+    for (const drug of bagOrder) {
       const inBag = packed.has(drug.id);
       const correct = inBag !== personalPrescriptions.has(drug.id);
       score += Number(correct);
@@ -129,6 +130,11 @@ function medicationGames(root, studyItems) {
       renderBag('pharm-check');
     };
     panel.querySelector('#pharm-reset').onclick = () => {
+      const nextOrder = shuffle(drugs);
+      if (nextOrder.every((drug, index) => drug === bagOrder[index])) {
+        [nextOrder[0], nextOrder[1]] = [nextOrder[1], nextOrder[0]];
+      }
+      bagOrder = nextOrder;
       packed.clear();
       checked = false;
       renderBag('pharm-reset');
