@@ -55,32 +55,30 @@ window.PHARMACOLOGY = [
   }
 ];
 
-function medicationGames(root, studyItems) {
+const medicationCaptions = {
+  oxygen: 'O₂',
+  epinephrine: 'EPI',
+  nitroglycerin: 'NTG',
+  naloxone: 'NARCAN',
+  charcoal: 'CHARCOAL',
+  aspirin: 'ASA',
+  glucose: 'GLUCOSE',
+  albuterol: 'MDI',
+  ipratropium: 'IPRA'
+};
+const medicationImage = drug => `<span class="medicture ${drug.id}" aria-hidden="true"><span>${medicationCaptions[drug.id]}</span></span>`;
+const medicationName = drug => ({
+  epinephrine: 'EpiPen (epinephrine)',
+  albuterol: 'Albuterol inhaler',
+  nitroglycerin: 'Nitroglycerin'
+})[drug.id] || drug.name;
+
+function medicationBag(panel) {
   const drugs = window.PHARMACOLOGY;
   const personalPrescriptions = new Set(['epinephrine', 'nitroglycerin', 'albuterol']);
-  const captions = {
-    oxygen: 'O₂',
-    epinephrine: 'EPI',
-    nitroglycerin: 'NTG',
-    naloxone: 'NARCAN',
-    charcoal: 'CHARCOAL',
-    aspirin: 'ASA',
-    glucose: 'GLUCOSE',
-    albuterol: 'MDI',
-    ipratropium: 'IPRA'
-  };
   const packed = new Set();
   let bagOrder = shuffle(drugs);
-  let openCard = null;
   let checked = false;
-  const panel = root.querySelector('#pharm-game-panel');
-  const picker = root.querySelector('#pharm-game-picker');
-  const image = drug => `<span class="medicture ${drug.id}" aria-hidden="true"><span>${captions[drug.id]}</span></span>`;
-  const name = drug => ({
-    epinephrine: 'EpiPen (epinephrine)',
-    albuterol: 'Albuterol inhaler',
-    nitroglycerin: 'Nitroglycerin'
-  })[drug.id] || drug.name;
 
   function renderBag(focusId) {
     panel.innerHTML = `<h2>Pack the EMT Bag</h2>
@@ -106,9 +104,9 @@ function medicationGames(root, studyItems) {
       button.className = 'med-tile' + (checked ? (correct ? ' med-right' : ' med-wrong') : '');
       button.type = 'button';
       button.draggable = true;
-      button.innerHTML = image(drug) + `<strong>${name(drug)}</strong>` +
+      button.innerHTML = medicationImage(drug) + `<strong>${medicationName(drug)}</strong>` +
         (checked ? `<small>${personalPrescriptions.has(drug.id) ? 'Patient’s own' : 'Stock in bag'}</small>` : '');
-      button.setAttribute('aria-label', `${name(drug)}, ${inBag ? 'unpack' : 'pack'}${checked ? (correct ? ', correctly placed' : ', move to the other area') : ''}`);
+      button.setAttribute('aria-label', `${medicationName(drug)}, ${inBag ? 'unpack' : 'pack'}${checked ? (correct ? ', correctly placed' : ', move to the other area') : ''}`);
       button.addEventListener('click', () => move(drug.id, !inBag));
       button.addEventListener('dragstart', event => {
         event.dataTransfer.setData('text/plain', drug.id);
@@ -151,12 +149,19 @@ function medicationGames(root, studyItems) {
     renderBag('pack-' + id);
   }
 
+  renderBag();
+}
+
+function medicationPictureCards(panel, studyItems) {
+  const drugs = window.PHARMACOLOGY;
+  let openCard = null;
+
   function renderCards(focusId) {
-    panel.innerHTML = `<h2>Medication Picture Cards</h2>
+    panel.innerHTML = `
       <p>Pick a picture to flip it. See how many details you can recall first.</p>
       <div class="med-grid med-card-grid">${drugs.map(drug => `
         <button type="button" id="picture-${drug.id}" class="med-tile" aria-expanded="${openCard === drug.id}" aria-controls="pharm-card-back">
-          ${image(drug)}<strong>${name(drug)}</strong>
+          ${medicationImage(drug)}<strong>${medicationName(drug)}</strong>
         </button>`).join('')}</div>
       <div id="pharm-card-back"></div>`;
     for (const drug of drugs) {
@@ -170,7 +175,7 @@ function medicationGames(root, studyItems) {
       const profile = studyItems.find(item => item.id === `pharm-${openCard}-note`);
       const back = panel.querySelector('#pharm-card-back');
       const title = document.createElement('h3');
-      title.textContent = name(drug);
+      title.textContent = medicationName(drug);
       const fields = document.createElement('dl');
       for (const section of profile.body.split('\n\n')) {
         const [label, ...lines] = section.split('\n');
@@ -188,9 +193,5 @@ function medicationGames(root, studyItems) {
     }
   }
 
-  picker.onchange = () => {
-    if (picker.value === 'cards') renderCards();
-    else renderBag();
-  };
-  renderBag();
+  renderCards();
 }

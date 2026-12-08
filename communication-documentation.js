@@ -87,18 +87,12 @@ let communicationCardIndex = 0;
 let communicationCardFlipped = false;
 
 function communicationStudy() {
-  app.innerHTML = heading('Communication & Documentation', 'Review the lecture notes and practice the eight flashcards from your recording.') + `
+  app.innerHTML = heading('Communication & Documentation', 'Review the lecture notes and original PDF.') + `
     <section class="contentcard">
       <div class="actions">
         <a class="button" href="/resources/communication-documentation.pdf" target="_blank" rel="noopener">Open original notes PDF ↗</a>
         <a class="button" href="#communication-notes" onclick="event.preventDefault();document.getElementById('communication-notes').scrollIntoView()">Read notes ↓</a>
       </div>
-      <h2>Flashcards</h2>
-      <p>Think of your answer, then select Turn. Use Previous and Next to move through the eight cards.</p>
-      <div id="communication-flashcards"></div>
-      <details><summary>Transcription notes</summary>
-        <p>The first recorded answer is clipped at the top. Its complete checklist is supplied from the matching notes. The second answer repeats two entries in the recording. Each entry appears once here. The fifth answer is supplied from the notes because its reverse is not visible in the recording.</p>
-      </details>
     </section>
     <section id="communication-notes" class="contentcard">
       <h2>Communication &amp; Documentation notes</h2>
@@ -109,6 +103,19 @@ function communicationStudy() {
         <p><a href="/resources/communication-documentation.pdf" target="_blank" rel="noopener">Open PDF in a new tab ↗</a></p>
       </details>
       ${COMMUNICATION_PAGES.map(p=>`<details><summary>Page ${p.number} · ${esc(p.text.trim().split('\n').find(line=>line.trim()) || 'Notes')}</summary><div class="note" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.text)}</div></details>`).join('')}
+    </section>`;
+}
+
+function communicationFlashcards() {
+  communicationCardIndex = 0;
+  communicationCardFlipped = false;
+  app.innerHTML = heading('Communication & Documentation Flashcards', 'Recall key points from your lecture recording.') + `
+    <section class="contentcard">
+      <p>Think of your answer, then select Turn. Use Previous and Next to move through the eight cards.</p>
+      <div id="communication-flashcards"></div>
+      <details><summary>Transcription notes</summary>
+        <p>The first recorded answer is clipped at the top. Its complete checklist is supplied from the matching notes. The second answer repeats two entries in the recording. Each entry appears once here. The fifth answer is supplied from the notes because its reverse is not visible in the recording.</p>
+      </details>
     </section>`;
   renderCommunicationCard();
 }
