@@ -254,11 +254,12 @@ function medicationDoseMatches(input, call) {
   return Math.abs(amount * micrograms[normalized] - call.amount * micrograms[call.unit]) < 0.000001;
 }
 
-function medicationPractice(root) {
+function medicationPractice(root, studyItems) {
   const picker = root.querySelector('#pharm-game-picker');
   const panel = root.querySelector('#pharm-game-panel');
   picker.onchange = () => {
     if (picker.value === 'call') medicationDispatch(panel);
+    else if (picker.value === 'cards') medicationPictureCards(panel, studyItems);
     else medicationBag(panel);
   };
   medicationBag(panel);
