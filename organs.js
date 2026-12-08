@@ -16,16 +16,16 @@ const ORGAN_SETS={
  ['Right ventricle',[5,535,190,46],['rv'],'Lower chamber pumping blood toward the lungs.',[396,479]],
  ['Left ventricle',[705,535,190,46],['lv'],'Lower chamber pumping blood into systemic circulation.',[549,469]]
  ]},
- throat:{title:'Throat & pharynx',image:'throat-reference.jpeg',crop:300,height:755,note:'Use the colored key as three additional blanks: yellow, green, and purple. Hypopharynx and laryngopharynx are accepted as synonyms.',labels:[
- ['Nasal cavity',[45,380,169,38],['nasal cavities'],'Space inside the nose.'],
- ['Nasopharynx',[452,365,207,41],[],'Yellow region: part of the pharynx behind the nasal cavity.'],
- ['Oropharynx',[452,406,207,40],[],'Green region: part of the pharynx behind the oral cavity.'],
- ['Hypopharynx',[452,446,207,41],['laryngopharynx'],'Purple region: lowest part of the pharynx.'],
- ['Tongue',[28,579,96,40],[],'Muscular structure occupying much of the oral cavity.'],
- ['Pharynx',[566,665,122,41],['throat'],'Shared passage behind the nose and mouth, outlined by the bracket.'],
- ['Larynx',[28,776,130,65],['voicebox','voice box'],'Voice box, superior to the trachea.'],
- ['Esophagus',[537,850,148,40],['oesophagus'],'Posterior passage carrying food toward the stomach.'],
- ['Trachea',[523,896,144,40],['windpipe'],'Air passage leading toward the bronchi.']
+ throat:{title:'Throat & pharynx',image:'throat-study.webp',reference:'throat-reference.jpeg',width:1217,imageHeight:1293,crop:140,height:1153,note:'Use the colored key as three additional blanks: yellow, green, and purple. Hypopharynx and laryngopharynx are accepted as synonyms.',labels:[
+ ['Nasal cavity',[18,284,336,62],['nasal cavities'],'Space inside the nose.'],
+ ['Nasopharynx',[776,255,329,64],[],'Yellow region: part of the pharynx behind the nasal cavity.'],
+ ['Oropharynx',[776,323,329,64],[],'Green region: part of the pharynx behind the oral cavity.'],
+ ['Hypopharynx',[776,391,329,64],['laryngopharynx'],'Purple region: lowest part of the pharynx.'],
+ ['Tongue',[14,608,195,64],[],'Muscular structure occupying much of the oral cavity.'],
+ ['Pharynx',[969,738,243,68],['throat'],'Shared passage behind the nose and mouth, outlined by the bracket.'],
+ ['Larynx',[12,900,280,105],['voicebox','voice box'],'Voice box, superior to the trachea.'],
+ ['Esophagus',[917,1026,289,66],['oesophagus'],'Posterior passage carrying food toward the stomach.'],
+ ['Trachea',[894,1101,312,68],['windpipe'],'Air passage leading toward the bronchi.']
  ]},
  lungs:{title:'Lungs & bronchial tree',image:'lungs-reference.jpeg',crop:200,height:710,note:'Right and left refer to the patient. Primary bronchi are also called main bronchi; secondary bronchi are lobar bronchi. The carina marks the division of the trachea.',labels:[
  ['Larynx',[139,267,48,23],['voice box','voicebox'],'Voice box at the top of the pictured airway.'],
@@ -51,7 +51,7 @@ function organPractice(){
   const heart=organSet==='heart';
   const imageStyle=heart
     ? 'position:absolute;left:20.56%;top:2%;width:58.89%;height:auto'
-    : `position:absolute;top:-${crop/set.height*100}%;height:${1536/set.height*100}%`;
+    : `position:absolute;top:-${crop/set.height*100}%;height:${(set.imageHeight||1536)/set.height*100}%`;
   const position=([x,y,w,h])=>`left:${x/width*100}%;top:${(y-crop)/set.height*100}%;width:${w/width*100}%;height:${h/set.height*100}%`;
   app.innerHTML=`<section class="anatomy-compact skeleton-study">
     <div class="anatomy-toolbar">
