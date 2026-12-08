@@ -141,15 +141,16 @@ function renderChapterSummary(summary, focusId) {
     <div class="summary-answer-text"${compact?' tabindex="-1"':' style="margin:1rem 0"'}>${visibleLines.map(parts => `<p${compact?'':' style="line-height:2"'}>${parts.map(part => {
       if (typeof part === 'string') return esc(part);
       const phrase = words[placed[part]];
-      const result = checked ? (placed[part] === part ? 'Correct' : phrase ? 'Try again' : 'Empty') : '';
+      const result = checked && phrase ? (placed[part] === part ? 'correct' : 'incorrect') : '';
+      const state = result ? ` data-result="${result}"` : '';
       const choices = order.filter(word => !assigned.includes(word) || word === placed[part]);
-      return `<select class="summary-mobile-blank" data-mobile-blank="${part}"
+      return `<select class="summary-mobile-blank" data-mobile-blank="${part}"${state}
         aria-label="Blank ${part + 1}${result ? ', ' + result : ''}">
         <option value="">Blank ${part + 1}</option>
         ${choices.map(word => `<option value="${word}" ${placed[part] === word ? 'selected' : ''}>${esc(words[word])}</option>`).join('')}
-      </select>${result ? `<span class="summary-mobile-result">${result}</span>` : ''}
-      <button type="button" data-blank="${part}" style="vertical-align:baseline;white-space:normal;text-align:left"
-        aria-label="Blank ${part + 1}${phrase ? ', ' + esc(phrase) : ''}${result ? ', ' + result : ''}">${phrase ? esc(phrase) : 'Blank ' + (part + 1)}${result ? ' · ' + result : ''}</button>`;
+      </select>
+      <button type="button" data-blank="${part}"${state} style="vertical-align:baseline;white-space:normal;text-align:left"
+        aria-label="Blank ${part + 1}${phrase ? ', ' + esc(phrase) : ''}${result ? ', ' + result : ''}">${phrase ? esc(phrase) : 'Blank ' + (part + 1)}</button>`;
     }).join('')}</p>`).join('')}</div></div>
     ${pages ? `<div class="anatomy-actions summary-review-pager" aria-label="Review prompts">
       <button type="button" data-review-page="${page-1}" ${page===0?'disabled':''}>Previous</button>
