@@ -1056,3 +1056,25 @@ body:has(.mental-study) main > header, body:has(.mental-study) footer { display:
   .mental-panel.contentcard { align-items: start; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); }
   .mental-scene { width: min(100%, 30dvh); }
 }
+
+.mental-picker { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 700; min-width: 0; }
+.mental-picker select { width: min(100%, 300px); min-width: 0; padding: 4px 6px; margin: 0; font-size: 15px; }
+.mental-case .mental-picker { margin-bottom: 5px; }
+.mental-review-panel.contentcard { flex: 1; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: clamp(8px,2vw,22px); }
+.mental-review-panel [data-mental-topic] { width: 100%; max-width: 1000px; margin: 0 auto; }
+.mental-review-panel :is(h2,p,dl,ul) { margin: 0 0 8px; }
+.mental-review-panel dd { margin: 0 0 6px; }
+.mental-review-panel dt:not(:first-child) { margin-top: 6px; }
+.mental-review-panel .source { margin: auto 0 0; }
+.mental-score-table table { width: 100%; table-layout: fixed; }
+.mental-score-table th:first-child { width: 12%; }
+.mental-score-table :is(th,td) { padding: 5px 6px; overflow-wrap: anywhere; vertical-align: top; }
+@media (max-width: 650px), (max-height: 600px) {
+  .mental-picker select { font-size: 16px; padding: 3px 4px; }
+  .mental-case .mental-picker { flex-direction: row; align-items: center; gap: 5px; }
+  .mental-case .mental-picker select { flex: 1; }
+  .mental-case .mental-picker { margin-bottom: 3px; }
+  .mental-panel .mental-scene { max-width: 28dvh; }
+  .mental-review-panel h2 { font-size: 18px; }
+  .mental-score-table :is(th,td) { padding: 3px; font-size: 11px; line-height: 1.25; }
+}

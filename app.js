@@ -57,7 +57,7 @@ function renderStudyNav(){
   const nav=document.querySelector('#nav');
   const activeKey = view === 'cards'
     ? ({pharmacology:'pharm-cards','airway-deck':'airway-deck-cards'}[selectedSet] || 'cards')
-    : view;
+    : view === 'mental-review' ? 'mental-status' : view;
   nav.innerHTML=studyNavGroups.map(([name,keys])=>`<details class="study-nav-group" name="study-nav">
     <summary class="${keys.includes(activeKey)?'active':''}">${name}<span aria-hidden="true">⌄</span></summary>
     <div class="study-nav-options">${keys.map(key=>{
@@ -201,11 +201,15 @@ function mentalStatusPractice(move = 0) {
   app.innerHTML = `<section class="mental-study">
     <div class="mental-toolbar">
       <h1>Mental status practice</h1>
-      <a href="#mental-review">Review AVPU, orientation, and GCS</a>
+      ${mentalModePicker('mental-status')}
     </div>
     <section class="contentcard mental-panel">
       <div class="mental-case">
-        <span class="tag">Case ${mentalCaseIndex + 1} of ${MENTAL_CASES.length}</span>
+        <label class="mental-picker" for="mental-case-picker">Choose a case
+          <select id="mental-case-picker" onchange="switchMentalCase(Number(this.value) - mentalCaseIndex)">
+            ${MENTAL_CASES.map(([name], index) => `<option value="${index}" ${index === mentalCaseIndex ? 'selected' : ''}>${esc(name)}</option>`).join('')}
+          </select>
+        </label>
         <h2 id="mental-case-heading" tabindex="-1">${esc(title)}</h2>
         <div class="mental-scene">
           <img src="/diagrams/mental-status-scenes.jpg" alt="" style="left:-${(mentalCaseIndex % 3) * 100}%;top:-${Math.floor(mentalCaseIndex / 3) * 100}%">
@@ -257,19 +261,41 @@ function mentalStatusPractice(move = 0) {
   });
 }
 
+function mentalModePicker(current) {
+  return `<label class="mental-picker" for="mental-mode">Mental status
+    <select id="mental-mode" onchange="navigate(this.value)">
+      <option value="mental-status" ${current === 'mental-status' ? 'selected' : ''}>Practice cases</option>
+      <option value="mental-review" ${current === 'mental-review' ? 'selected' : ''}>Review AVPU, orientation, and GCS</option>
+    </select>
+  </label>`;
+}
+
 function mentalStatusReview() {
-  app.innerHTML = heading('Mental status review', 'Review responsiveness, orientation, and GCS scoring.') + `
-    <a href="#mental-status">← Back to Mental Status Practice</a>
-    <section class="contentcard">
-        <p>AVPU describes what it takes to get a response. Orientation describes what the patient knows. GCS scores what the patient’s eyes, speech, and movement do.</p>
-        <h3>Level of responsiveness (AVPU)</h3>
+  app.innerHTML = `<section class="mental-study mental-review">
+    <div class="mental-toolbar">
+      <h1>Mental status review</h1>
+      ${mentalModePicker('mental-review')}
+    </div>
+    <section class="contentcard mental-review-panel">
+      <label class="mental-picker" for="mental-topic">Choose a review topic
+        <select id="mental-topic">
+          <option value="avpu">AVPU</option>
+          <option value="orientation">Orientation</option>
+          <option value="gcs">Glasgow Coma Scale</option>
+          <option value="example">Worked example</option>
+        </select>
+      </label>
+      <section data-mental-topic="avpu">
+        <h2>Level of responsiveness (AVPU)</h2>
         <dl>
           <dt><strong>A · Alert</strong></dt><dd>Awake and engages spontaneously. An alert patient can still be confused.</dd>
           <dt><strong>V · Responds to voice</strong></dt><dd>First opens their eyes, speaks, or moves when spoken to.</dd>
           <dt><strong>P · Responds to pressure</strong></dt><dd>Voice gets no response, but pressure produces eye opening, a sound, or movement.</dd>
           <dt><strong>U · Unresponsive</strong></dt><dd>No response to voice or pressure.</dd>
         </dl>
-        <h3>Orientation domains</h3>
+      </section>
+      <section data-mental-topic="orientation" hidden>
+        <h2>Orientation domains</h2>
         <ul>
           <li><strong>Person</strong> — “What’s your name?”</li>
           <li><strong>Place</strong> — “Where are you right now?”</li>
@@ -277,9 +303,11 @@ function mentalStatusReview() {
           <li><strong>Situation</strong> — “What happened?” or “Why are we here?”</li>
         </ul>
         <p>Count the domains the patient answers correctly. Choose <strong>0 domains</strong> if they give usable answers and miss all four. Choose <strong>Cannot assess</strong> if they cannot give usable answers, such as when they only groan. A patient who wakes to voice can answer orientation questions after waking and still score V on AVPU.</p>
-        <h3>Glasgow Coma Scale (GCS)</h3>
+      </section>
+      <section data-mental-topic="gcs" hidden>
+        <h2>Glasgow Coma Scale (GCS)</h2>
         <p>Score the best observed response in each category, then add E + V + M.</p>
-        <div style="overflow-x:auto">
+        <div class="mental-score-table">
           <table>
             <thead><tr><th scope="col">Score</th><th scope="col">Eye (E)</th><th scope="col">Verbal (V)</th><th scope="col">Motor (M)</th></tr></thead>
             <tbody>
@@ -293,15 +321,25 @@ function mentalStatusReview() {
           </table>
         </div>
         <p>A patient who gives their correct name, place, and date can score <strong>V5</strong> even if they miss situation and demonstrate three of the four orientation domains.</p>
-        <h3>Worked example</h3>
+      </section>
+      <section data-mental-topic="example" hidden>
+        <h2>Worked example</h2>
         <p>A patient opens their eyes when you call their name, speaks in sentences, gives their correct name and location, gets the date wrong, cannot explain why EMS is there, and follows commands.</p>
         <ul>
           <li><strong>AVPU V</strong> — First responds to voice.</li>
           <li><strong>2 orientation domains</strong> — Demonstrates person and place.</li>
           <li><strong>GCS 13 (E3 V4 M6)</strong> — Eyes open to sound, conversation shows disorientation, and the patient follows commands.</li>
         </ul>
-        <p class="source"><a href="https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf" target="_blank" rel="noopener">Official GCS assessment aid</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK615348/table/ch7.tab1/" target="_blank" rel="noopener">Mental status assessment reference</a></p>
-    </section>`;
+      </section>
+      <p class="source"><a href="https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf" target="_blank" rel="noopener">Official GCS assessment aid</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK615348/table/ch7.tab1/" target="_blank" rel="noopener">Mental status assessment reference</a></p>
+    </section>
+  </section>`;
+  const topic = app.querySelector('#mental-topic');
+  topic.onchange = () => {
+    for (const section of app.querySelectorAll('[data-mental-topic]')) {
+      section.hidden = section.dataset.mentalTopic !== topic.value;
+    }
+  };
 }
 
 function switchMentalCase(move) {
