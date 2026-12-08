@@ -30,8 +30,87 @@ function dispatchNormalize(v){return String(v??'').toLowerCase().trim().replace(
 function dispatchScore(stage,answer){if(stage.kind==='choice')return {earned:answer===stage.correct?1:0,total:1};if(stage.kind==='text')return {earned:stage.aliases.some(a=>dispatchNormalize(a)===dispatchNormalize(answer))?1:0,total:1};return {earned:stage.cards.filter(c=>answer?.[c.id]===c.zone).length,total:stage.cards.length}}
 function dispatchStart(){if(!dispatchBag.length){dispatchBag=shuffle(SCENARIO_CASES.map(c=>c.id));if(dispatchBag.length>1&&dispatchBag.at(-1)===dispatchPrevious)[dispatchBag[0],dispatchBag[dispatchBag.length-1]]=[dispatchBag.at(-1),dispatchBag[0]]}const id=dispatchBag.pop(),c=SCENARIO_CASES.find(x=>x.id===id);dispatchPrevious=id;dispatchRound={case:c,stages:dispatchTune(c,dispatchBuild(c)),step:0,answers:{},results:{},selected:null,done:false,saved:false,message:''};dispatchPractice()}
 function dispatchHistory(){try{const x=JSON.parse(localStorage.getItem('emt-dispatch-history-v1')||'[]');return Array.isArray(x)?x.filter(a=>a&&Number.isFinite(a.score)&&typeof a.date==='string').slice(-30):[]}catch{return []}}
-function dispatchPractice(){if(!dispatchRound){const history=dispatchHistory();app.innerHTML=heading('Dispatch to decision.','Unfolding EMT calls with plausible distractors, hidden findings, and changing priorities.')+`<section class="hero"><div><span class="tag">9 ORIGINAL CALLS · MIXED INTERACTIONS</span><h2>You’re dispatched. What comes next?</h2><p>Scene safety, loadout, AVPU, XABC, transport, and reassessment. Sort cards, type your assessment, and commit to decisions before seeing feedback.</p><button class="primary" onclick="dispatchStart()">Take a random dispatch →</button></div></section><section class="contentcard"><h2>How the challenge works</h2><p>Each call has 10 stages. Your first committed answer counts; feedback reveals the reasoning. Place every card, including distractors. Work from the findings rather than guessing a diagnosis. Calls do not repeat until you have drawn all nine in this visit.</p><p>AVPU and orientation are different. XABC helps organize threats; cardiac arrest requires the BLS resuscitation pathway, and a team may treat threats simultaneously. Transport priority does not automatically mean lights and sirens.</p><p>Original study scenarios informed by national education and assessment guidance. Equipment, interventions, infection precautions and destinations follow local scope/protocol.</p></section><section class="contentcard"><h2>Your recent completed calls</h2>${history.length?history.slice(-5).reverse().map(x=>`<p><b>${x.score}%</b> · ${esc(x.dispatch)} · ${esc(new Date(x.date).toLocaleDateString())}</p>`).join(''):'<p>No completed calls saved in this browser yet.</p>'}</section>`+dispatchReferences();return}if(dispatchRound.done){dispatchSummary();return}const r=dispatchRound,c=r.case,i=r.step,q=r.stages[i],graded=r.results[i],answer=r.answers[i];app.innerHTML=heading('Dispatch to decision.',`Stage ${i+1} of 10 · ${SCENARIO_STAGE_NAMES[i]}`)+`<div class="dispatch-progress" aria-label="Call progress">${SCENARIO_STAGE_NAMES.map((name,j)=>`<span class="${j===i?'current':r.results[j]?'complete':''}">${j+1}. ${esc(name)}</span>`).join('')}</div><section class="dispatch-brief"><div class="eyebrow">DISPATCH · PROVISIONAL INFORMATION</div><h2>${esc(c.dispatch)}</h2><p><b>On arrival:</b> ${esc(c.scene)}</p>${i>0?`<p><b>Access update:</b> ${esc(c.clear)}</p>`:''}${i>=2?`<p class="dispatch-findings"><b>Patient contact:</b> ${esc(c.contact)}</p>`:''}</section><section class="contentcard"><span class="tag">${q.kind==='sort'?'DRAG, TAP OR KEYBOARD':q.kind==='text'?'FILL IN THE BLANK':'SINGLE BEST DECISION'}</span><h2>${esc(q.prompt)}</h2>${dispatchInteraction(q,answer,!!graded)}<p id="dispatch-message" role="status" aria-live="polite">${esc(r.message)}</p>${graded?dispatchFeedback(q,answer,graded):'<button class="primary" onclick="dispatchCommit()">Commit answer & get feedback</button>'}${graded?`<button class="primary" onclick="dispatchNext()">${i===9?'Finish call & debrief':'Continue to next stage →'}</button>`:''}</section><div class="toolbar"><button onclick="dispatchStart()">End this call & draw another</button><button onclick="dispatchLobby()">Scenario overview</button></div>`+dispatchReferences()}
-function dispatchInteraction(q,answer,locked){if(q.kind==='choice')return `<fieldset class="dispatch-options"><legend class="sr-only">Choose one decision</legend>${q.options.map((text,k)=>`<label class="dispatch-option"><input type="radio" name="dispatch-choice" value="${k}" ${answer===text?'checked':''} ${locked?'disabled':''} onchange="dispatchChoose(${k})"><span>${esc(text)}</span></label>`).join('')}</fieldset>`;if(q.kind==='text')return `<label for="dispatch-text">AVPU category</label><input id="dispatch-text" class="dispatch-text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(answer||'')}" ${locked?'disabled':''} oninput="dispatchType(this.value)" placeholder="Enter category"><p class="muted">Commit before seeing the classification and explanation.</p>`;const placements=answer||{};const cardHtml=card=>`<button type="button" class="dispatch-card ${dispatchRound.selected===card.id?'picked':''}" ${locked?'disabled':''} draggable="${!locked}" aria-pressed="${dispatchRound.selected===card.id}" onclick="dispatchPick('${card.id}')" ondragstart="dispatchDrag(event,'${card.id}')">${esc(card.text)}${placements[card.id]?`<small>${locked?'':'Select to move or return to bank'}</small>`:''}</button>`;return `<p>Drag each card, or select it and choose a destination. Cards can be moved before you commit. Every card needs a destination.</p><div class="dispatch-placement-layout"><div class="dispatch-bank" ondragover="event.preventDefault()" ondrop="dispatchDrop(event,'bank')"><h3>Unassigned cards (${q.cards.filter(x=>!placements[x.id]).length})</h3><button ${locked?'disabled':''} onclick="dispatchPlace('bank')">Return selected card here</button><div class="dispatch-cards">${q.cards.filter(x=>!placements[x.id]).map(cardHtml).join('')}</div></div><div class="dispatch-zones">${Object.entries(q.zones).map(([zone,label])=>`<div class="dispatch-zone" ondragover="event.preventDefault()" ondrop="dispatchDrop(event,'${zone}')"><button class="dispatch-zone-target" ${locked?'disabled':''} onclick="dispatchPlace('${zone}')">${esc(label)}<small>Place selected card here</small></button>${q.cards.filter(x=>placements[x.id]===zone).map(cardHtml).join('')}</div>`).join('')}</div></div>`}
+function dispatchPractice() {
+  const round = dispatchRound;
+  if (!round) {
+    const recent = dispatchHistory().at(-1);
+    app.innerHTML = `<section class="dispatch-fit">
+      <header class="dispatch-fit-heading"><h1>Dispatch scenarios</h1></header>
+      <section class="contentcard dispatch-fit-lobby">
+        <h2>Take a random dispatch</h2>
+        <p>Work through 10 decisions covering scene safety, equipment, AVPU, XABC, transport, and reassessment.</p>
+        <button class="primary" onclick="dispatchStart()">Start dispatch →</button>
+        ${recent ? `<p>Last call: ${esc(recent.dispatch)} · ${recent.score}%</p>` : ''}
+        ${dispatchReferences()}
+      </section>
+    </section>`;
+    return;
+  }
+  if (round.done) { dispatchSummary(); return; }
+  const c = round.case;
+  const i = round.step;
+  const q = round.stages[i];
+  const graded = round.results[i];
+  const answer = round.answers[i];
+  const clues = `<p><b>On arrival</b> ${esc(c.scene)}</p>
+    ${i > 0 ? `<p><b>Access update</b> ${esc(c.clear)}</p>` : ''}
+    ${i >= 2 ? `<p><b>Patient contact</b> ${esc(c.contact)}</p>` : ''}`;
+
+  app.innerHTML = `<section class="dispatch-fit">
+    <header class="dispatch-fit-heading">
+      <h1>Dispatch scenarios</h1>
+      <span class="tag">Stage ${i + 1}/10 · ${esc(SCENARIO_STAGE_NAMES[i])}</span>
+    </header>
+    <div class="dispatch-fit-layout ${round.showBrief ? 'dispatch-brief-open' : ''}">
+      <section class="dispatch-brief">
+        <h2>${esc(c.dispatch)}</h2>
+        <div class="dispatch-clues">${clues}</div>
+      </section>
+      <section class="contentcard dispatch-task">
+        <h2 tabindex="-1" id="dispatch-task-title">${esc(q.prompt)}</h2>
+        ${graded ? dispatchFeedback(q, answer, graded) : dispatchInteraction(q, answer)}
+        <p id="dispatch-message" role="status">${esc(round.message)}</p>
+        ${graded ? `<button class="primary" onclick="dispatchNext()">${i === 9 ? 'Finish call & debrief' : 'Next stage →'}</button>`
+          : '<button class="primary" onclick="dispatchCommit()">Check response</button>'}
+      </section>
+    </div>
+    <div class="dispatch-fit-actions">
+      <button type="button" class="dispatch-brief-toggle" onclick="toggleDispatchBrief()">${round.showBrief ? 'Return to question' : 'View case findings'}</button>
+      <button type="button" onclick="dispatchStart()">Draw another call</button>
+      <button type="button" onclick="dispatchLobby()">Scenario overview</button>
+    </div>
+  </section>`;
+}
+
+function toggleDispatchBrief() {
+  dispatchRound.showBrief = !dispatchRound.showBrief;
+  dispatchPractice();
+}
+
+function dispatchInteraction(q, answer) {
+  if (q.kind === 'choice') {
+    return `<fieldset class="dispatch-options"><legend class="sr-only">Choose one decision</legend>
+      ${q.options.map((option, i) => `<label class="dispatch-option"><input type="radio" name="dispatch-choice" value="${i}" ${answer === option ? 'checked' : ''} onchange="dispatchChoose(${i})"><span>${esc(option)}</span></label>`).join('')}
+    </fieldset>`;
+  }
+  if (q.kind === 'text') {
+    return `<label for="dispatch-text">AVPU category</label><input id="dispatch-text" class="dispatch-text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(answer || '')}" oninput="dispatchType(this.value)" placeholder="Enter category">`;
+  }
+  const placed = answer || {};
+  const current = q.cards.find(card => card.id === dispatchRound.selected) || q.cards.find(card => !placed[card.id]) || q.cards[0];
+  return `<div class="dispatch-sort">
+    <label for="dispatch-sort-card">Card · ${Object.keys(placed).length}/${q.cards.length} placed</label>
+    <select id="dispatch-sort-card" onchange="dispatchPick(this.value)">
+      ${q.cards.map(card => `<option value="${card.id}" ${card.id === current.id ? 'selected' : ''}>${esc(card.text)}${placed[card.id] ? ' · '+esc(q.zones[placed[card.id]]) : ''}</option>`).join('')}
+    </select>
+    <p class="dispatch-current-card" draggable="true" ondragstart="dispatchDrag(event,'${current.id}')">${esc(current.text)}</p>
+    <div class="dispatch-sort-zones">
+      ${Object.entries(q.zones).map(([zone, label]) => `<button type="button" aria-pressed="${placed[current.id] === zone}" onclick="dispatchPlace('${zone}','${current.id}')" ondragover="event.preventDefault()" ondrop="dispatchDrop(event,'${zone}')">${esc(label)}</button>`).join('')}
+    </div>
+    ${placed[current.id] ? `<button type="button" onclick="dispatchPlace('bank','${current.id}')">Clear placement</button>` : ''}
+  </div>`;
+}
+
 function dispatchCurrent(){return dispatchRound&&!dispatchRound.done?dispatchRound.stages[dispatchRound.step]:null}
 function dispatchChoose(k){const q=dispatchCurrent();if(q?.kind!=='choice'||dispatchRound.results[dispatchRound.step]||!Number.isInteger(k)||!q.options[k])return;dispatchRound.answers[dispatchRound.step]=q.options[k]}
 function dispatchType(v){if(dispatchCurrent()?.kind==='text'&&!dispatchRound.results[dispatchRound.step])dispatchRound.answers[dispatchRound.step]=v}
@@ -39,11 +118,92 @@ function dispatchPick(id){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatc
 function dispatchPlace(zone,id=dispatchRound?.selected){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatchRound.results[dispatchRound.step]||!q.cards.some(c=>c.id===id)||(zone!=='bank'&&!Object.hasOwn(q.zones,zone)))return;const answer=dispatchRound.answers[dispatchRound.step]??={};if(zone==='bank')delete answer[id];else answer[id]=zone;dispatchRound.selected=null;dispatchRound.message='Card moved. Continue sorting or commit when ready.';dispatchPractice()}
 function dispatchDrag(event,id){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatchRound.results[dispatchRound.step]||!q.cards.some(c=>c.id===id)){event.preventDefault();return}event.dataTransfer.setData('application/x-emt-dispatch',id);event.dataTransfer.effectAllowed='move'}
 function dispatchDrop(event,zone){event.preventDefault();dispatchPlace(zone,event.dataTransfer.getData('application/x-emt-dispatch'))}
-function dispatchFeedback(q,answer,result){return `<div class="dispatch-feedback" role="status"><h3>${result.earned===result.total?'Strong decision':'Review the reasoning'} · ${result.earned}/${result.total}</h3>${q.kind==='sort'?`<ul>${q.cards.map(card=>`<li>${answer?.[card.id]===card.zone?'✓':'↻'} ${esc(card.text)} → <b>${esc(q.zones[card.zone])}</b></li>`).join('')}</ul>`:`<p><b>Best answer:</b> ${esc(q.correct)}</p>`}<p>${esc(q.explanation)}</p><p class="muted">First attempt recorded. The next stage assumes the recommended care/access state so you can keep practicing.</p></div>`}
-function dispatchCommit(){const r=dispatchRound,q=dispatchCurrent();if(!q||r.results[r.step])return;const a=r.answers[r.step];if(q.kind==='sort'&&q.cards.some(c=>!Object.hasOwn(q.zones,a?.[c.id]))||q.kind==='choice'&&!q.options.includes(a)||q.kind==='text'&&!String(a||'').trim()){r.message='Complete this response first. Place every card, choose one decision, or enter your category.';dispatchPractice();return}r.results[r.step]=dispatchScore(q,a);r.message='First attempt locked. Review feedback before continuing.';r.selected=null;dispatchPractice();document.getElementById('dispatch-message')?.scrollIntoView({block:'center',behavior:'smooth'})}
-function dispatchNext(){if(!dispatchRound?.results[dispatchRound.step])return;dispatchRound.message='';dispatchRound.selected=null;if(dispatchRound.step===9){dispatchRound.done=true;dispatchSummary()}else{dispatchRound.step++;dispatchPractice()}document.querySelector('#app').scrollIntoView({block:'start',behavior:'smooth'})}
+function dispatchFeedback(q, answer, result) {
+  const summary = `<h3>${result.earned === result.total ? 'Correct' : 'Review the reasoning'} · ${result.earned}/${result.total}</h3>`;
+  const details = q.kind === 'sort'
+    ? `<label for="dispatch-feedback-card">Review a card</label>
+       <select id="dispatch-feedback-card" onchange="showDispatchFeedbackCard(this.value)">${q.cards.map((card, i) =>
+         `<option value="${i}">${esc(card.text)}</option>`).join('')}</select>
+       ${q.cards.map((card, i) => `<p data-dispatch-feedback-card="${i}" ${i ? 'hidden' : ''}>
+         ${answer?.[card.id] === card.zone ? 'Correct placement.' : 'Best placement:'} <b>${esc(q.zones[card.zone])}</b></p>`).join('')}`
+    : `${result.earned < result.total ? `<p><b>Your answer:</b> ${esc(answer)}</p>` : ''}
+       <p><b>Best answer:</b> ${esc(q.correct)}</p>`;
+  return `<div class="dispatch-feedback" role="status">${summary}${details}<p>${esc(q.explanation)}</p></div>`;
+}
+
+function showDispatchFeedbackCard(index) {
+  for (const card of app.querySelectorAll('[data-dispatch-feedback-card]')) {
+    card.hidden = card.dataset.dispatchFeedbackCard !== index;
+  }
+}
+
+function dispatchCommit() {
+  const r = dispatchRound, q = dispatchCurrent();
+  if (!q || r.results[r.step]) return;
+  const answer = r.answers[r.step];
+  if (q.kind === 'sort' && q.cards.some(card => !Object.hasOwn(q.zones, answer?.[card.id])) ||
+      q.kind === 'choice' && !q.options.includes(answer) ||
+      q.kind === 'text' && !String(answer || '').trim()) {
+    r.message = 'Complete this response first.';
+    dispatchPractice();
+    return;
+  }
+  r.results[r.step] = dispatchScore(q, answer);
+  r.message = '';
+  r.selected = null;
+  dispatchPractice();
+  document.getElementById('dispatch-task-title')?.focus?.({preventScroll: true});
+}
+
+function dispatchNext() {
+  if (!dispatchRound?.results[dispatchRound.step]) return;
+  dispatchRound.message = '';
+  dispatchRound.selected = null;
+  if (dispatchRound.step === 9) {
+    dispatchRound.done = true;
+    dispatchSummary();
+  } else {
+    dispatchRound.step++;
+    dispatchPractice();
+  }
+  document.getElementById('dispatch-task-title')?.focus?.({preventScroll: true});
+}
+
 function dispatchTotals(r){const results=Object.values(r.results),earned=results.reduce((n,x)=>n+x.earned,0),total=results.reduce((n,x)=>n+x.total,0);return {earned,total,score:total?Math.round(earned/total*100):0}}
-function dispatchSummary(){const r=dispatchRound;if(!r?.done)return;const t=dispatchTotals(r);let saved=true;if(!r.saved){try{const history=dispatchHistory();history.push({date:new Date().toISOString(),dispatch:r.case.dispatch,score:t.score});localStorage.setItem('emt-dispatch-history-v1',JSON.stringify(history.slice(-30)));r.saved=true}catch{saved=false}}app.innerHTML=heading('Call debrief.',r.case.dispatch)+`<section class="contentcard"><span class="tag">FIRST-ATTEMPT RESULTS</span><div class="result-score">${t.score}%</div><h2>${t.earned} of ${t.total} scored decisions/card placements</h2><p><b>Priority decisions to review:</b> ${[0,4,5,6,7,8,9].filter(i=>r.results[i].earned<r.results[i].total).map(i=>SCENARIO_STAGE_NAMES[i]).join(", ")||"None missed this round"}.</p><p>This is practice feedback, not a certification score or a clinical-readiness measure. Card-sorting stages award one point per correct card; each other stage is one point.</p><div class="toolbar"><button class="primary" onclick="dispatchStart()">Next random dispatch →</button><button onclick="dispatchReplay()">Retry this call</button><button onclick="dispatchLobby()">Scenario overview</button></div><p class="storage-note">${saved?'Completed result saved in this browser.':'This browser could not save the result.'}</p></section>${r.stages.map((q,i)=>`<details class="contentcard" ${r.results[i].earned<r.results[i].total?'open':''}><summary>${i+1}. ${SCENARIO_STAGE_NAMES[i]} · ${r.results[i].earned}/${r.results[i].total}</summary><h3>${esc(q.prompt)}</h3>${q.kind==='sort'?'':`<p>Your answer: ${esc(r.answers[i])}</p>`}${dispatchFeedback(q,r.answers[i],r.results[i])}</details>`).join('')}`+dispatchReferences()}
+function dispatchSummary() {
+  const round = dispatchRound;
+  if (!round?.done) return;
+  const totals = dispatchTotals(round);
+  if (!round.saved) {
+    try {
+      const history = dispatchHistory();
+      history.push({date:new Date().toISOString(),dispatch:round.case.dispatch,score:totals.score});
+      localStorage.setItem('emt-dispatch-history-v1',JSON.stringify(history.slice(-30)));
+      round.saved = true;
+    } catch {}
+  }
+  app.innerHTML = `<section class="dispatch-fit">
+    <header class="dispatch-fit-heading"><h1>Call debrief</h1><span>${totals.score}% · ${totals.earned}/${totals.total} correct</span></header>
+    <section class="contentcard dispatch-task">
+      <h2>${esc(round.case.dispatch)}</h2>
+      <label for="dispatch-debrief-stage">Review a stage</label>
+      <select id="dispatch-debrief-stage" onchange="showDispatchDebrief(this.value)">
+        <option value="">Choose a stage</option>
+        ${round.stages.map((_, i) => `<option value="${i}">${i + 1}. ${esc(SCENARIO_STAGE_NAMES[i])} · ${round.results[i].earned}/${round.results[i].total}</option>`).join('')}
+      </select>
+      <div id="dispatch-debrief-detail"></div>
+    </section>
+    <div class="dispatch-fit-actions"><button class="primary" onclick="dispatchStart()">Next random dispatch</button>
+      <button onclick="dispatchReplay()">Retry this call</button><button onclick="dispatchLobby()">Scenario overview</button></div>
+  </section>`;
+}
+
+function showDispatchDebrief(index) {
+  const round = dispatchRound;
+  const stage = index === '' ? null : round.stages[Number(index)];
+  app.querySelector('#dispatch-debrief-detail').innerHTML = stage
+    ? `<p>${esc(stage.prompt)}</p>${dispatchFeedback(stage, round.answers[index], round.results[index])}` : '';
+}
 function dispatchReplay(){if(!dispatchRound)return;const c=dispatchRound.case;dispatchRound={case:c,stages:dispatchTune(c,dispatchBuild(c)),step:0,answers:{},results:{},selected:null,done:false,saved:false,message:''};dispatchPractice()}
 function dispatchLobby(){dispatchRound=null;dispatchPractice()}
 function dispatchReferences(){return `<p class="source">Educational scenarios · Follow current local protocols and instructor guidance. References: <a href="https://www.ems.gov/assets/EMS_Education_Standards_2021_Updated2_24_25forEO.pdf" target="_blank" rel="noopener">National EMS Education Standards</a> · <a href="https://www.cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-table-4.html" target="_blank" rel="noopener">CDC exposure-based PPE</a> · <a href="https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html" target="_blank" rel="noopener">CDC carbon monoxide guidance</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/opioid-overdose" target="_blank" rel="noopener">WHO opioid-overdose care</a> · <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA adult BLS</a> · <a href="https://www.facs.org/quality-programs/trauma/systems/field-triage-guidelines/" target="_blank" rel="noopener">Trauma-system destination guidance</a></p>`}
