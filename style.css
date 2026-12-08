@@ -1175,3 +1175,17 @@ body:has(.history-study) main > header, body:has(.history-study) footer { displa
   padding: 4px;
   margin: 0;
 }
+
+.history-recall-form.contentcard { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin: 0; padding: clamp(8px, 2.5vw, 24px); }
+.history-recall-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(6px, 1.6vw, 16px); }
+.history-recall-item { min-width: 0; display: grid; gap: 3px; }
+.history-recall-item label { font-size: clamp(18px, 3vw, 27px); font-weight: 800; }
+.history-recall-item input { width: 100%; min-width: 0; margin: 0; padding: 6px; font-size: 16px; }
+.history-recall-item input.med-right { background: #e0f4e7; border-color: #378456; }
+.history-recall-item input.med-wrong { background: #ffe2e6; border-color: #c34454; }
+.history-recall-item p { margin: 0; font-size: 12px; line-height: 1.25; }
+.history-recall-item p:empty { display: none; }
+@media (max-width: 600px) and (orientation: portrait) {
+  .history-recall-form.contentcard { justify-content: flex-start; }
+  .history-recall-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

@@ -18,10 +18,35 @@ const HISTORY_PRACTICE={
  ]}
 };
 let historyMode='sample',historyRounds={};
+let historyRecall = false;
 function historyRound(){if(!historyRounds[historyMode])resetHistory(false);return historyRounds[historyMode]}
 function resetHistory(draw=true){historyRounds[historyMode]={placed:{},selected:null,checked:false,revealed:false,order:shuffle(HISTORY_PRACTICE[historyMode].steps.map(x=>x[0])),message:'Drag a question into a letter section, or tap a question and then a section.'};if(draw)historyPractice()}
-function changeHistoryMode(mode){if(!HISTORY_PRACTICE[mode])return;historyMode=mode;historyPractice()}
+function changeHistoryMode(value) {
+  const [mode, exercise] = value.split('-');
+  if (!Object.hasOwn(HISTORY_PRACTICE, mode)) return;
+  historyMode = mode;
+  historyRecall = exercise === 'recall';
+  historyPractice();
+  app.querySelector('#history-mode')?.focus({preventScroll: true});
+}
+
+function historyPracticePicker() {
+  const current = historyMode + (historyRecall ? '-recall' : '');
+  return `<label for="history-mode">Choose a practice
+    <select id="history-mode" onchange="changeHistoryMode(this.value)">
+      ${Object.entries(HISTORY_PRACTICE).map(([mode, activity]) => `
+        <option value="${mode}" ${current === mode ? 'selected' : ''}>${activity.name} practice</option>
+        <option value="${mode}-recall" ${current === mode+'-recall' ? 'selected' : ''}>${activity.name} · Type the acronym</option>
+      `).join('')}
+    </select>
+  </label>`;
+}
+
 function historyPractice() {
+  if (historyRecall) {
+    renderHistoryRecall();
+    return;
+  }
   const activity = HISTORY_PRACTICE[historyMode];
   const s = historyRound();
   const used = Object.values(s.placed);
@@ -32,12 +57,7 @@ function historyPractice() {
   app.innerHTML = `<section class="history-study${detail ? ' history-explaining' : ''}">
     <div class="history-heading">
       <h1>${activity.name} practice</h1>
-      <label for="history-mode">Choose a practice
-        <select id="history-mode" onchange="changeHistoryMode(this.value)">
-          <option value="sample" ${historyMode === 'sample' ? 'selected' : ''}>SAMPLE practice</option>
-          <option value="opqrst" ${historyMode === 'opqrst' ? 'selected' : ''}>OPQRST practice</option>
-        </select>
-      </label>
+      ${historyPracticePicker()}
     </div>
     <div class="history-controls">
       <button type="button" class="primary" onclick="checkHistory()">Check answers</button>
@@ -102,3 +122,80 @@ function endHistoryDrag(){historyRound().selected=null}
 function dropHistory(event,slot){event.preventDefault();const [mode,id]=event.dataTransfer.getData('text/plain').split(':');if(mode===historyMode&&HISTORY_PRACTICE[mode]?.steps.some(x=>x[0]===id))placeHistory(slot,id)}
 function checkHistory(){const s=historyRound();s.selected=null;s.checked=true;s.message=HISTORY_PRACTICE[historyMode].steps.every(x=>s.placed[x[0]]===x[0])?'All six correct. Say the questions aloud, then reset for another round.':'Green matches are correct. Review the red sections.';historyPractice()}
 function revealHistory(){const s=historyRound();for(const x of HISTORY_PRACTICE[historyMode].steps)s.placed[x[0]]=x[0];s.selected=null;s.checked=true;s.revealed=true;s.message='Answer key shown. Reset to test yourself again.';historyPractice()}
+
+const historyRecallAnswers = {
+  sample: {
+    s: ['Signs and symptoms', 'Symptoms and signs'],
+    a: ['Allergies', 'Allergy'],
+    m: ['Medications', 'Medication', 'Meds'],
+    p: ['Pertinent past medical history', 'Past medical history', 'Pertinent medical history', 'Past history', 'Pertinent history'],
+    l: ['Last oral intake', 'Last oral intake and output', 'Last oral intake ins and outs', 'Last oral intake and ins and outs', 'Last ins and outs', 'Last intake and output', 'Last intake'],
+    e: ['Events leading up to the problem', 'Events leading up to the illness or injury', 'Events leading up to the illness', 'Events leading up to the injury', 'Events leading to the problem', 'Events']
+  },
+  opqrst: {
+    o: ['Onset'],
+    p: ['Provocation and palliation', 'Provocation palliation', 'Palliation and provocation', 'Palliation provocation', 'Provocation or palliation'],
+    q: ['Quality'],
+    r: ['Region and radiation', 'Region radiation', 'Radiation and region', 'Radiation region', 'Region or radiation'],
+    s: ['Severity'],
+    t: ['Time or timing', 'Time', 'Timing', 'Time timing', 'Time and timing']
+  }
+};
+
+function normalizeHistoryRecall(text) {
+  return text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function renderHistoryRecall() {
+  const activity = HISTORY_PRACTICE[historyMode];
+  const answers = historyRecallAnswers[historyMode];
+  app.innerHTML = `<section class="history-study">
+    <div class="history-heading"><h1>${activity.name}</h1>${historyPracticePicker()}</div>
+    <form class="contentcard history-recall-form">
+      <div class="history-recall-grid">${activity.steps.map(([id, letter]) => `
+        <div class="history-recall-item">
+          <label for="recall-${id}">${letter}</label>
+          <input id="recall-${id}" name="${id}" type="text" autocomplete="off"
+            autocorrect="off" spellcheck="false" aria-describedby="recall-result-${id}">
+          <p id="recall-result-${id}"></p>
+        </div>`).join('')}</div>
+      <div class="history-controls">
+        <button type="submit" class="primary">Check answers</button>
+        <button type="reset">Reset</button>
+        <span id="recall-score" role="status"></span>
+      </div>
+    </form>
+  </section>`;
+  const form = app.querySelector('.history-recall-form');
+  const score = form.querySelector('#recall-score');
+
+  function clearField(field) {
+    field.classList.remove('med-right', 'med-wrong');
+    field.removeAttribute('aria-invalid');
+    form.querySelector('#recall-result-' + field.name).textContent = '';
+  }
+
+  form.oninput = event => {
+    clearField(event.target);
+    score.textContent = '';
+  };
+  form.onreset = () => {
+    for (const field of form.querySelectorAll('input')) clearField(field);
+    score.textContent = '';
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    let correct = 0;
+    for (const field of form.querySelectorAll('input')) {
+      const accepted = answers[field.name];
+      const isCorrect = accepted.some(answer => normalizeHistoryRecall(answer) === normalizeHistoryRecall(field.value));
+      correct += Number(isCorrect);
+      field.classList.toggle('med-right', isCorrect);
+      field.classList.toggle('med-wrong', !isCorrect);
+      field.setAttribute('aria-invalid', String(!isCorrect));
+      form.querySelector('#recall-result-' + field.name).textContent = isCorrect ? 'Correct' : accepted[0];
+    }
+    form.querySelector('[type="submit"]').focus({preventScroll: true});
+    score.textContent = `${correct}/6 correct`;
+  };
+}
