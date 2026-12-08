@@ -1078,3 +1078,24 @@ body:has(.mental-study) main > header, body:has(.mental-study) footer { display:
   .mental-review-panel h2 { font-size: 18px; }
   .mental-score-table :is(th,td) { padding: 3px; font-size: 11px; line-height: 1.25; }
 }
+
+.bp-practices { font-size: 13px; }
+.bp-practices select { min-width: 0; margin: 0; padding: 4px 6px; }
+.bp-practices a { text-decoration: underline; text-underline-offset: 2px; }
+.bp-question { min-width: 0; }
+.bp-question :is(h2,p) { margin: 0 0 5px; }
+.bp-question .bp-choices button { margin: 0; padding: 7px 4px; min-height: 38px; }
+.bp-question .bp-choices button:is(.bp-correct,.bp-wrong,.bp-key) { opacity: 1; }
+.bp-choices .bp-correct { background: #e0f4e7; border-color: #378456; color: #215636; }
+.bp-choices .bp-wrong { background: #ffe2e6; border-color: #c34454; color: #792b34; }
+.bp-choices .bp-key { background: #e1e4e9; border-color: #85909e; color: #253346; }
+.bp-question #bp-feedback { margin: 5px 0; }
+.bp-question #bp-feedback:empty { display: none; }
+.bp-reading-guide, .bp-reading-clue { background: #edf2fb; border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+.bp-reading-guide ol { margin: 4px 0; padding-left: 18px; }
+.bp-reading-guide a { font-size: 12px; }
+.bp-reading-clue p { margin: 0; font-size: clamp(16px, 2vw, 23px); }
+@media (max-width: 559px), (max-height: 490px) {
+  .bp-missed .bp-video, .bp-missed .bp-reading-clue { display: none; }
+  .bp-missed .bp-workspace { grid-template-columns: minmax(0,1fr); align-content: start; }
+}

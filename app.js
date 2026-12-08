@@ -103,7 +103,13 @@ const BP_PRACTICES = [
   {number: 1, video: 'MMtXcCjFG-c', answer: '98/68', distractors: ['94/68', '98/64', '102/72']},
   {number: 4, video: 'MdmAjQF4Qy4', answer: '92/68', distractors: ['92/60', '96/68', '96/72']},
   {number: 5, video: 'RWg2704SABo', answer: '108/68', distractors: ['104/68', '108/64', '112/72']},
-  {number: 6, video: '97sHyni7g0I', answer: '96/68', distractors: ['96/70', '98/66', '100/68']}
+  {number: 6, video: '97sHyni7g0I', answer: '96/68', distractors: ['96/70', '98/66', '100/68']},
+  {label: 'Gauge drill 1', clue: 'You hear the first clear taps at 118. The sounds continue until they disappear at 76.', answer: '118/76', distractors: ['76/118', '116/76', '118/78']},
+  {label: 'Gauge drill 2', clue: 'First taps at 142. The sounds become muffled at 86 and disappear at 82.', answer: '142/82', distractors: ['142/86', '140/82', '86/82'], tip: 'In this adult example, use disappearance at 82. Muffling at 86 came earlier.'},
+  {label: 'Gauge drill 3', clue: 'First taps at 132. There is a brief silence near 112, then sounds return and continue until they disappear at 78.', answer: '132/78', distractors: ['132/112', '112/78', '130/78'], tip: 'The silence near 112 is an auscultatory gap. The sounds return, so wait for their final disappearance.'},
+  {label: 'Gauge drill 4', clue: 'You hear the first taps at 94. They get louder at 88 and disappear at 58.', answer: '94/58', distractors: ['88/58', '94/60', '58/94'], tip: 'Use the first taps at 94, even though the sounds become louder at 88.'},
+  {label: 'Gauge drill 5', clue: 'On a gauge with 2 mmHg marks, the first sound lands one mark below 110. Final silence starts one mark above 70.', answer: '108/72', distractors: ['110/70', '112/68', '108/68']},
+  {label: 'Gauge drill 6', clue: 'The radial pulse returns at 116 during the palpation estimate. On the next pass with a stethoscope, the first taps are at 120 and disappear at 74.', answer: '120/74', distractors: ['116/74', '120/116', '116/72'], tip: 'The palpated value estimates systolic pressure. Use the first audible taps for this auscultated reading.'}
 ];
 let bpPracticeIndex = 0;
 
@@ -111,6 +117,7 @@ function vitalsPractice(index = bpPracticeIndex) {
   bpPracticeIndex = index;
   const practice = BP_PRACTICES[index];
   const choices = shuffle([practice.answer, ...practice.distractors]);
+  const label = practice.label || 'Video practice ' + practice.number;
   app.innerHTML = `<section class="bp-study">
     <div class="bp-toolbar">
       <h1>Vitals: Manual blood pressure</h1>
@@ -120,46 +127,69 @@ function vitalsPractice(index = bpPracticeIndex) {
       </div>
     </div>
     <section class="contentcard bp-panel">
-      <div class="bp-practices" role="group" aria-label="Choose a blood pressure practice video">
-        ${BP_PRACTICES.map(({number}, i) => `<button type="button" aria-pressed="${i === index}" class="${i === index ? 'primary' : ''}" onclick="switchBpPractice(${i})">Practice ${number}</button>`).join('')}
+      <div class="bp-practices">
+        <label for="bp-practice-picker">Choose a practice</label>
+        <select id="bp-practice-picker" onchange="switchBpPractice(Number(this.value))">
+          ${BP_PRACTICES.map((item, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>${item.label || 'Video practice ' + item.number}</option>`).join('')}
+        </select>
+        <a href="https://www.youtube.com/watch?v=howTpdkHbyQ" target="_blank" rel="noopener">More sounds with answers ↗</a>
+        <a href="https://www.youtube.com/watch?v=lKtfwiwHjLI" target="_blank" rel="noopener">Manual BP demo ↗</a>
       </div>
       <div class="bp-workspace">
-        <div class="bp-video">
+        ${practice.video ? `<div class="bp-video">
           <iframe title="Manual blood pressure video, practice ${practice.number}"
             src="https://www.youtube-nocookie.com/embed/${practice.video}?autoplay=1&amp;playsinline=1"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <form id="bp-answer-form">
-          <h2 id="bp-practice-heading" tabindex="-1">Practice ${practice.number}</h2>
-          <p>Watch the gauge and listen for the Korotkoff sounds.</p>
-          <fieldset>
-            <legend>What blood pressure did you hear?</legend>
-            <div class="bp-choices">
-              ${choices.map(choice => `<label><input type="radio" name="bp-reading" value="${choice}" required> ${choice} mmHg</label>`).join('')}
-            </div>
-          </fieldset>
-          <div class="bp-actions">
-            <button type="submit" class="primary">Check reading</button>
-            <button type="button" onclick="switchBpPractice(${index})">Replay &amp; retry</button>
-            ${index < BP_PRACTICES.length - 1 ? `<button type="button" onclick="switchBpPractice(${index + 1})">Next video →</button>` : ''}
+        </div>` : `<div class="bp-reading-clue"><p>${esc(practice.clue)}</p></div>`}
+        <div class="bp-question">
+          <h2 id="bp-practice-heading" tabindex="-1">${label}</h2>
+          <p>${practice.video ? 'Watch the gauge, listen to the sounds, and choose a reading.' : 'What blood pressure would you record?'}</p>
+          <div class="bp-choices" role="group" aria-label="Blood pressure readings">
+            ${choices.map(choice => `<button type="button" data-bp-choice="${choice}">${choice} mmHg</button>`).join('')}
           </div>
-          <p id="bp-feedback" role="status"></p>
-          <a class="bp-video-link" href="https://www.youtube.com/watch?v=${practice.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
-        </form>
+          <div id="bp-feedback" role="status"></div>
+          <div class="bp-actions">
+            <button type="button" onclick="switchBpPractice(${index})">${practice.video ? 'Replay &amp; retry' : 'Retry'}</button>
+            <button type="button" id="bp-next" class="primary" hidden onclick="switchBpPractice(${(index + 1) % BP_PRACTICES.length})">${index + 1 === BP_PRACTICES.length ? 'Back to first practice' : 'Next →'}</button>
+            ${practice.video ? `<a class="bp-video-link" href="https://www.youtube.com/watch?v=${practice.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}
+          </div>
+        </div>
       </div>
     </section>
   </section>`;
-  const form = document.querySelector('#bp-answer-form');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const reading = new FormData(form).get('bp-reading');
-    if (!choices.includes(reading)) return;
-    const result = reading === practice.answer ? 'Correct.' : 'Try listening again.';
-    document.querySelector('#bp-feedback').textContent =
-      result + ' The video’s answer key gives ' + practice.answer + ' mmHg.';
-    form.querySelector('fieldset').disabled = true;
-    form.querySelector('button[type="submit"]').disabled = true;
-  });
+
+  const buttons = app.querySelectorAll('[data-bp-choice]');
+  const next = app.querySelector('#bp-next');
+  const feedback = app.querySelector('#bp-feedback');
+  for (const button of buttons) {
+    button.onclick = () => {
+      const correct = button.dataset.bpChoice === practice.answer;
+      for (const option of buttons) {
+        option.disabled = true;
+        if (option.dataset.bpChoice === practice.answer) {
+          option.classList.add(correct ? 'bp-correct' : 'bp-key');
+          option.setAttribute('aria-label', `${practice.answer} mmHg, correct answer`);
+        }
+      }
+      if (!correct) button.classList.add('bp-wrong');
+      if (correct) feedback.textContent = 'Correct.';
+      else {
+        const [systolic, diastolic] = practice.answer.split('/');
+        feedback.innerHTML = `<div class="bp-reading-guide">
+          <strong>Correct reading: ${practice.answer} mmHg</strong>
+          <ol>
+            <li><b>First clear taps → ${systolic}.</b> This is systolic pressure.</li>
+            <li><b>Final disappearance → ${diastolic}.</b> This is diastolic pressure.</li>
+          </ol>
+          <p>${practice.tip || 'Watch the gauge while deflating the cuff about 2 mmHg per second.'}</p>
+          <a href="https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000000596" target="_blank" rel="noopener">AHA measurement guide ↗</a>
+        </div>`;
+        app.querySelector('.bp-study').classList.add('bp-missed');
+      }
+      next.hidden = false;
+      next.focus({preventScroll: true});
+    };
+  }
 }
 
 function switchBpPractice(index) {
