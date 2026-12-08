@@ -57,13 +57,13 @@ nav button{padding:10px 12px;margin:1px 0}aside{overflow-y:auto}.aside-bottom{po
   position: static;
 }
 
-/* Soft red and white study-room palette. */
+/* Blue page background with red study-room accents. */
 :root {
   --ink: #49383d;
   --teal: #a7475c;
   --muted: #74656b;
   --line: #efdee2;
-  --cream: #fffafb;
+  --cream: #f3f6fc;
 }
 body { background: var(--cream); }
 button { background: #f9e9ed; }
