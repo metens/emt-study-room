@@ -592,3 +592,14 @@ body:has(.slide-deck-view) #app { min-height: 0; }
   .med-bag { padding: .4rem; }
   .med-tile { min-height: 68px; }
 }
+
+.med-call-patient { padding: .85rem 1rem; background: #fff6f8; border: 1px solid var(--line); border-radius: 12px; }
+.med-call-patient h3 { margin: .35rem 0; }
+.med-call-patient p { margin: .45rem 0; }
+.med-call-workbench h3 { margin: .45rem 0; }
+.med-call-workbench .med-tile[aria-pressed="true"] { border-color: #b52148; background: #fff0f3; }
+.med-hand { min-height: 115px; margin-bottom: .6rem; }
+.med-hand-art { font-size: 1.5rem; }
+#med-held { display: grid; justify-items: center; gap: .3rem; }
+.med-hand.med-right, #med-call-dose.med-right { border-color: #378456; background: #e0f4e7; }
+.med-hand.med-wrong, #med-call-dose.med-wrong { border-color: #c34454; background: #ffe2e6; }

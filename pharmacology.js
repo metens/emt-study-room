@@ -73,9 +73,10 @@ const medicationName = drug => ({
   nitroglycerin: 'Nitroglycerin'
 })[drug.id] || drug.name;
 
+const personalPrescriptions = new Set(['epinephrine', 'nitroglycerin', 'albuterol']);
+
 function medicationBag(panel) {
   const drugs = window.PHARMACOLOGY;
-  const personalPrescriptions = new Set(['epinephrine', 'nitroglycerin', 'albuterol']);
   const packed = new Set();
   let bagOrder = shuffle(drugs);
   let checked = false;
@@ -194,4 +195,204 @@ function medicationPictureCards(panel, studyItems) {
   }
 
   renderCards();
+}
+
+const medicationCalls = [
+  {
+    title: 'Pressure at the bus stop',
+    patient: 'A 57-year-old has new central chest pressure with sweating and nausea. BP 118/76, SpO₂ 97%. They can chew and swallow and report no aspirin allergy, recent GI bleeding, or aspirin taken today.',
+    order: 'Choose the medication and enter the full adult chewable dose used in this drill for suspected acute coronary syndrome. The kit has 81 mg tablets.',
+    drug: 'aspirin', amount: 324, unit: 'mg',
+    debrief: 'Give 324 mg chewed by mouth. The four 81 mg tablets make up one total dose.'
+  },
+  {
+    title: 'The missed lunch',
+    patient: 'A 38-year-old with diabetes took insulin and missed lunch. They are sweaty and shaky. Blood glucose is 48 mg/dL. They are alert, follow commands, and can swallow safely.',
+    order: 'Choose the medication and enter the standard adult starting dose in grams from your course chart.',
+    drug: 'glucose', amount: 15, unit: 'g',
+    debrief: 'Give 15 g by mouth in this drill. Safe swallowing matters, and the dose is measured in grams.'
+  },
+  {
+    title: 'Slow breathing in the lobby',
+    patient: 'An adult is difficult to wake, has pinpoint pupils, and is breathing four times per minute. A pulse is present and your partner has started bag-mask ventilation. A friend reports recent opioid use.',
+    order: 'Select the bag’s single-use branded Narcan nasal spray and enter the dose in one full spray.',
+    drug: 'naloxone', amount: 4, unit: 'mg',
+    debrief: 'Give 4 mg intranasally as one spray in one nostril with this product. Continue supporting ventilation.'
+  },
+  {
+    title: 'Wheezing after practice',
+    patient: 'A 21-year-old with asthma has expiratory wheezing and difficulty breathing. They are alert and able to use their prescribed rescue inhaler. They have taken no puffs during this episode.',
+    order: 'Assist with their prescribed initial dose of two puffs. Enter the total amount of albuterol at 90 mcg per puff, or enter the number of puffs.',
+    nearby: ['albuterol'], drug: 'albuterol', amount: 180, unit: 'mcg', puffs: 2,
+    debrief: 'Assist with two inhaled puffs, totaling 180 mcg with this inhaler. Reassess breathing and response.'
+  },
+  {
+    title: 'A sting at the picnic',
+    patient: 'A 72 kg adult develops widespread hives, wheezing, and dizziness after a bee sting. BP is 86/54. Their prescribed adult EpiPen is next to them.',
+    order: 'Select the patient’s auto-injector and enter the initial dose for this weight and device.',
+    nearby: ['epinephrine'], drug: 'epinephrine', amount: 0.3, unit: 'mg',
+    debrief: 'The adult EpiPen delivers 0.3 mg into the outer thigh in this drill. Breathing symptoms and hypotension after the sting point to anaphylaxis.'
+  },
+  {
+    title: 'Chest pressure on the stairs',
+    patient: 'A 64-year-old with known angina has persistent chest pressure. They already chewed 324 mg aspirin. BP is 136/82. They report no recent erectile-dysfunction medication or other medication interactions and have their own prescribed nitro.',
+    order: 'Medical direction authorizes assisting with one of the patient’s 0.4 mg sublingual tablets. Enter the total amount.',
+    nearby: ['nitroglycerin'], drug: 'nitroglycerin', amount: 0.4, unit: 'mg',
+    debrief: 'Assist with one 0.4 mg tablet under the tongue as ordered in this case. Recheck blood pressure and symptoms.'
+  }
+];
+
+function medicationDoseMatches(input, call) {
+  const match = input.trim().toLowerCase().match(/^(\d+(?:\.\d+)?|\.\d+)\s*(mg|g|mcg|[µμ]g|milligrams?|grams?|micrograms?|puffs?|actuations?)$/);
+  if (!match) return false;
+  const amount = Number(match[1]);
+  const unit = match[2];
+  if (/^(puff|actuation)/.test(unit)) return call.puffs === amount;
+  const micrograms = {g: 1000000, mg: 1000, mcg: 1};
+  const normalized = unit.replace(/^milligrams?$/, 'mg').replace(/^grams?$/, 'g')
+    .replace(/^(micrograms?|[µμ]g)$/, 'mcg');
+  return Math.abs(amount * micrograms[normalized] - call.amount * micrograms[call.unit]) < 0.000001;
+}
+
+function medicationPractice(root) {
+  const picker = root.querySelector('#pharm-game-picker');
+  const panel = root.querySelector('#pharm-game-panel');
+  picker.onchange = () => {
+    if (picker.value === 'call') medicationDispatch(panel);
+    else medicationBag(panel);
+  };
+  medicationBag(panel);
+}
+
+function medicationDispatch(panel) {
+  const drugs = window.PHARMACOLOGY;
+  const bag = drugs.filter(drug => !personalPrescriptions.has(drug.id));
+  let rounds = shuffle(medicationCalls);
+  let index = 0;
+
+  function renderCall() {
+    const call = rounds[index];
+    const shelf = shuffle(bag);
+    const nearby = drugs.filter(drug => call.nearby?.includes(drug.id));
+    const available = [...shelf, ...nearby];
+    let selected;
+    let cleared = false;
+    const tile = drug => `<button type="button" class="med-tile"
+      data-medication="${drug.id}" draggable="true" aria-pressed="false">
+      ${medicationImage(drug)}<strong>${medicationName(drug)}</strong>
+    </button>`;
+    panel.innerHTML = `
+      <h2>Medication Dispatch</h2>
+      <section class="med-call-patient" aria-label="Patient condition">
+        <span class="tag">Call ${index + 1} of ${rounds.length}</span>
+        <h3>${call.title}</h3><p>${call.patient}</p><p>${call.order}</p>
+      </section>
+      <p>Drag or tap a medication to place it in the EMT’s hand. Then enter the dose and units.</p>
+      <div class="med-workbench med-call-workbench">
+        <div>
+          <h3>EMT bag</h3><div class="med-grid">${shelf.map(tile).join('')}</div>
+          <h3>Patient’s own medication</h3>
+          ${nearby.length ? `<div class="med-grid">${nearby.map(tile).join('')}</div>` : '<p class="muted">No personal medication nearby.</p>'}
+        </div>
+        <form id="med-call-form">
+          <div class="med-bag med-hand" id="med-call-hand" aria-label="EMT’s hand">
+            <span class="med-hand-art" aria-hidden="true">🖐</span><h3>EMT’s hand</h3>
+            <p id="med-held" role="status">Drop a medication here</p>
+          </div>
+          <label for="med-call-dose">Dose and units</label>
+          <input id="med-call-dose" name="dose" type="text" autocomplete="off" spellcheck="false" maxlength="36" placeholder="Enter dose + unit">
+          <div class="actions">
+            <button type="submit" class="primary">Check treatment</button>
+            <button type="button" id="med-call-next">${index === rounds.length - 1 ? 'Replay calls' : 'Next call'}</button>
+          </div>
+          <p id="med-call-feedback" role="status"></p>
+        </form>
+      </div>
+      <p class="storage-note">Course practice with specified orders and products. Use your service’s <a href="https://www.washingtoncountyor.gov/ems/responder-resources">current protocols</a> for patient care.</p>`;
+
+    const form = panel.querySelector('#med-call-form');
+    const hand = panel.querySelector('#med-call-hand');
+    const input = panel.querySelector('#med-call-dose');
+    const held = panel.querySelector('#med-held');
+    const feedback = panel.querySelector('#med-call-feedback');
+    const buttons = panel.querySelectorAll('[data-medication]');
+    const next = panel.querySelector('#med-call-next');
+
+    function clearFeedback() {
+      feedback.textContent = '';
+      hand.classList.remove('med-right', 'med-wrong');
+      input.classList.remove('med-right', 'med-wrong');
+      input.removeAttribute('aria-invalid');
+    }
+
+    function select(id) {
+      const drug = available.find(drug => drug.id === id);
+      if (cleared || !drug) return;
+      selected = drug;
+      clearFeedback();
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.medication === id));
+      held.innerHTML = `${medicationImage(drug)}<strong>${medicationName(drug)}</strong><small>${personalPrescriptions.has(id) ? 'Patient’s own medication' : 'From the EMT bag'}</small>`;
+    }
+
+    for (const button of buttons) {
+      const id = button.dataset.medication;
+      button.onclick = () => select(id);
+      button.addEventListener('dragstart', event => {
+        event.dataTransfer.setData('application/x-emt-medication', id);
+        event.dataTransfer.effectAllowed = 'copy';
+      });
+    }
+    hand.addEventListener('dragover', event => event.preventDefault());
+    hand.addEventListener('drop', event => {
+      event.preventDefault();
+      select(event.dataTransfer.getData('application/x-emt-medication'));
+    });
+    input.oninput = clearFeedback;
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (cleared) return;
+      clearFeedback();
+      if (!selected) {
+        feedback.textContent = 'Place a medication in the EMT’s hand first.';
+        return;
+      }
+      if (selected.id !== call.drug) {
+        hand.classList.add('med-wrong');
+        feedback.textContent = 'Recheck the patient’s condition and the treatment order.';
+        return;
+      }
+      hand.classList.add('med-right');
+      if (!medicationDoseMatches(input.value, call)) {
+        input.classList.add('med-wrong');
+        input.setAttribute('aria-invalid', 'true');
+        feedback.textContent = input.value.trim()
+          ? 'Medication selected correctly. Recheck the dose and units.'
+          : 'Medication selected correctly. Enter the dose with its unit.';
+        input.focus();
+        return;
+      }
+      cleared = true;
+      input.classList.add('med-right');
+      input.readOnly = true;
+      form.querySelector('[type="submit"]').disabled = true;
+      for (const button of buttons) button.disabled = true;
+      feedback.textContent = call.debrief;
+      next.focus();
+    };
+    next.onclick = () => {
+      if (index + 1 === rounds.length) {
+        const previous = rounds[index];
+        rounds = shuffle(medicationCalls);
+        if (rounds[0] === previous) [rounds[0], rounds[1]] = [rounds[1], rounds[0]];
+        index = 0;
+      } else {
+        index += 1;
+      }
+      renderCall();
+      panel.querySelector('h2').focus({preventScroll: true});
+    };
+    panel.querySelector('h2').tabIndex = -1;
+  }
+
+  renderCall();
 }
