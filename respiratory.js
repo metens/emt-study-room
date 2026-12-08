@@ -20,15 +20,14 @@ const RESPIRATORY_PANELS = [
   },
   {
     title: 'Alveolar gas exchange',
-    viewBox: [0, 0, 1960, 830],
-    image: ['alveolar-exchange.webp', 1896, 830],
-    instruction: 'Label the two structures and identify the gas moving along each arrow. The upper chamber contains alveolar air and the lower channel contains blood.',
-    callouts: ['M1543 545 H1494 L1451 561', 'M1561 694 H1514'],
+    viewBox: [0, 0, 1672, 941],
+    image: ['alveolar-cutaway.webp', 1672, 941],
+    instruction: 'Name the thin barrier and the blood vessel, then identify the gas moving along each colored arrow.',
     targets: [
-      ['Thin alveolar wall', [1543, 499, 389, 91], 'A short diffusion distance helps gases cross between alveolar air and capillary blood.', ["Alveolar wall","Alveolar membrane","Alveolar-capillary membrane"]],
-      ['Capillary network', [1561, 647, 371, 94], 'Small blood vessels lie next to the air sacs and carry blood through the gas-exchange region.', ["Capillary","Capillaries","Pulmonary capillaries","Pulmonary capillary network"]],
-      ['O₂ into blood', [503, 287, 353, 102], 'Oxygen diffuses from alveolar air into pulmonary capillary blood.', ["Oxygen","Oxygen into blood","O2 into the blood"]],
-      ['CO₂ into alveoli', [859, 287, 353, 102], 'Carbon dioxide diffuses from pulmonary capillary blood into the alveoli and is exhaled.', ["Carbon dioxide","Carbon dioxide into alveoli","CO2 into the alveoli"]]
+      ['Thin air–blood barrier', [1398, 672, 268, 98], 'The thin barrier between alveolar air and capillary blood allows gases to diffuse.', ['Air-blood barrier', 'Thin alveolar wall', 'Alveolar wall', 'Alveolar membrane', 'Alveolar-capillary membrane', 'Alveolar-capillary barrier', 'Respiratory membrane']],
+      ['Pulmonary capillary', [510, 827, 271, 100], 'The capillary carries blood past the alveolus, where oxygen enters the blood and carbon dioxide leaves it.', ['Capillary network', 'Capillary', 'Capillaries', 'Pulmonary capillaries', 'Pulmonary capillary network']],
+      ['O₂ into blood', [740, 449, 248, 122], 'Oxygen diffuses from alveolar air into pulmonary capillary blood.', ['Oxygen', 'Oxygen into blood', 'O2 into the blood', 'O2']],
+      ['CO₂ into alveolus', [1012, 449, 284, 122], 'Carbon dioxide diffuses from pulmonary capillary blood into the alveolus and is exhaled.', ['Carbon dioxide', 'Carbon dioxide into alveolus', 'Carbon dioxide into alveoli', 'CO2 into the alveoli', 'CO2 into alveoli', 'CO2']]
     ]
   },
   {
@@ -81,7 +80,7 @@ function respiratoryPractice() {
       <svg viewBox="${panel.viewBox.join(' ')}" role="img" aria-label="${esc(panel.title)} diagram" style="display:block;width:100%;height:100%">
         <image href="/resources/${image}" width="${imageWidth}" height="${imageHeight}"/>
         <g fill="none" stroke="#23444a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          ${panel.callouts.map(path => `<path d="${path}"/>`).join('')}
+          ${(panel.callouts||[]).map(path => `<path d="${path}"/>`).join('')}
         </g>
       </svg>
       ${panel.targets.map(([, box], index) => `<label class="anatomy-blank skeleton-blank" style="${position(box)}">
@@ -90,7 +89,7 @@ function respiratoryPractice() {
     </div></div>
     <details><summary>Diagram notes and references</summary>
       <p>${esc(panel.instruction)}</p><ul id="resp-feedback" hidden></ul>
-      <p class="source">Lungs overview adapted from the supplied Science Sauce illustration. Gas exchange and breathing mechanics redrawn from the supplied study diagrams. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange" target="_blank" rel="noopener">Gas exchange reference</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing" target="_blank" rel="noopener">Breathing mechanics reference</a></p>
+      <p class="source">Lungs overview adapted from the supplied Science Sauce illustration. Gas exchange combined from the supplied alveoli diagrams. Breathing mechanics redrawn from the supplied study diagrams. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange" target="_blank" rel="noopener">Gas exchange reference</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing" target="_blank" rel="noopener">Breathing mechanics reference</a></p>
     </details>
   </section>`;
   Object.entries(round.graded).forEach(([index, correct]) => respiratoryMark(index, correct));
