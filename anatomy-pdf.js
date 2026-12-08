@@ -287,12 +287,12 @@ const ANATOMY_PDF_ROUNDS = [
   ]
  },
  {
-  "width": 826,
+  "width": 1086,
   "height": 585,
   "diagram": "/diagrams/anatomy-regions.svg",
   "labels": [
    [
-    110,
+    240,
     21,
     100,
     30,
@@ -302,7 +302,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     60,
     100,
     30,
@@ -311,7 +311,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     112,
     100,
     30,
@@ -320,7 +320,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     158,
     100,
     30,
@@ -330,7 +330,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     203,
     100,
     30,
@@ -339,7 +339,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     248,
     100,
     30,
@@ -348,7 +348,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     293,
     100,
     30,
@@ -357,7 +357,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    110,
+    240,
     338,
     100,
     30,
@@ -366,7 +366,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     13,
     95,
     30,
@@ -376,7 +376,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     49,
     95,
     30,
@@ -385,7 +385,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     123,
     95,
     30,
@@ -395,7 +395,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     189,
     95,
     30,
@@ -405,7 +405,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     249,
     95,
     30,
@@ -414,7 +414,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     336,
     95,
     30,
@@ -423,7 +423,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     382,
     95,
     30,
@@ -432,7 +432,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     433,
     95,
     30,
@@ -442,7 +442,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     489,
     95,
     30,
@@ -451,7 +451,7 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    615,
+    745,
     525,
     95,
     30,
@@ -460,9 +460,9 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    57,
+    61,
     228.5,
-    24,
+    150,
     30,
     [
      "Upper extremity",
@@ -470,18 +470,18 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    747,
+    877,
     33.5,
-    24,
+    150,
     30,
     [
      "Head"
     ]
    ],
    [
-    747,
+    877,
     183.5,
-    24,
+    150,
     30,
     [
      "Torso",
@@ -489,9 +489,9 @@ const ANATOMY_PDF_ROUNDS = [
     ]
    ],
    [
-    747,
+    877,
     424.5,
-    24,
+    150,
     30,
     [
      "Lower extremity",
