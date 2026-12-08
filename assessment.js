@@ -33,14 +33,13 @@ function assessmentPractice() {
   app.innerHTML = `<section class="flow-practice">
     <div class="flow-toolbar">
       <h1>Primary assessment flowchart</h1>
-      <a href="#primary-assessment-review">Primary Assessment Summary</a>
-    </div>
-    <div class="flow-actions">
-      <button type="button" onclick="checkAssessment()" class="primary">Check answers</button>
-      <button type="button" onclick="revealAssessment()">Show answers</button>
-      <button type="button" onclick="resetAssessment()">Reset &amp; shuffle</button>
-      <a href="/resources/primary-assessment-original.png" target="_blank" rel="noopener">Original chart ↗</a>
-      <details class="flow-note"><summary>Chart notes</summary><p>Use the supplied chart for recall. Oxygen targets, positioning, and transport priority depend on the patient and local protocol. The orange boxes do not automatically call for lights and siren. In an unresponsive patient, assess breathing and pulse together. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA reference ↗</a></p></details>
+      <div class="flow-actions">
+        <button type="button" onclick="checkAssessment()" class="primary">Check answers</button>
+        <button type="button" onclick="revealAssessment()">Show answers</button>
+        <button type="button" onclick="resetAssessment()">Reset &amp; shuffle</button>
+        <a href="/resources/primary-assessment-original.png" target="_blank" rel="noopener">Original chart ↗</a>
+        <a href="#primary-assessment-review">Primary Assessment Summary</a>
+      </div>
     </div>
     <div class="assessment-status" role="status">${esc(s.message)} <b>${used.length}/${ASSESSMENT_STEPS.length} placed${s.checked ? ' · '+correct+'/'+ASSESSMENT_STEPS.length+' correct' : ''}</b></div>
     <div class="flow-board">
