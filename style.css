@@ -1090,13 +1090,13 @@ body:has(.mental-study) main > header, body:has(.mental-study) footer { display:
 .bp-choices .bp-wrong { background: #ffe2e6; border-color: #c34454; color: #792b34; }
 .bp-choices .bp-key { background: #e1e4e9; border-color: #85909e; color: #253346; }
 .bp-question #bp-feedback { margin: 5px 0; }
+.bp-question .bp-actions { margin-top: 9px; }
 .bp-question #bp-feedback:empty { display: none; }
-.bp-reading-guide, .bp-reading-clue { background: #edf2fb; border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+.bp-reading-guide { background: #edf2fb; border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
 .bp-reading-guide ol { margin: 4px 0; padding-left: 18px; }
 .bp-reading-guide a { font-size: 12px; }
-.bp-reading-clue p { margin: 0; font-size: clamp(16px, 2vw, 23px); }
 @media (max-width: 559px), (max-height: 490px) {
-  .bp-missed .bp-video, .bp-missed .bp-reading-clue { display: none; }
+  .bp-missed .bp-video { display: none; }
   .bp-missed .bp-workspace { grid-template-columns: minmax(0,1fr); align-content: start; }
 }
 
