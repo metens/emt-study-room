@@ -95,13 +95,17 @@ const VITALS_SUMMARY = {
 };
 
 const summaryRounds = new Map();
+const compactSummaryViewport = window.matchMedia('(max-width: 900px), (max-height: 720px)');
+compactSummaryViewport.addEventListener('change', () => {
+  if (document.getElementById('cardiac-summary')) renderChapterSummary(CARDIAC_SUMMARY);
+});
 
 function renderPrimarySummary() {
   renderChapterSummary(PRIMARY_SUMMARY);
 }
 
 function renderChapterSummary(summary, focusId) {
-  const {id, title, words, lines} = summary;
+  const {id, title, words, lines, compact} = summary;
   const panel = document.getElementById(id);
   if (!summaryRounds.has(id)) {
     summaryRounds.set(id, {order: shuffle(words.map((_, i) => i)), placed: {}, selected: null, checked: false});
@@ -111,18 +115,26 @@ function renderChapterSummary(summary, focusId) {
   const assigned = Object.values(placed);
   const score = words.filter((_, i) => placed[i] === i).length;
 
+  const pages = compact && compactSummaryViewport.matches ? lines : null;
+  const page = round.page || 0;
+  const visibleLines = pages ? [pages[page]] : lines;
+  const actions = `<div class="${compact?'anatomy-actions':'assessment-actions'}">
+    <button type="button" class="primary" data-check>${compact?'Check answers':'Check summary'}</button>
+    <button type="button" data-reset>Reset &amp; shuffle</button>
+  </div>`;
+
   panel.innerHTML = `
-    <h2>${title}</h2>
+    ${compact ? `<header class="anatomy-toolbar"><h1>${title}</h1>${actions}</header>` : `<h2>${title}</h2>`}
     <p class="summary-desktop-instructions">Drag each phrase into its blank, or select a phrase and then a blank. Select a filled blank to return its phrase to the bank.</p>
     <p class="summary-mobile-instructions">Tap a blank to choose a phrase. Choose the blank option to clear it.</p>
-    <div class="summary-placement-layout"><section class="assessment-bank" aria-label="Summary answer bank">
+    <div class="summary-placement-layout">${pages?'':`<section class="assessment-bank" aria-label="Summary answer bank">
       <h3>Answer bank</h3>
       <div class="assessment-labels">${order.map(i => `
         <button type="button" data-word="${i}" class="assessment-label ${selected === i ? 'picked' : ''}"
           draggable="${!assigned.includes(i)}" aria-pressed="${selected === i}"
           ${assigned.includes(i) ? 'disabled' : ''}>${esc(words[i])}</button>`).join('')}</div>
-    </section>
-    <div class="summary-answer-text" style="margin:1rem 0">${lines.map(parts => `<p style="line-height:2">${parts.map(part => {
+    </section>`}
+    <div class="summary-answer-text"${compact?' tabindex="-1"':' style="margin:1rem 0"'}>${visibleLines.map(parts => `<p${compact?'':' style="line-height:2"'}>${parts.map(part => {
       if (typeof part === 'string') return esc(part);
       const phrase = words[placed[part]];
       const result = checked ? (placed[part] === part ? 'Correct' : phrase ? 'Try again' : 'Empty') : '';
@@ -135,10 +147,12 @@ function renderChapterSummary(summary, focusId) {
       <button type="button" data-blank="${part}" style="vertical-align:baseline;white-space:normal;text-align:left"
         aria-label="Blank ${part + 1}${phrase ? ', ' + esc(phrase) : ''}${result ? ', ' + result : ''}">${phrase ? esc(phrase) : 'Blank ' + (part + 1)}${result ? ' · ' + result : ''}</button>`;
     }).join('')}</p>`).join('')}</div></div>
-    <div class="assessment-actions">
-      <button type="button" class="primary" data-check>Check summary</button>
-      <button type="button" data-reset>Reset &amp; shuffle</button>
-    </div>
+    ${pages ? `<div class="anatomy-actions cardiac-review-pager" aria-label="Review prompts">
+      <button type="button" data-review-page="${page-1}" ${page===0?'disabled':''}>Previous</button>
+      <span>Prompt ${page+1} of ${pages.length}</span>
+      <button type="button" data-review-page="${page+1}" ${page===pages.length-1?'disabled':''}>Next</button>
+    </div>` : ''}
+    ${compact?'':actions}
     <p class="assessment-status" role="status">${assigned.length}/${words.length} placed${checked ? ' · ' + score + '/' + words.length + ' correct' : ''}${selected !== null ? ' · Selected: ' + esc(words[selected]) : ''}</p>`;
 
   const place = (blank, word, control = "data-blank") => {
@@ -149,6 +163,13 @@ function renderChapterSummary(summary, focusId) {
     round.checked = false;
     renderChapterSummary(summary, `[${control}="${blank}"]`);
   };
+  for (const button of panel.querySelectorAll('[data-review-page]')) {
+    button.onclick = () => {
+      round.page = Number(button.dataset.reviewPage);
+      round.selected = null;
+      renderChapterSummary(summary, '.summary-answer-text');
+    };
+  }
   const dragType = 'application/x-emt-' + id;
   for (const button of panel.querySelectorAll('[data-word]')) {
     const word = Number(button.dataset.word);
@@ -294,6 +315,7 @@ function reassessmentStudy() {
 const CARDIAC_SUMMARY = {
   id: 'cardiac-summary',
   title: 'Cardiac Emergency Review',
+  compact: true,
   words: ['different', 'pressure or pain', 'difficulty breathing', 'heart problems',
     'mild discomfort', 'goes away and returns', 'no chest discomfort', 'secondary assessment',
     'many', 'high index of suspicion', 'aggressively', 'oxygen', 'transportation',
@@ -301,31 +323,23 @@ const CARDIAC_SUMMARY = {
   lines: [
     ['Patients with acute coronary syndrome (ACS) can have many ', 0,
       ' presentations. Some complain of ', 1, ' in the chest with ', 2, ' and a history of ',
-      3, '. Others may have just ', 4, ' that they ignore for several hours or that ',
+      3, '.'],
+    ['Others may have just ', 4, ' that they ignore for several hours or that ',
       5, '. Some patients having heart attacks have ', 6, ' at all.'],
-    ['Use a thorough ', 7, ' to identify the signs and symptoms associated with the pattern of acute coronary syndrome.'],
+    ['After addressing immediate life threats, use a thorough ', 7, ' to identify the signs and symptoms associated with the pattern of acute coronary syndrome.'],
     ['Because of the ', 8, ' possible presentations and the potentially severe complications of acute coronary syndrome, it is important to have a ',
       9, ' and to treat patients with these symptoms ', 10,
-      '. The treatment will not hurt them and may help them.'],
-    ['Patients with suspected ACS who are hypoxic or short of breath need ', 11,
+      ' according to your local protocol.'],
+    ['Patients with suspected ACS and hypoxemia may need supplemental ', 11,
       ' and prompt, safe ', 12, ' to definitive care. You may be able to assist patients who have their own ',
-      13, ' in taking it, thereby relieving ', 14, '.'],
+      13, ' according to your local protocol, when indicated and safe, to relieve ', 14, '.'],
     ['Definitive treatment for an acute myocardial infarction occurs at the hospital. Treat suspected AMI as a time-sensitive disorder. Consider appropriate transportation destinations, activate systems of care, and obtain early 12-lead ECG, if possible.'],
-    [15, ' are first-line medications associated with the treatment of acute coronary syndrome.'],
+    [15, ' may be used in the treatment of acute coronary syndrome when indicated and within local protocol.'],
     [16, ' is a chronic condition that can have life-threatening acute presentations. Recognize the signs and symptoms of acute pulmonary edema and treat aggressively.']
   ]
 };
 
 function cardiacEmergencyStudy() {
-  app.innerHTML = heading('Cardiac Emergency Review', 'Complete the 17 blanks from your course images. Drag a phrase from the bank or select it and then select a blank.') + `
-    <section class="contentcard">
-      <details open><summary>Clinical context for the course wording</summary>
-        <p>The sentence “The treatment will not hurt them” is an overstatement. Treatments require assessment of indications and contraindications. Give aspirin and assist with nitroglycerin according to your scope and local protocol, including blood pressure and medication-interaction checks. Give supplemental oxygen for hypoxemia as indicated by protocol. Shortness of breath alone does not establish an oxygen requirement.</p>
-        <p>Address immediate life threats during the primary assessment before a thorough secondary assessment.</p>
-        <p class="source"><a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309" target="_blank" rel="noopener">2025 ACS guideline ↗</a></p>
-      </details>
-    </section>
-    <section id="cardiac-summary" class="contentcard"></section>
-    <p class="source">Course exercise transcribed from your supplied images. The shortened labels are expanded to “goes away and returns” and “high index of suspicion.”</p>`;
+  app.innerHTML = '<section id="cardiac-summary" class="anatomy-compact cardiac-review"></section>';
   renderChapterSummary(CARDIAC_SUMMARY);
 }
