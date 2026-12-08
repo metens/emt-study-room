@@ -745,7 +745,8 @@ body:has(.shock-study) main > header, body:has(.shock-study) footer { display: n
     min-height: 0;
     outline: 0;
   }
-  .shock-study #shock-game .shock-picture-card img {
+  .shock-study #shock-game .shock-picture-card img,
+  .shock-study:has(#shock-card-detail:not(:empty)) #shock-game .shock-picture-card img {
     position: absolute;
     inset: 0;
     height: 100%;
