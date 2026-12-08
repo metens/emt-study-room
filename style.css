@@ -1168,3 +1168,10 @@ body:has(.history-study) main > header, body:has(.history-study) footer { displa
   .history-study .history-detail p { margin: 0 0 7px; }
   .history-study .history-detail button { min-height: 36px; font-size: 14px; }
 }
+
+.bp-question .bp-choices input {
+  width: min(100%, 4rem);
+  font-size: 16px;
+  padding: 4px;
+  margin: 0;
+}

@@ -103,14 +103,31 @@ const BP_PRACTICES = [
   {number: 1, video: 'MMtXcCjFG-c', answer: '98/68', distractors: ['94/68', '98/64', '102/72']},
   {number: 4, video: 'MdmAjQF4Qy4', answer: '92/68', distractors: ['92/60', '96/68', '96/72']},
   {number: 5, video: 'RWg2704SABo', answer: '108/68', distractors: ['104/68', '108/64', '112/72']},
-  {number: 6, video: '97sHyni7g0I', answer: '96/68', distractors: ['96/70', '98/66', '100/68']}
+  {number: 6, video: '97sHyni7g0I', answer: '96/68', distractors: ['96/70', '98/66', '100/68']},
+  ...['KnYfreaRQe4', 'HStWzOWZpB8', 'fDTbEffbyEc', 'iJjWt_OFRSg', 'CmYyj0WVs7M',
+    'J7F7VKMe9yQ', 'kSpl8sJVN3k', '_TD--mTgdU8', '_M1AfeMXTCI', 'MCtoqxRfBi4']
+    .map((video, index) => ({number: index + 7, video}))
 ];
-let bpPracticeIndex = 0;
+let bpOrder = shuffle(BP_PRACTICES.map((_, index) => index));
+let bpPracticeIndex = bpOrder[0];
+const bpVisited = new Set();
+
+function nextBpPractice() {
+  let next = bpOrder.find(index => !bpVisited.has(index));
+  if (next === undefined) {
+    bpVisited.clear();
+    bpOrder = shuffle(bpOrder);
+    if (bpOrder[0] === bpPracticeIndex) [bpOrder[0], bpOrder[1]] = [bpOrder[1], bpOrder[0]];
+    next = bpOrder[0];
+  }
+  switchBpPractice(next);
+}
 
 function vitalsPractice(index = bpPracticeIndex) {
   bpPracticeIndex = index;
+  bpVisited.add(index);
   const practice = BP_PRACTICES[index];
-  const choices = shuffle([practice.answer, ...practice.distractors]);
+  const choices = practice.answer ? shuffle([practice.answer, ...practice.distractors]) : [];
   const label = 'Video practice ' + practice.number;
   app.innerHTML = `<section class="bp-study">
     <div class="bp-toolbar">
@@ -124,7 +141,7 @@ function vitalsPractice(index = bpPracticeIndex) {
       <div class="bp-practices">
         <label for="bp-practice-picker">Choose a practice</label>
         <select id="bp-practice-picker" onchange="switchBpPractice(Number(this.value))">
-          ${BP_PRACTICES.map((item, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>${'Video practice ' + item.number}</option>`).join('')}
+          ${bpOrder.map(i => `<option value="${i}" ${i === index ? 'selected' : ''}>Video practice ${BP_PRACTICES[i].number}</option>`).join('')}
         </select>
         <a href="https://www.youtube.com/watch?v=howTpdkHbyQ" target="_blank" rel="noopener">More sounds with answers ↗</a>
         <a href="https://www.youtube.com/watch?v=lKtfwiwHjLI" target="_blank" rel="noopener">Manual BP demo ↗</a>
@@ -137,14 +154,20 @@ function vitalsPractice(index = bpPracticeIndex) {
         </div>
         <div class="bp-question">
           <h2 id="bp-practice-heading" tabindex="-1">${label}</h2>
-          <p>Watch the gauge, listen to the sounds, and choose a reading.</p>
-          <div class="bp-choices" role="group" aria-label="Blood pressure readings">
-            ${choices.map(choice => `<button type="button" data-bp-choice="${choice}">${choice} mmHg</button>`).join('')}
-          </div>
+          ${practice.answer ? `<p>Watch the gauge, listen to the sounds, and choose a reading.</p>
+            <div class="bp-choices" role="group" aria-label="Blood pressure readings">
+              ${choices.map(choice => `<button type="button" data-bp-choice="${choice}">${choice} mmHg</button>`).join('')}
+            </div>` : `<p>Listen for the first clear taps and when the sounds disappear. Record your reading for practice.</p>
+            <div class="bp-choices">
+              <label>Systolic <input type="text" inputmode="numeric" maxlength="3" size="4" autocomplete="off"> mmHg</label>
+              <label>Diastolic <input type="text" inputmode="numeric" maxlength="3" size="4" autocomplete="off"> mmHg</label>
+            </div>
+            <p class="storage-note">Self-practice · Answer key unavailable</p>`}
           <div id="bp-feedback" role="status"></div>
           <div class="bp-actions">
             <button type="button" onclick="switchBpPractice(${index})">Replay &amp; retry</button>
-            <button type="button" id="bp-next" class="primary" hidden onclick="switchBpPractice(${(index + 1) % BP_PRACTICES.length})">${index + 1 === BP_PRACTICES.length ? 'Back to first practice' : 'Next →'}</button>
+            ${practice.answer ? '<button type="button" onclick="nextBpPractice()" id="bp-skip">Skip video</button>' : ''}
+            <button type="button" id="bp-next" class="primary" ${practice.answer ? 'hidden' : ''} onclick="nextBpPractice()">Next →</button>
             <a class="bp-video-link" href="https://www.youtube.com/watch?v=${practice.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
           </div>
         </div>
@@ -180,6 +203,7 @@ function vitalsPractice(index = bpPracticeIndex) {
         </div>`;
         app.querySelector('.bp-study').classList.add('bp-missed');
       }
+      app.querySelector('#bp-skip').hidden = true;
       next.hidden = false;
       next.focus({preventScroll: true});
     };
