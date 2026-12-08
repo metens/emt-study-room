@@ -27,17 +27,17 @@ const ORGAN_SETS={
  ['Esophagus',[917,1026,289,66],['oesophagus'],'Posterior passage carrying food toward the stomach.'],
  ['Trachea',[894,1101,312,68],['windpipe'],'Air passage leading toward the bronchi.']
  ]},
- lungs:{title:'Lungs & bronchial tree',image:'lungs-reference.jpeg',crop:200,height:710,note:'Right and left refer to the patient. Primary bronchi are also called main bronchi; secondary bronchi are lobar bronchi. The carina marks the division of the trachea.',labels:[
- ['Larynx',[139,267,48,23],['voice box','voicebox'],'Voice box at the top of the pictured airway.'],
- ['Cricoid cartilage',[438,331,137,26],['cricoid'],'Ring-shaped cartilage just inferior to the thyroid cartilage.'],
- ['Trachea',[129,422,59,25],['windpipe'],'Main airway tube before it branches.'],
- ['Tracheal cartilages',[443,446,151,26],['tracheal cartilage','cartilage rings','tracheal rings','c shaped cartilage rings'],'Supportive rings that help keep the trachea open.'],
- ['Carina',[364,534,66,25],[],'Ridge at the division into the two main bronchi.'],
- ['Primary bronchi',[309,661,68,45],['main bronchi','mainstem bronchi','main stem bronchi','primary bronchus'],'First two branches entering the lungs.'],
- ['Secondary bronchi',[308,727,68,45],['lobar bronchi','secondary bronchus'],'Branches supplying individual lung lobes.'],
- ['Bronchioles',[315,840,72,27],['bronchiole'],'Smaller branches of the conducting airway.'],
- ['Right lung',[190,867,70,24],[],'Lung on the patient’s right; appears on the viewer’s left.'],
- ['Left lung',[461,867,68,24],[],'Lung on the patient’s left; appears on the viewer’s right.']
+ lungs:{title:'Lungs & bronchial tree',image:'lungs-study.webp',reference:'lungs-reference.jpeg',width:1199,imageHeight:1312,crop:94,height:1218,note:'Right and left refer to the patient. Primary bronchi are also called main bronchi; secondary bronchi are lobar bronchi. The carina marks the division of the trachea.',labels:[
+ ['Larynx',[75,190,253,65],['voice box','voicebox'],'Voice box at the top of the pictured airway.'],
+ ['Cricoid cartilage',[773,282,400,70],['cricoid'],'Ring-shaped cartilage just inferior to the thyroid cartilage.'],
+ ['Trachea',[70,430,262,65],['windpipe'],'Main airway tube before it branches.'],
+ ['Tracheal cartilages',[775,461,410,69],['tracheal cartilage','cartilage rings','tracheal rings','c shaped cartilage rings'],'Supportive rings that help keep the trachea open.'],
+ ['Carina',[647,594,142,55],[],'Ridge at the division into the two main bronchi.'],
+ ['Primary bronchi',[502,870,188,70],['main bronchi','mainstem bronchi','main stem bronchi','primary bronchus'],'First two branches entering the lungs.'],
+ ['Secondary bronchi',[504,976,184,80],['lobar bronchi','secondary bronchus'],'Branches supplying individual lung lobes.'],
+ ['Bronchioles',[485,1163,211,57],['bronchiole'],'Smaller branches of the conducting airway.'],
+ ['Right lung',[150,1251,305,60],[],'Lung on the patient’s right; appears on the viewer’s left.'],
+ ['Left lung',[748,1251,324,60],[],'Lung on the patient’s left; appears on the viewer’s right.']
  ]}
 };
 for(const set of Object.values(ORGAN_SETS))set.labels=set.labels.map(([answer,box,aliases,hint,point],id)=>({id,answer,box,aliases,hint,point}));
