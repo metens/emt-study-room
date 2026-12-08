@@ -402,7 +402,6 @@ function shockStudy() {
         </div>
       </div>
       <div id="shock-game" class="contentcard"></div>
-      <button class="shock-extra" onclick="navigate('shock-signs')">Practice matching signs and symptoms</button>
     </section>`;
   const panel = app.querySelector('#shock-game');
   const picker = app.querySelector('#shock-mode');

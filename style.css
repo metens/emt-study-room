@@ -631,7 +631,7 @@ body:has(.shock-study) main > header, body:has(.shock-study) footer { display: n
 .shock-study .shock-answer-grid { gap: 5px; }
 .shock-study .shock-answer-grid button { padding: 6px 4px; min-height: 40px; }
 .shock-study #shock-feedback:not(:empty) { margin: 7px 0; }
-.shock-study .shock-extra, .shock-study #shock-next { margin: 5px 0 0; padding: 5px 9px; min-height: 34px; }
+.shock-study #shock-next { margin: 5px 0 0; padding: 5px 9px; min-height: 34px; }
 @media (max-width: 700px) {
   body:has(.shock-study) .site-topbar { display: block; padding-block: 4px; }
   body:has(.shock-study) .site-topbar nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 3px; }
@@ -668,7 +668,6 @@ body:has(.shock-study) main > header, body:has(.shock-study) footer { display: n
   .shock-study .shock-round { margin-block: auto; }
   .shock-study .shock-prompt { max-width: 78ch; }
   .shock-study .shock-answer-grid button { min-height: clamp(48px, 8dvh, 74px); padding: 8px; }
-  .shock-study .shock-extra { align-self: start; margin-top: 8px; }
 }
 
 .shock-study .shock-picture-card {
