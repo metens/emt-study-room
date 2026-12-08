@@ -847,3 +847,17 @@ body:has(.pharm-study) footer { display: none; }
   .pharm-study .med-call-workbench { gap: clamp(14px, 3vw, 34px); margin-block: 12px; }
   .pharm-study .med-call-workbench .med-tile { min-height: clamp(70px, 12dvh, 100px); }
 }
+
+.pharm-study .med-quiz { max-width: 1000px; margin-inline: auto; }
+.med-quiz-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.med-quiz-heading .tag { white-space: nowrap; }
+.med-quiz-question > p { font-weight: 700; }
+.med-quiz-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.med-quiz-options button { min-width: 0; padding: 7px 9px; margin: 0; white-space: normal; text-align: left; }
+.med-quiz-feedback { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: #fff0f3; }
+.med-quiz-feedback.med-right { background: #e0f4e7; }
+.med-quiz-feedback.med-wrong { background: #ffe2e6; }
+@media (max-width: 480px) {
+  .med-quiz-options { grid-template-columns: 1fr; gap: 4px; }
+  .med-quiz-options button { min-height: 34px; padding: 5px 7px; }
+}

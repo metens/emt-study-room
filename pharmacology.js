@@ -404,14 +404,67 @@ function medicationDoseMatches(input, call) {
 function medicationPractice(root, studyItems) {
   const picker = root.querySelector('#pharm-game-picker');
   const panel = root.querySelector('#pharm-game-panel');
+  let current = picker.value;
   picker.onchange = () => {
-    if (picker.value.startsWith('pharm-')) navigate(picker.value);
-    else if (picker.value === 'call') medicationDispatch(panel);
-    else if (picker.value === 'cards') medicationPictureCards(panel, studyItems);
+    if (session && !session.done && !confirm('Leave this quiz? Unfinished answers will not be saved.')) {
+      picker.value = current;
+      return;
+    }
+    session = null;
+    current = picker.value;
+    if (current.startsWith('pharm-')) medicationQuiz(panel, studyItems, current === 'pharm-dose-quiz');
+    else if (current === 'call') medicationDispatch(panel);
+    else if (current === 'cards') medicationPictureCards(panel, studyItems);
     else medicationBag(panel);
   };
   picker.onchange();
 }
+
+function medicationQuiz(panel, studyItems, doseOnly) {
+  const bank = studyItems.filter(item => item.type === 'question' && item.set === 'pharmacology' &&
+    (!doseOnly || item.field === 'Dose / chart recall'));
+  const counts = [5, 10, 20].filter(count => count < bank.length).concat(bank.length);
+  panel.innerHTML = `<section class="med-quiz" id="listing">
+    <h2>${doseOnly ? 'Dose Quiz' : 'Medication Quiz'}</h2>
+    <form>
+      <label for="pharm-quiz-count">Number of questions</label>
+      <select id="pharm-quiz-count">${counts.map(count =>
+        `<option value="${count}" ${count === bank.length ? 'selected' : ''}>${count}</option>`).join('')}</select>
+      <button type="submit" class="primary">Start quiz</button>
+    </form>
+  </section>`;
+  panel.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const count = Number(panel.querySelector('#pharm-quiz-count').value);
+    startSession(shuffle(bank).slice(0, count).map(item => item.id));
+  };
+}
+
+function restartMedicationQuiz() {
+  session = null;
+  const picker = document.querySelector('#pharm-game-picker');
+  picker.onchange();
+}
+
+function showMedicationQuestion(round, question, answered) {
+  const listing = document.querySelector('#listing');
+  listing.innerHTML = `<div class="med-quiz-heading">
+    <h2 tabindex="-1">${document.querySelector('#pharm-game-picker').value === 'pharm-dose-quiz' ? 'Dose Quiz' : 'Medication Quiz'}</h2>
+    <span class="tag">${round.i + 1} / ${round.questions.length}</span>
+  </div>
+  ${answered ? `<div class="med-quiz-feedback ${round.answers[round.i] === question.correct ? 'med-right' : 'med-wrong'}" role="status">
+    <h3>${round.answers[round.i] === question.correct ? 'Correct' : 'Correct answer'}</h3>
+    <p><strong>${esc(question.options[question.correct])}</strong></p>
+    <p>${esc(question.body)}</p>
+  </div>
+  <button type="button" class="primary" data-quiz-next onclick="nextQuestion()">${round.i + 1 === round.questions.length ? 'Finish' : 'Next question'}</button>` :
+  `<div class="med-quiz-question"><p>${esc(question.title)}</p>
+    <div class="med-quiz-options">${question.choices.map(choice =>
+      `<button type="button" onclick="answer(${choice.index})">${esc(choice.text)}</button>`).join('')}</div>
+  </div>`}`;
+  listing.querySelector(answered ? '[data-quiz-next]' : 'h2').focus({preventScroll: true});
+}
+
 
 const lastMedicationCallKey = 'emt-last-medication-call-title';
 let lastMedicationCall;
