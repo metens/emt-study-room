@@ -603,3 +603,19 @@ body:has(.slide-deck-view) #app { min-height: 0; }
 #med-held { display: grid; justify-items: center; gap: .3rem; }
 .med-hand.med-right, #med-call-dose.med-right { border-color: #378456; background: #e0f4e7; }
 .med-hand.med-wrong, #med-call-dose.med-wrong { border-color: #c34454; background: #ffe2e6; }
+
+/* Shock picture recall and answer choices */
+.shock-picture-grid, .shock-answer-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.shock-picture-card { display: grid; justify-items: center; gap: .55rem; min-width: 0; padding: .7rem; }
+.shock-picture-card[aria-expanded="true"] { border-color: #ad254a; background: #fff0f3; }
+.shock-art { display: grid; place-items: center; width: 90px; height: 52px; color: #ad254a; font-size: 1.5rem; }
+.shock-art.hypovolemic { width: 38px; border: 2px solid currentColor; border-radius: 6px 6px 12px 12px; overflow: hidden; }
+.shock-art.hypovolemic i { align-self: end; width: 100%; height: 11px; background: #ad254a; }
+.shock-art.cardiogenic { display: flex; justify-content: center; font-size: 2rem; gap: .3rem; }
+.shock-art.cardiogenic i { color: #785361; font-size: 1.25rem; }
+.shock-art.obstructive { display: flex; justify-content: center; gap: .4rem; height: 34px; margin: 9px 0; border-block: 2px solid currentColor; }
+.shock-art.obstructive i { height: 22px; width: 8px; border-radius: 3px; background: currentColor; }
+.shock-art.distributive { border: 2px solid currentColor; border-inline: 0; border-radius: 50%; }
+#shock-card-detail:not(:empty) { margin-top: .8rem; padding: .75rem 1rem; border-radius: 10px; background: #fff0f3; }
+.shock-answer-grid button.med-right { border-color: #378456; background: #e0f4e7; opacity: 1; }
+.shock-answer-grid button.med-wrong { border-color: #c34454; background: #ffe2e6; opacity: 1; }

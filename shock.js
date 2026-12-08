@@ -372,4 +372,121 @@ window.STUDY_ITEMS.push(...[
   }
 ]);
 
-function shockStudy(){app.innerHTML=heading('Recognize the mechanism of shock.','Four categories. Different causes. A shared problem: inadequate tissue perfusion.')+`<section class="hero"><div><div class="eyebrow">SHOCK REVIEW</div><h2>Volume. Pump. Obstruction. Distribution.</h2><p>Learn what fails in each type, then practice recognizing the clues in both directions.</p><div class="actions"><button class="primary" onclick="navigate('shock-identify')">Identify the shock · 8 questions →</button><button onclick="navigate('shock-signs')">Choose the signs · 8 questions →</button></div></div></section><div class="notice"><b>Look at the whole patient.</b> Findings overlap, and mixed shock can occur. Hypotension can be absent early. A single skin sign, pulse rate, or blood-pressure reading cannot reliably identify the category.</div><div class="shock-profiles">${SHOCK_PROFILES.map(x=>`<article class="contentcard"><span class="tag">${esc(x.hook)}</span><h2>${esc(x.name)}</h2><p>${esc(x.mechanism)}</p><h3>Common causes</h3><p>${esc(x.causes)}</p><h3>Signs & symptoms to look for</h3><p>${esc(x.signs)}</p><div class="notice">${esc(x.distinction)}</div><a class="textlink" href="${esc(x.url)}" target="_blank" rel="noopener">Clinical reference ↗</a></article>`).join('')}</div><section class="contentcard"><h2>Distributive shock has several patterns.</h2><table><thead><tr><th>Subtype</th><th>Helpful context</th></tr></thead><tbody><tr><td>Septic</td><td>Infection with organ dysfunction; temperature, mental status, and skin findings vary.</td></tr><tr><td>Anaphylactic</td><td>Allergen exposure; airway, breathing, skin, gastrointestinal, and circulatory findings can occur. Skin findings may be absent.</td></tr><tr><td>Neurogenic</td><td>Spinal cord injury with loss of sympathetic tone; the pulse may be slow rather than fast.</td></tr></tbody></table><p class="storage-note">These are recognition exercises, not diagnostic rules or treatment orders. Follow your course and local protocols for assessment and management.</p><p class="source"><a href="https://www.cdc.gov/sepsis/about/" target="_blank" rel="noopener">CDC sepsis reference ↗</a> · <a href="https://www.nhlbi.nih.gov/health/cardiogenic-shock" target="_blank" rel="noopener">NHLBI cardiogenic shock reference ↗</a></p></section>`}
+const shockCases = [
+  ['Loading dock fall', 'A worker fell 15 feet. They are confused with pale, moist skin and a tender, distended abdomen. BP 88/68, pulse 116, respirations 24. Breath sounds are clear and equal.', 'hypovolemic', 'Abdominal trauma with a distended abdomen suggests hidden blood loss. The rapid pulse and clammy skin fit poor perfusion.'],
+  ['Three days of vomiting', 'A patient reports three days of vomiting and diarrhea with almost no fluid intake. They have dry mucous membranes, a weak pulse of 126, and BP 82/54. Lungs are clear.', 'hypovolemic', 'Prolonged gastrointestinal fluid loss reduces circulating volume even without bleeding.'],
+  ['Weakness at home', 'A patient reports black, tarry stools and nearly faints when standing. They are pale and sweaty. Supine BP is 86/58 and pulse is 124.', 'hypovolemic', 'Black, tarry stools suggest gastrointestinal bleeding. Blood loss explains the rapid pulse and poor perfusion.'],
+  ['Chest pressure and crackles', 'A patient has persistent crushing chest pressure, cool clammy skin, and worsening shortness of breath. BP 78/54. There are bilateral crackles and new ST elevation on the 12-lead.', 'cardiogenic', 'Evidence of myocardial infarction plus pulmonary congestion points toward acute pump failure.'],
+  ['Slow pulse at breakfast', 'A patient becomes confused and clammy. BP 76/42 and pulse 30. The monitor shows complete heart block. There is no reported injury or fluid loss.', 'cardiogenic', 'The very slow ventricular rate reduces cardiac output. The primary problem is cardiac.'],
+  ['Breathless lying flat', 'A patient with severe heart failure has worsening breathlessness when lying flat. Their skin is cool and mottled, BP is 80/52, and breath sounds have crackles on both sides.', 'cardiogenic', 'Pulmonary congestion with poor perfusion in a patient with severe heart failure points toward poor pump function.'],
+  ['One quiet lung', 'After blunt chest trauma, a patient becomes increasingly short of breath and confused. BP drops to 80/50. Breath sounds are almost absent on one side.', 'obstructive', 'Unilateral loss of breath sounds with respiratory distress and hypotension suggests tension pneumothorax, which can restrict venous return.'],
+  ['Sudden collapse after surgery', 'A patient recovering from hip surgery has sudden shortness of breath and pleuritic chest pain. One calf is swollen, lungs sound clear, pulse is 132, and BP is 78/48.', 'obstructive', 'Recent surgery, unilateral leg swelling, and sudden respiratory symptoms point toward a large pulmonary embolism obstructing blood flow.'],
+  ['Outside the gym', 'A patient with a penetrating injury near the sternum has equal breath sounds, distended neck veins, and falling blood pressure. Their pulse is rapid and weak.', 'obstructive', 'The injury and distended neck veins suggest tamponade. Fluid under pressure around the heart can prevent normal filling.'],
+  ['Fever and confusion', 'An older adult with several days of painful urination develops fever and confusion. Their skin is warm and flushed, pulse is 124, and BP is 82/48.', 'distributive', 'Infection with hypotension and signs of poor perfusion suggests septic shock, a distributive mechanism.'],
+  ['Reaction after lunch', 'Minutes after eating, a patient develops widespread hives, hoarseness, wheezing, and dizziness. BP is 76/46.', 'distributive', 'The rapid multisystem reaction suggests anaphylaxis. Loss of vascular tone and capillary leakage contribute to distributive shock.'],
+  ['Weakness after a neck injury', 'After a high cervical injury, a patient has new weakness in all four limbs, warm dry skin, BP 78/46, and pulse 48. Breath sounds are equal, and the initial evaluation finds no evidence of major bleeding.', 'distributive', 'A high cord injury with hypotension and a slow pulse suggests neurogenic shock from loss of sympathetic tone. Continue considering occult bleeding in trauma.']
+].map(([title, prompt, answer, explanation]) => ({title, prompt, answer, explanation}));
+
+function shockStudy() {
+  app.innerHTML = heading('Types of shock', 'Recognize the mechanism from a picture, a description, or a patient’s findings.') + `
+    <section class="contentcard">
+      <div class="anatomy-study-picker">
+        <label for="shock-mode">Choose a brain game</label>
+        <select id="shock-mode">
+          <option value="pictures">Shock Picture Cards</option>
+          <option value="identify">Identify the Shock</option>
+          <option value="cases">Patient Scenarios</option>
+        </select>
+      </div>
+      <div id="shock-game"></div>
+    </section>
+    <button onclick="navigate('shock-signs')">Practice matching signs and symptoms</button>`;
+  const panel = app.querySelector('#shock-game');
+  const picker = app.querySelector('#shock-mode');
+  picker.onchange = () => {
+    if (picker.value === 'pictures') shockPictures(panel);
+    else if (picker.value === 'cases') shockRounds(panel, shockCases, 'Patient Scenarios');
+    else shockRounds(panel, items.filter(item => /^shock-identify-[1-4]$/.test(item.id)).map(item => ({
+      prompt: item.title,
+      answer: SHOCK_PROFILES.find(profile => profile.name === item.options[item.correct]).id,
+      explanation: item.body
+    })), 'Identify the Shock');
+  };
+  shockPictures(panel);
+}
+
+function shockPictures(panel) {
+  const illustrations = {
+    hypovolemic: ['A reservoir with a low fluid level', '<i></i>'],
+    cardiogenic: ['A heart with a faint pulse line', '♥ <i>⌁</i>'],
+    obstructive: ['Flow through a vessel stops at a barrier', '→ <i></i>'],
+    distributive: ['Flow spreads through a widened vessel', '↗ → ↘']
+  };
+  panel.innerHTML = `<h2>Shock Picture Cards</h2>
+    <p>Name the shock type, then tap the picture to check your recall.</p>
+    <div class="shock-picture-grid">${SHOCK_PROFILES.map(profile => {
+      const [description, art] = illustrations[profile.id];
+      return `<button type="button" class="shock-picture-card" data-shock="${profile.id}" aria-expanded="false" aria-controls="shock-card-detail" aria-label="${description}">
+        <span class="shock-art ${profile.id}" aria-hidden="true">${art}</span>
+      </button>`;
+    }).join('')}</div><div id="shock-card-detail" role="region" aria-live="polite"></div>`;
+  const detail = panel.querySelector('#shock-card-detail');
+  const buttons = panel.querySelectorAll('[data-shock]');
+  for (const button of buttons) {
+    button.onclick = () => {
+      const opening = button.getAttribute('aria-expanded') === 'false';
+      for (const option of buttons) option.setAttribute('aria-expanded', String(opening && option === button));
+      const profile = SHOCK_PROFILES.find(item => item.id === button.dataset.shock);
+      detail.innerHTML = opening ? `<h3>${esc(profile.name)} · ${esc(profile.hook)}</h3>
+        <p>${esc(profile.mechanism)}</p><p><strong>Common causes</strong> ${esc(profile.causes)}</p>
+        <p><strong>Findings</strong> ${esc(profile.signs)}</p><p>${esc(profile.distinction)}</p>
+        <a href="${esc(profile.url)}" target="_blank" rel="noopener">Clinical reference ↗</a>` : '';
+    };
+  }
+}
+
+function shockRounds(panel, questions, title) {
+  let rounds = shuffle(questions);
+  let index = 0;
+  function renderRound() {
+    const question = rounds[index];
+    panel.innerHTML = `<h2 tabindex="-1">${esc(title)}</h2>
+      <p class="tag">${index + 1} of ${rounds.length}</p>
+      ${question.title ? `<h3>${esc(question.title)}</h3>` : ''}
+      <p>${esc(question.prompt)}</p>
+      ${question.title ? '<p><strong>Which type of shock best fits this presentation?</strong></p>' : ''}
+      <div class="shock-answer-grid">${shuffle(SHOCK_PROFILES).map(profile =>
+        `<button type="button" data-answer="${profile.id}">${esc(profile.name)}</button>`).join('')}</div>
+      <p id="shock-feedback" role="status"></p>
+      <button type="button" class="primary" id="shock-next" hidden>${index === rounds.length - 1 ? 'Replay' : 'Next'}</button>`;
+    const answers = panel.querySelectorAll('[data-answer]');
+    const next = panel.querySelector('#shock-next');
+    for (const button of answers) {
+      button.onclick = () => {
+        const correct = button.dataset.answer === question.answer;
+        for (const answer of answers) {
+          answer.disabled = true;
+          if (answer.dataset.answer === question.answer) answer.classList.add('med-right');
+        }
+        if (!correct) button.classList.add('med-wrong');
+        const profile = SHOCK_PROFILES.find(item => item.id === question.answer);
+        panel.querySelector('#shock-feedback').textContent =
+          `${correct ? 'Correct.' : 'Best answer: ' + profile.name + '.'} ${question.explanation}`;
+        next.hidden = false;
+        next.focus();
+      };
+    }
+    next.onclick = () => {
+      index += 1;
+      if (index === rounds.length) {
+        const previous = rounds.at(-1);
+        rounds = shuffle(questions);
+        if (rounds[0] === previous) [rounds[0], rounds[1]] = [rounds[1], rounds[0]];
+        index = 0;
+      }
+      renderRound();
+      panel.querySelector('h2').focus();
+    };
+  }
+  renderRound();
+}
