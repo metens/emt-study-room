@@ -70,7 +70,8 @@ function dispatchPractice() {
         <h2 tabindex="-1" id="dispatch-task-title">${esc(q.prompt)}</h2>
         ${graded ? dispatchFeedback(q, answer, graded) : dispatchInteraction(q, answer)}
         <p id="dispatch-message" role="status">${esc(round.message)}</p>
-        ${graded ? `<button class="primary" onclick="dispatchNext()">${i === 9 ? 'Finish call & debrief' : 'Next stage →'}</button>`
+        ${graded ? `<button class="primary" onclick="dispatchNext()">${i === 9 ? 'Finish call & debrief' : 'Next stage →'}</button>
+          ${q.kind === 'sort' ? '<button type="button" onclick="resetDispatchSorting()">Retry sorting</button>' : ''}`
           : '<button class="primary" onclick="dispatchCommit()">Check response</button>'}
       </section>
     </div>
@@ -107,7 +108,10 @@ function dispatchInteraction(q, answer) {
     <div class="dispatch-sort-zones">
       ${Object.entries(q.zones).map(([zone, label]) => `<button type="button" aria-pressed="${placed[current.id] === zone}" onclick="dispatchPlace('${zone}','${current.id}')" ondragover="event.preventDefault()" ondrop="dispatchDrop(event,'${zone}')">${esc(label)}</button>`).join('')}
     </div>
-    ${placed[current.id] ? `<button type="button" onclick="dispatchPlace('bank','${current.id}')">Clear placement</button>` : ''}
+    <div class="dispatch-sort-zones">
+      <button type="button" ${placed[current.id] ? '' : 'disabled'} onclick="dispatchPlace('bank','${current.id}')">Clear this card</button>
+      <button type="button" ${Object.keys(placed).length ? '' : 'disabled'} onclick="resetDispatchSorting()">Clear all placements</button>
+    </div>
   </div>`;
 }
 
@@ -115,7 +119,18 @@ function dispatchCurrent(){return dispatchRound&&!dispatchRound.done?dispatchRou
 function dispatchChoose(k){const q=dispatchCurrent();if(q?.kind!=='choice'||dispatchRound.results[dispatchRound.step]||!Number.isInteger(k)||!q.options[k])return;dispatchRound.answers[dispatchRound.step]=q.options[k]}
 function dispatchType(v){if(dispatchCurrent()?.kind==='text'&&!dispatchRound.results[dispatchRound.step])dispatchRound.answers[dispatchRound.step]=v}
 function dispatchPick(id){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatchRound.results[dispatchRound.step]||!q.cards.some(c=>c.id===id))return;dispatchRound.selected=dispatchRound.selected===id?null:id;dispatchRound.message=dispatchRound.selected?'Card selected. Choose a destination heading.':'Selection cleared.';dispatchPractice()}
-function dispatchPlace(zone,id=dispatchRound?.selected){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatchRound.results[dispatchRound.step]||!q.cards.some(c=>c.id===id)||(zone!=='bank'&&!Object.hasOwn(q.zones,zone)))return;const answer=dispatchRound.answers[dispatchRound.step]??={};if(zone==='bank')delete answer[id];else answer[id]=zone;dispatchRound.selected=null;dispatchRound.message='Card moved. Continue sorting or commit when ready.';dispatchPractice()}
+function dispatchPlace(zone,id=dispatchRound?.selected){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatchRound.results[dispatchRound.step]||!q.cards.some(c=>c.id===id)||(zone!=='bank'&&!Object.hasOwn(q.zones,zone)))return;const answer=dispatchRound.answers[dispatchRound.step]??={};if(zone==='bank')delete answer[id];else answer[id]=zone;dispatchRound.selected=zone==='bank'?id:null;dispatchRound.message=zone==='bank'?'Card cleared. Choose a new category.':'Card placed. Select it in the dropdown to change or clear it.';dispatchPractice()}
+function resetDispatchSorting() {
+  if (dispatchCurrent()?.kind !== 'sort') return;
+  const round = dispatchRound;
+  delete round.answers[round.step];
+  delete round.results[round.step];
+  round.selected = null;
+  round.message = 'All placements cleared for this stage.';
+  dispatchPractice();
+  document.getElementById('dispatch-sort-card')?.focus?.({preventScroll: true});
+}
+
 function dispatchDrag(event,id){const q=dispatchCurrent();if(q?.kind!=='sort'||dispatchRound.results[dispatchRound.step]||!q.cards.some(c=>c.id===id)){event.preventDefault();return}event.dataTransfer.setData('application/x-emt-dispatch',id);event.dataTransfer.effectAllowed='move'}
 function dispatchDrop(event,zone){event.preventDefault();dispatchPlace(zone,event.dataTransfer.getData('application/x-emt-dispatch'))}
 function dispatchFeedback(q, answer, result) {
@@ -125,7 +140,7 @@ function dispatchFeedback(q, answer, result) {
        <select id="dispatch-feedback-card" onchange="showDispatchFeedbackCard(this.value)">${q.cards.map((card, i) =>
          `<option value="${i}">${esc(card.text)}</option>`).join('')}</select>
        ${q.cards.map((card, i) => `<p data-dispatch-feedback-card="${i}" ${i ? 'hidden' : ''}>
-         ${answer?.[card.id] === card.zone ? 'Correct placement.' : 'Best placement:'} <b>${esc(q.zones[card.zone])}</b></p>`).join('')}`
+         ${answer?.[card.id] === card.zone ? 'Correct placement:' : `You chose ${esc(q.zones[answer?.[card.id]] || 'Unassigned')}. Best placement:`} <b>${esc(q.zones[card.zone])}</b></p>`).join('')}`
     : `${result.earned < result.total ? `<p><b>Your answer:</b> ${esc(answer)}</p>` : ''}
        <p><b>Best answer:</b> ${esc(q.correct)}</p>`;
   return `<div class="dispatch-feedback" role="status">${summary}${details}<p>${esc(q.explanation)}</p></div>`;
