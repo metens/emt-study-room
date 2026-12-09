@@ -1233,3 +1233,15 @@ body:has(.dispatch-fit) main > header, body:has(.dispatch-fit) footer { display:
 @media (orientation: landscape) and (max-height: 480px) and (min-width: 560px) {
   .dispatch-fit .dispatch-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.history-recall-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(6px,2vw,18px); }
+.history-recall-group { min-width: 0; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 8px; }
+.history-recall-group legend { padding-inline: 4px; font-weight: 800; }
+.history-recall-group .history-recall-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 650px) and (orientation: portrait) {
+  .history-recall-group .history-recall-grid { grid-template-columns: minmax(0,1fr); gap: 3px; }
+  .history-recall-item { grid-template-columns: 1em minmax(0,1fr); align-items: center; gap: 1px 4px; }
+  .history-recall-item label { font-size: 16px; }
+  .history-recall-item p { grid-column: 2; font-size: 11px; }
+  .history-recall-item input { padding: 4px; }
+}

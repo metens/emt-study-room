@@ -18,26 +18,28 @@ const HISTORY_PRACTICE={
  ]}
 };
 let historyMode='sample',historyRounds={};
-let historyRecall = false;
+let historyRecall = true;
 function historyRound(){if(!historyRounds[historyMode])resetHistory(false);return historyRounds[historyMode]}
 function resetHistory(draw=true){historyRounds[historyMode]={placed:{},selected:null,checked:false,revealed:false,order:shuffle(HISTORY_PRACTICE[historyMode].steps.map(x=>x[0])),message:'Drag a question into a letter section, or tap a question and then a section.'};if(draw)historyPractice()}
-function changeHistoryMode(value) {
-  const [mode, exercise] = value.split('-');
-  if (!Object.hasOwn(HISTORY_PRACTICE, mode)) return;
-  historyMode = mode;
-  historyRecall = exercise === 'recall';
+function openHistoryPractice() {
+  historyRecall = true;
+  historyPractice();
+}
+
+function changeHistoryMode(mode) {
+  if (mode !== 'recall' && !Object.hasOwn(HISTORY_PRACTICE, mode)) return;
+  historyRecall = mode === 'recall';
+  if (!historyRecall) historyMode = mode;
   historyPractice();
   app.querySelector('#history-mode')?.focus({preventScroll: true});
 }
 
 function historyPracticePicker() {
-  const current = historyMode + (historyRecall ? '-recall' : '');
   return `<label for="history-mode">Choose a practice
     <select id="history-mode" onchange="changeHistoryMode(this.value)">
-      ${Object.entries(HISTORY_PRACTICE).map(([mode, activity]) => `
-        <option value="${mode}" ${current === mode ? 'selected' : ''}>${activity.name} practice</option>
-        <option value="${mode}-recall" ${current === mode+'-recall' ? 'selected' : ''}>${activity.name} · Type the acronym</option>
-      `).join('')}
+      <option value="recall" ${historyRecall ? 'selected' : ''}>Type both acronyms</option>
+      ${Object.entries(HISTORY_PRACTICE).map(([mode, activity]) =>
+        `<option value="${mode}" ${!historyRecall && historyMode === mode ? 'selected' : ''}>${activity.name} matching</option>`).join('')}
     </select>
   </label>`;
 }
@@ -147,18 +149,20 @@ function normalizeHistoryRecall(text) {
 }
 
 function renderHistoryRecall() {
-  const activity = HISTORY_PRACTICE[historyMode];
-  const answers = historyRecallAnswers[historyMode];
   app.innerHTML = `<section class="history-study">
-    <div class="history-heading"><h1>${activity.name}</h1>${historyPracticePicker()}</div>
+    <div class="history-heading"><h1>SAMPLE &amp; OPQRST</h1>${historyPracticePicker()}</div>
     <form class="contentcard history-recall-form">
-      <div class="history-recall-grid">${activity.steps.map(([id, letter]) => `
-        <div class="history-recall-item">
-          <label for="recall-${id}">${letter}</label>
-          <input id="recall-${id}" name="${id}" type="text" autocomplete="off"
-            autocorrect="off" spellcheck="false" aria-describedby="recall-result-${id}">
-          <p id="recall-result-${id}"></p>
-        </div>`).join('')}</div>
+      <div class="history-recall-groups">${Object.entries(HISTORY_PRACTICE).map(([mode, activity]) => `
+        <fieldset class="history-recall-group">
+          <legend>${activity.name}</legend>
+          <div class="history-recall-grid">${activity.steps.map(([id, letter]) => `
+            <div class="history-recall-item">
+              <label for="recall-${mode}-${id}">${letter}</label>
+              <input id="recall-${mode}-${id}" name="${mode}-${id}" type="text" autocomplete="off"
+                autocorrect="off" spellcheck="false" aria-describedby="recall-result-${mode}-${id}">
+              <p id="recall-result-${mode}-${id}"></p>
+            </div>`).join('')}</div>
+        </fieldset>`).join('')}</div>
       <div class="history-controls">
         <button type="submit" class="primary">Check answers</button>
         <button type="reset">Reset</button>
@@ -187,7 +191,8 @@ function renderHistoryRecall() {
     event.preventDefault();
     let correct = 0;
     for (const field of form.querySelectorAll('input')) {
-      const accepted = answers[field.name];
+      const [mode, id] = field.name.split('-');
+      const accepted = historyRecallAnswers[mode][id];
       const isCorrect = accepted.some(answer => normalizeHistoryRecall(answer) === normalizeHistoryRecall(field.value));
       correct += Number(isCorrect);
       field.classList.toggle('med-right', isCorrect);
@@ -196,6 +201,6 @@ function renderHistoryRecall() {
       form.querySelector('#recall-result-' + field.name).textContent = isCorrect ? 'Correct' : accepted[0];
     }
     form.querySelector('[type="submit"]').focus({preventScroll: true});
-    score.textContent = `${correct}/6 correct`;
+    score.textContent = `${correct}/12 correct`;
   };
 }
