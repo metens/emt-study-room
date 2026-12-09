@@ -39,12 +39,12 @@ function controls(type){const available=[...new Set(items.filter(x=>x.type===typ
 function noMatch(){return '<div class="no-match"><h2>No matches yet.</h2><p class="muted">Try a different topic or search term. More course material can be added to the site over time.</p></div>'}
 function navigate(next){const pharmRoute={'resp-emergencies-quiz':'quiz','pharm-dose-quiz':'quiz','pharm-quiz':'quiz','pharm-cards':'cards','shock-identify':'quiz','shock-signs':'quiz','medical-quiz':'quiz','medical-exam':'exam','vital-signs-exam':'exam','airway-deck-quiz':'quiz','airway-deck-exam':'exam','airway-deck-cards':'cards'}[next];const requested=next;if(next==='anatomy')next='anatomy-physiology';if(pharmRoute)next=pharmRoute;const review=next==='airway-review';const airway=next==='airway-test'||next==='airway-quiz';if(review)next='quiz';if(airway)next=next==='airway-test'?'exam':'quiz';if(!sections.some(x=>x[0]===next))next='home';if(session&&!session.done&&!confirm('Leave this practice session? Your unfinished answers will not be saved.'))return;session=null;if(requested==='anatomy')anatomyPdfIndex=ANATOMY_PDF_ROUNDS.findIndex(round=>round.diagram==='/diagrams/anatomy-directions.svg');view=next;search='';topic='';drugFilter='';fieldFilter='';selectedSet=pharmRoute?(requested==='resp-emergencies-quiz'?'resp-emergencies':requested==='vital-signs-exam'?'vitals-summary':requested.startsWith('airway-deck-')?'airway-deck':requested.startsWith('medical-')?'medical-assessment':requested.startsWith('shock-')?requested:'pharmacology'):review?'airway-review':airway?'airway-images':'';if(requested==='pharm-dose-quiz')fieldFilter='Dose / chart recall';cardIndex=0;flipped=false;history.replaceState(null,'','#'+(pharmRoute?requested:review?'airway-review':airway?(view==='exam'?'airway-test':'airway-quiz'):view));render();window.scrollTo({top:0,behavior:'instant'});app.focus({preventScroll:true})}
 const studyNavGroups = [
-  ['Assessment',['vitals','mental-status','assessment','secondary-assessment','reassessment','mnemonics','scenarios']],
+  ['Assessment',['vitals','mental-status','assessment','mnemonics','scenarios']],
   ['Emergencies',['ecg','cardiac-emergencies','shock','pharm']],
   ['Anatomy',['anatomy-physiology','skeleton','organs','respiratory']],
   ['Slide Decks',['airway-deck-view','medical-deck-view','respiratory-deck-view','secondary-deck-view','course-resuscitation-deck','course-breathing-deck','course-pharmacology-deck','course-cardiac-deck']],
   ['Flashcards',['cards','airway-deck-cards','pharm-cards','pharm-picture-cards','communication-cards']],
-  ['Study tools',['communication-documentation','hear','ichart','useful-files','summaries','diagrams','quiz','exam','progress']]
+  ['Study tools',['communication-documentation','hear','ichart','useful-files','summaries','secondary-assessment','reassessment','diagrams','quiz','exam','progress']]
 ];
 const flashcardNavLabels = {
   cards: 'All text flashcards',
