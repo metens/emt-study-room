@@ -1,0 +1,35 @@
+.anatomy-study-hub { max-width: 1200px; margin-inline: auto; padding-block: 12px; }
+.anatomy-study-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.anatomy-study-groups .contentcard { margin: 0; }
+.anatomy-study-groups h2 { margin: 0 0 8px; }
+.anatomy-study-groups ul { margin: 0; padding-inline-start: 20px; }
+.anatomy-study-groups li + li { margin-top: 8px; }
+.anatomy-study-groups p { margin: 2px 0 0; }
+.anatomy-study-groups a, .body-system-card a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.body-systems-panel.contentcard { flex: 1; margin: 0; padding: clamp(8px, 2vw, 24px); display: grid; grid-template-rows: auto 1fr auto; gap: 8px; }
+.body-systems-panel > label { justify-self: start; }
+.body-system-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 14px; }
+.body-system-card img { display: block; width: 100%; height: min(60dvh, 640px); object-fit: contain; }
+.body-system-card h2 { margin: 0 0 6px; font-size: clamp(18px, 3vw, 34px); }
+.body-system-card dl { margin: 0 0 8px; }
+.body-system-card dt { font-weight: 800; }
+.body-system-card dd { margin: 2px 0 8px; }
+.body-system-actions { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.body-system-actions button { margin: 0; min-height: 38px; padding: 5px 10px; }
+@media (max-width: 700px) {
+  .anatomy-study-groups { grid-template-columns: minmax(0, 1fr); }
+  .body-systems-panel > label { width: 100%; }
+  .body-systems-panel > label select { width: 100%; }
+  .body-system-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px; font-size: 14px; line-height: 1.35; }
+  .body-system-card img { height: min(46dvh, 420px); }
+  body:has(.body-systems-study) .site-topbar .study-nav-group summary { white-space: normal; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .body-system-card { font-size: 13px; line-height: 1.2; }
+  .body-system-card img { height: 36dvh; }
+}
+.anatomy-nav-short { display: none; text-decoration: none; }
+@media (max-width: 700px) {
+  .anatomy-nav-full { display: none; }
+  .anatomy-nav-short { display: inline; }
+}

@@ -1,0 +1,68 @@
+const BODY_SYSTEMS = [
+  ['musculoskeletal', 'Musculoskeletal', 'Bones, joints, skeletal muscles', 'Bones support and protect the body, store minerals, and house marrow that forms blood cells. Muscles pull on bones across joints to produce movement.', 'skeleton', 'Skeletal labeling practice'],
+  ['respiratory', 'Respiratory', 'Nasal cavity, pharynx, larynx, trachea, bronchi, lungs', 'Moves air to the alveoli, where oxygen enters the blood and carbon dioxide leaves it.', 'respiratory', 'Respiratory labeling practice'],
+  ['cardiovascular', 'Cardiovascular', 'Heart, arteries, veins, capillaries', 'The heart pumps blood through vessels to deliver oxygen and nutrients and carry away carbon dioxide and other wastes.', 'organs', 'Heart labeling practice'],
+  ['blood', 'Blood', 'Plasma, red blood cells, white blood cells, platelets', 'Plasma carries dissolved materials, red cells carry oxygen, white cells defend against infection, and platelets help form clots.'],
+  ['lymphatic', 'Lymphatic', 'Tonsils and adenoids, thymus, spleen, lymph nodes, lymphatic vessels', 'Returns excess tissue fluid to the bloodstream and helps the immune system detect and respond to pathogens.'],
+  ['nervous', 'Nervous', 'Brain, spinal cord, peripheral nerves', 'Receives sensory input, processes information, and coordinates voluntary and involuntary responses.'],
+  ['digestive', 'Digestive', 'Oral cavity, pharynx, esophagus, stomach, small intestine, large intestine (including the colon), liver, gallbladder, pancreas', 'Breaks down food, absorbs nutrients and water, and eliminates undigested material.', 'anatomy-physiology', 'Body diagram practice'],
+  ['integumentary', 'Integumentary', 'Skin, hair, nails, sweat glands', 'Forms a protective barrier. Sweating and changes in skin blood flow help regulate body temperature.'],
+  ['endocrine', 'Endocrine', 'Pituitary, pineal, thyroid, parathyroids, thymus, adrenals, pancreas, testes, ovaries', 'Hormones help regulate metabolism, growth, blood glucose, stress responses, and reproduction.'],
+  ['urinary', 'Renal / Urinary', 'Kidneys, ureters, urinary bladder, urethra', 'The kidneys filter blood and form urine while regulating water and electrolytes. The urinary tract carries, stores, and releases urine.'],
+  ['male-reproductive', 'Male reproductive', 'Testes, epididymis, vas deferens, penis, seminal vesicles, prostate', 'Produces sperm and reproductive hormones. The ducts and accessory glands help mature, transport, and deliver sperm in semen.'],
+  ['female-reproductive', 'Female reproductive', 'Ovaries, fallopian tubes (oviducts), uterus, vagina, vulva, breasts', 'Produces eggs and reproductive hormones. The uterus supports pregnancy, and the breasts can produce milk after birth.']
+];
+
+function anatomyStudyOverview() {
+  app.innerHTML = `<section class="anatomy-study-hub">
+    <h1>Anatomy &amp; Physiology</h1>
+    <div class="anatomy-study-groups">
+      <section class="contentcard">
+        <h2>Fill-in-the-blank diagrams</h2>
+        <ul>
+          <li><a href="#anatomy-physiology">Body diagrams</a><p>Body positions, directional terms and landmarks, planes, regions, midline and laterality, and abdominal organs and quadrants.</p></li>
+          <li><a href="#skeleton">Skeletal system</a></li>
+          <li><a href="#organs">Heart &amp; airway anatomy</a></li>
+          <li><a href="#respiratory">Respiratory diagrams</a></li>
+        </ul>
+      </section>
+      <section class="contentcard">
+        <h2>Learning modules</h2>
+        <ul><li><a href="#body-systems">Body Systems</a><p>Study the structures and functions of each system with illustrated cards.</p></li></ul>
+      </section>
+    </div>
+  </section>`;
+}
+
+function bodySystemsStudy() {
+  app.innerHTML = `<section class="breath-study body-systems-study">
+    <header class="breath-heading"><h1>Body Systems</h1><a href="#anatomy-study">Anatomy &amp; Physiology</a></header>
+    <section class="contentcard body-systems-panel">
+      <label for="body-system-picker">Choose a system <select id="body-system-picker">${BODY_SYSTEMS.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
+      <article class="body-system-card" aria-live="polite"></article>
+      <div class="body-system-actions"><button type="button" id="body-system-prev">← Previous</button><span></span><button type="button" id="body-system-next">Next →</button></div>
+    </section>
+  </section>`;
+
+  const picker = app.querySelector('#body-system-picker');
+  const card = app.querySelector('.body-system-card');
+  const position = app.querySelector('.body-system-actions span');
+
+  function showSystem() {
+    const [id, name, structures, functions, route, practice] = BODY_SYSTEMS[picker.selectedIndex];
+    card.innerHTML = `<img src="/resources/body-systems/${id}.webp" alt="${name} anatomy illustration">
+      <div><h2>${name}</h2><dl><dt>Structures</dt><dd>${structures}</dd><dt>Functions</dt><dd>${functions}</dd></dl>
+      ${route ? `<a href="#${route}">${practice} →</a>` : ''}</div>`;
+    position.textContent = `${picker.selectedIndex + 1} of ${BODY_SYSTEMS.length}`;
+  }
+
+  function stepSystem(step) {
+    picker.selectedIndex = (picker.selectedIndex + step + BODY_SYSTEMS.length) % BODY_SYSTEMS.length;
+    showSystem();
+  }
+
+  picker.addEventListener('change', showSystem);
+  app.querySelector('#body-system-prev').addEventListener('click', () => stepSystem(-1));
+  app.querySelector('#body-system-next').addEventListener('click', () => stepSystem(1));
+  showSystem();
+}
