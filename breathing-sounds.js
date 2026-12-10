@@ -43,7 +43,7 @@ const BREATHING_SOUNDS = [
 function breathingSoundsStudy() {
   app.innerHTML = `<section class="breath-study">
     <header class="breath-heading">
-      <h1>Breathing Sounds</h1>
+      <h1>Breathing Sounds</h1><a href="#breathing-conditions">Breathing Conditions →</a>
       <label for="breath-sound">Choose a sound <select id="breath-sound">${BREATHING_SOUNDS.map((sound, index) => `<option value="${index}">${sound.name}</option>`).join('')}</select></label>
     </header>
     <div class="contentcard breath-panel" id="breath-panel"></div>

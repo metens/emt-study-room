@@ -40,3 +40,30 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 @media (max-height: 530px) and (orientation: landscape) {
   .breath-detail { --breath-art-height: 25dvh; }
 }
+
+.breath-heading > a { text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.conditions-panel.contentcard { flex: 1; margin: 0; padding: clamp(10px, 3vw, 36px); display: flex; flex-direction: column; gap: clamp(8px, 2dvh, 20px); }
+.conditions-controls, .conditions-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.conditions-controls select { max-width: 100%; }
+.conditions-actions { justify-content: center; font-size: 14px; }
+.conditions-actions button { margin: 0; padding: 7px 12px; min-height: 36px; }
+.condition-card { flex: 1; display: grid; align-content: center; gap: clamp(8px, 2dvh, 20px); }
+.condition-card header { background: #e8eef9; border-radius: 12px; padding: clamp(10px, 2vw, 24px); }
+.condition-card :is(h2, p, dl, dd) { margin: 0; }
+.condition-card h2 { font-size: clamp(21px, 4vw, 44px); }
+.condition-card header p { font-weight: 700; }
+.condition-card dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.condition-card dl > div { padding: clamp(8px, 2vw, 24px); border: 1px solid var(--line); border-radius: 10px; }
+.condition-card dt { font-weight: 800; margin-bottom: 3px; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .conditions-study .breath-heading h1 { font-size: 23px; }
+  .conditions-panel.contentcard { gap: 8px; }
+  .condition-card { font-size: 14px; line-height: 1.3; gap: 6px; }
+  .condition-card dl { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .conditions-panel.contentcard { padding: 8px; gap: 5px; }
+  .condition-card { font-size: 13px; line-height: 1.25; gap: 5px; }
+  .condition-card h2 { font-size: 22px; }
+  .condition-card header, .condition-card dl > div { padding: 7px; }
+}
