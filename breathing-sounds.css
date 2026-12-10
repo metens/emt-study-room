@@ -1,0 +1,42 @@
+body:has(.breath-study) { min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(.breath-study) :is(main, #app) { flex: 1; width: 100%; display: flex; flex-direction: column; }
+body:has(.breath-study) main > :is(header, footer) { display: none; }
+.breath-study { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1440px; margin-inline: auto; padding-block: clamp(6px, 2dvh, 22px); gap: clamp(6px, 1.5dvh, 16px); }
+.breath-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.breath-heading h1 { margin: 0; font-size: clamp(24px, 4vw, 44px); }
+.breath-study label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; }
+.breath-study select { margin: 0; padding: 5px 8px; min-height: 36px; }
+.breath-panel.contentcard { flex: 1; margin: 0; padding: clamp(10px, 2vw, 26px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(10px, 3vw, 34px); align-items: center; }
+.breath-listen iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 55dvh; border: 0; border-radius: 10px; background: #172842; }
+.breath-video-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 7px; font-size: 14px; }
+.breath-video-tools a { text-decoration: underline; }
+.breath-detail { display: grid; justify-items: start; gap: 5px; }
+.breath-detail :is(h2, p) { margin: 0; }
+.breath-detail .breath-cue { font-weight: 700; }
+.breath-detail :is(.breath-crop, .breath-throat) { display: block; justify-self: center; height: var(--breath-art-height); max-width: 100%; margin-top: 5px; }
+.breath-crop { background: white url('/resources/breathing-sounds-reference.webp') no-repeat; }
+.breath-throat { object-fit: contain; }
+@media (max-width: 700px) {
+  body:has(.breath-study) .site-topbar { display: flex; flex-wrap: wrap; gap: 0 10px; padding-block: 4px; }
+  body:has(.breath-study) .site-topbar .brand { font-size: 14px; }
+  body:has(.breath-study) .site-topbar .brand .mark { width: 26px; height: 26px; }
+  body:has(.breath-study) .site-topbar nav { flex: 1 1 265px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; }
+  body:has(.breath-study) .study-nav-group summary { min-height: 24px; padding: 2px; font-size: 11px; }
+  .breath-heading { gap: 4px 10px; }
+  .breath-panel.contentcard { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; }
+  .breath-listen iframe { max-height: min(28dvh, 220px); }
+  .breath-detail { font-size: 14px; line-height: 1.35; }
+  .breath-detail h2 { font-size: 20px; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .breath-panel.contentcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .breath-detail { font-size: 13px; line-height: 1.25; }
+}
+.breath-detail .breath-crop { width: min(100%, calc(var(--breath-art-height) * var(--crop-ratio))); height: auto; }
+.breath-detail { --breath-art-height: clamp(85px, 35dvh, 360px); }
+@media (max-width: 700px) {
+  .breath-detail { --breath-art-height: clamp(64px, 20dvh, 170px); }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .breath-detail { --breath-art-height: 25dvh; }
+}
