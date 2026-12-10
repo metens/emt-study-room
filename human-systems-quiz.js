@@ -44,7 +44,7 @@ function humanSystemsQuiz() {
     const accepted = [name, ...SYSTEM_ANSWER_ALIASES[id]].map(normalizeSystemAnswer);
     panel.innerHTML = `<p class="systems-quiz-progress">Question ${index + 1} of ${questions.length} · ${score} correct</p>
       <div class="body-system-card">
-        <img src="/resources/body-systems/${id}.webp" alt="Anatomy illustration to identify">
+        <div class="systems-quiz-figure"><img src="/resources/body-systems/${id}.webp" alt="Anatomy illustration to identify"></div>
         <form class="systems-quiz-form">
           <h2 tabindex="-1">What system is this?</h2>
           <input type="text" aria-label="System name" placeholder="Type the system name" autocomplete="off" autocapitalize="none" spellcheck="false" required>
@@ -57,6 +57,7 @@ function humanSystemsQuiz() {
     const hint = form.querySelector('.systems-quiz-hint');
     const input = form.querySelector('input');
     hint.addEventListener('click', () => {
+      input.blur();
       const clue = form.querySelector('#systems-quiz-clue');
       clue.hidden = !clue.hidden;
       hint.setAttribute('aria-expanded', String(!clue.hidden));
