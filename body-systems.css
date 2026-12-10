@@ -33,3 +33,17 @@
   .anatomy-nav-full { display: none; }
   .anatomy-nav-short { display: inline; }
 }
+
+.human-systems-quiz .body-systems-panel { grid-template-rows: auto 1fr; }
+.human-systems-quiz .body-system-card img { height: min(56dvh, 640px); }
+.systems-quiz-progress { margin: 0; font-weight: 700; }
+.systems-quiz-form, .systems-quiz-feedback { display: grid; justify-items: start; gap: 6px; min-width: 0; }
+.systems-quiz-form input { width: 100%; min-width: 0; font-size: 16px; padding: 8px; }
+.systems-quiz-form p, .systems-quiz-feedback p { margin: 0; line-height: 1.35; }
+.systems-quiz-form button, .systems-quiz-feedback button { margin: 0; min-height: 38px; padding: 5px 9px; }
+.systems-quiz-feedback { border-radius: 8px; padding: 8px; background: #f8e9e7; }
+.systems-quiz-feedback.is-correct { background: #e0f2e6; }
+.systems-quiz-done { grid-row: 1 / -1; align-self: center; text-align: center; }
+@media (max-width: 700px), (max-height: 460px) {
+  .human-systems-quiz .body-system-card img { height: min(44dvh, 420px); }
+}

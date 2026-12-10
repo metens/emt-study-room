@@ -28,7 +28,7 @@ function anatomyStudyOverview() {
       </section>
       <section class="contentcard">
         <h2>Learning modules</h2>
-        <ul><li><a href="#body-systems">Body Systems</a><p>Study the structures and functions of each system with illustrated cards.</p></li></ul>
+        <ul><li><a href="#body-systems">Body Systems</a><p>Study the structures and functions of each system with illustrated cards.</p></li><li><a href="#human-systems-quiz">Human Systems Quiz</a><p>Identify each system from its illustration.</p></li></ul>
       </section>
     </div>
   </section>`;
@@ -36,7 +36,7 @@ function anatomyStudyOverview() {
 
 function bodySystemsStudy() {
   app.innerHTML = `<section class="breath-study body-systems-study">
-    <header class="breath-heading"><h1>Body Systems</h1><a href="#anatomy-study">Anatomy &amp; Physiology</a></header>
+    <header class="breath-heading"><h1>Body Systems</h1><a href="#human-systems-quiz">Take the quiz →</a><a href="#anatomy-study">Anatomy &amp; Physiology</a></header>
     <section class="contentcard body-systems-panel">
       <label for="body-system-picker">Choose a system <select id="body-system-picker">${BODY_SYSTEMS.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
       <article class="body-system-card" aria-live="polite"></article>
