@@ -66,7 +66,7 @@ function breathingConditionsStudy() {
     <section class="contentcard conditions-panel">
       <div class="conditions-controls">
         <label for="condition-picker">Choose a condition</label>
-        <select id="condition-picker">${BREATHING_CONDITIONS.map(([name], index) => `<option value="${index}">${name}</option>`).join('')}</select>
+        <select id="condition-picker" aria-label="Choose a condition">${BREATHING_CONDITIONS.map(([name], index) => `<option value="${index}">${name}</option>`).join('')}</select>
       </div>
       <article class="condition-card" aria-live="polite"></article>
       <div class="conditions-actions">

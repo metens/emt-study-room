@@ -44,7 +44,7 @@ function breathingSoundsStudy() {
   app.innerHTML = `<section class="breath-study">
     <header class="breath-heading">
       <h1>Breathing Sounds</h1><a href="#breathing-conditions">Breathing Conditions →</a>
-      <label for="breath-sound">Choose a sound <select id="breath-sound">${BREATHING_SOUNDS.map((sound, index) => `<option value="${index}">${sound.name}</option>`).join('')}</select></label>
+      <label for="breath-sound"><span>Choose a sound</span> <select id="breath-sound" aria-label="Choose a sound">${BREATHING_SOUNDS.map((sound, index) => `<option value="${index}">${sound.name}</option>`).join('')}</select></label>
     </header>
     <div class="contentcard breath-panel" id="breath-panel"></div>
   </section>`;
@@ -63,15 +63,15 @@ function breathingSoundsStudy() {
       <div class="breath-listen">
         <iframe referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <div class="breath-video-tools">
-          ${sound.clips.length > 1 ? `<label for="breath-clip">Recording <select id="breath-clip">${sound.clips.map(([label], index) => `<option value="${index}">${label}</option>`).join('')}</select></label>` : ''}
-          <a class="breath-youtube" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          ${sound.clips.length > 1 ? `<label for="breath-clip"><span>Recording</span> <select id="breath-clip" aria-label="Recording">${sound.clips.map(([label], index) => `<option value="${index}">${label}</option>`).join('')}</select></label>` : ''}
+          <a class="breath-youtube" target="_blank" rel="noopener" aria-label="Watch on YouTube">YouTube ↗</a>
         </div>
       </div>
       <article class="breath-detail">
         <h2>${sound.name}</h2>
+        ${picture}
         <p class="breath-cue">${sound.cue}</p>
         <p>${sound.detail}</p>
-        ${picture}
       </article>`;
     const recording = panel.querySelector('#breath-clip');
     const player = panel.querySelector('iframe');
