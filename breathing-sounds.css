@@ -177,3 +177,52 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
   .condition-card dl > div { padding: 3px 4px; }
   .conditions-actions button { padding-block: 3px; min-height: 32px; }
 }
+
+.breath-game .breath-heading { justify-content: start; }
+.breath-game .breath-heading h1 { margin-right: auto; }
+.breath-game-panel.contentcard {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(8px, 3vw, 28px);
+  margin: 0;
+  padding: clamp(8px, 3vw, 28px);
+}
+.breath-game-panel :is(h2, p, dl, dd) { margin: 0; }
+.breath-game-panel p { line-height: 1.35; }
+.breath-game-patient, .breath-game-answer { display: grid; align-content: start; gap: 7px; min-width: 0; }
+.breath-game-patient a { text-decoration: underline; white-space: nowrap; }
+.breath-game-patient h2, .breath-game-answer h2 { font-size: clamp(16px, 2.3vw, 25px); line-height: 1.16; }
+.breath-vitals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.breath-vitals > div { padding: 4px 2px; border-radius: 6px; text-align: center; background: #e8eef9; }
+.breath-vitals dt { font-size: .8em; }
+.breath-vitals dd { font-weight: 750; white-space: nowrap; }
+.breath-game-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.breath-game-options button, .breath-game-next { margin: 0; padding: 6px; min-height: 40px; line-height: 1.2; }
+.breath-game-answer .breath-game-next { justify-self: start; padding-inline: 12px; }
+.breath-game-result { display: grid; gap: 4px; border-radius: 8px; padding: 8px; }
+.breath-game-result.is-correct { background: #e0f2e6; }
+.breath-game-result.is-incorrect { background: #f8e9e7; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .breath-game-panel.contentcard { grid-template-columns: minmax(0, 1fr); gap: 9px; font-size: 14px; }
+}
+@media (max-height: 520px) {
+  .breath-game-panel.contentcard { gap: 6px; font-size: 13px; }
+  .breath-game-patient, .breath-game-answer { gap: 5px; }
+  .breath-game-options button, .breath-game-next { min-height: 36px; }
+}
+
+@media (max-height: 500px) and (max-width: 350px), (max-height: 340px) and (orientation: landscape) {
+  .breath-game-panel.has-breath-result {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+  .breath-game-panel.has-breath-result .breath-game-patient { display: none; }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .breath-game-panel.contentcard { padding: 5px; }
+  .breath-game-panel p { line-height: 1.2; }
+  .breath-game-patient, .breath-game-answer { gap: 4px; }
+  .breath-vitals > div { padding-block: 2px; }
+}
