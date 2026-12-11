@@ -861,12 +861,23 @@ function anatomyPdfPractice(index = anatomyPdfIndex) {
       <div class="anatomy-study-picker">
         <label for="anatomy-pdf-picker">Choose a diagram</label>
         <select id="anatomy-pdf-picker">${anatomyVectorOptions(index)}</select>
+        <button type="button" class="anatomy-expand" aria-pressed="false">Expand</button>
       </div>
       <div class="anatomy-study-round"></div>
     </section>`;
     shell=app.querySelector('.anatomy-study');
     const picker=shell.querySelector('#anatomy-pdf-picker');
     picker.addEventListener('change',()=>anatomyPdfPractice(Number(picker.value)));
+    const expand = shell.querySelector('.anatomy-expand');
+    function setExpanded(expanded) {
+      shell.classList.toggle('anatomy-expanded', expanded);
+      expand.setAttribute('aria-pressed', String(expanded));
+      expand.textContent = expanded ? 'Exit expanded view' : 'Expand';
+    }
+    expand.onclick = () => setExpanded(!shell.classList.contains('anatomy-expanded'));
+    shell.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && shell.classList.contains('anatomy-expanded')) setExpanded(false);
+    });
   }
   const root = shell.querySelector('.anatomy-study-round');
   if (index < ANATOMY_PDF_ROUNDS.length) anatomyVectorPractice(ANATOMY_PDF_ROUNDS[index], root);
@@ -945,12 +956,14 @@ function anatomyVectorPractice(round,root=app){
     input.addEventListener('keydown', event => {
       if (event.key !== 'Enter' || event.isComposing) return;
       event.preventDefault();
-      status.textContent = `Blank ${i + 1}: ${gradeBlank(i) ? 'Correct' : 'Try again'}.`;
+      const message = anatomyGuessFeedback(memo, i, input.value, gradeBlank(i), round.labels[i][4][0]);
+      status.textContent = `Blank ${i + 1} · ${message}`;
     });
   });
   form.addEventListener('submit',event=>{event.preventDefault();score();});
   form.addEventListener('reset',event=>{
     event.preventDefault();
+    anatomyMisses.delete(memo);
     boxes.forEach((_,i)=>update(i,''));
     status.textContent='Answers cleared.';
   });

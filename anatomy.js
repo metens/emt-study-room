@@ -50,7 +50,7 @@ function anatomyPractice(){
       <button type="button" aria-label="Previous blank" onclick="pickAnatomyBlank(anatomyActive-1)">‹</button>
       <label><span id="anatomy-active-label">Blank ${anatomyActive+1}</span>
         <input id="anatomy-active-answer" autocomplete="off" autocapitalize="none" spellcheck="false"
-          value="${esc(anatomyAnswers[anatomyActive]||'')}" oninput="editAnatomy(anatomyActive,this.value)">
+          value="${esc(anatomyAnswers[anatomyActive]||'')}" oninput="editAnatomy(anatomyActive,this.value)" onkeydown="handleAnatomyKey(event,anatomyActive)">
       </label>
       <button type="button" aria-label="Next blank" onclick="pickAnatomyBlank(anatomyActive+1)">›</button>
     </div>
@@ -62,7 +62,7 @@ function anatomyPractice(){
         return `<div class="anatomy-blank" style="${anatomyBoxStyle([left,top-200,width,height])}">
           <span aria-hidden="true">${x.id+1}</span>
           <input id="anatomy-${x.id}" aria-label="Blank ${x.id+1}" autocomplete="off" autocapitalize="none"
-            spellcheck="false" value="${esc(anatomyAnswers[x.id]||'')}" oninput="editAnatomy(${x.id},this.value)">
+            spellcheck="false" value="${esc(anatomyAnswers[x.id]||'')}" oninput="editAnatomy(${x.id},this.value)" onkeydown="handleAnatomyKey(event,${x.id})">
           <button type="button" class="anatomy-phone-blank" aria-label="Select blank ${x.id+1}"
             aria-pressed="${x.id===anatomyActive}" onclick="pickAnatomyBlank(${x.id},true)">${x.id+1}<small>${esc(anatomyAnswers[x.id]||'')}</small></button>
         </div>`;
@@ -100,18 +100,27 @@ function editAnatomy(id,value){
   input.parentElement.classList.remove('anatomy-right','anatomy-wrong');
   document.getElementById('anatomy-status').textContent='Answers changed. Check again when ready.';
 }
+function gradeAnatomyBlank(id) {
+  const answer = anatomyAnswers[id] || '';
+  const ok = anatomyCorrect(ANATOMY_LABELS[id], answer);
+  const input = document.getElementById('anatomy-' + id);
+  input.parentElement.classList.toggle('anatomy-right', ok);
+  input.parentElement.classList.toggle('anatomy-wrong', !ok);
+  input.setAttribute('aria-invalid', String(!ok));
+  input.title = ok ? 'Correct' : answer ? 'Try again' : 'Unanswered';
+  return ok;
+}
+function handleAnatomyKey(event, id) {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  event.preventDefault();
+  const message = anatomyGuessFeedback(anatomyAnswers, id, event.target.value,
+    gradeAnatomyBlank(id), ANATOMY_LABELS[id].answer);
+  if (id === anatomyActive) pickAnatomyBlank(id);
+  document.getElementById('anatomy-status').textContent = `Blank ${id + 1} · ${message}`;
+}
 function checkAnatomy(){
-  const labels=ANATOMY_LABELS,answers=anatomyAnswers;
-  let correct=0;
-  for(const x of labels){
-    const ok=anatomyCorrect(x,answers[x.id]||'');
-    if(ok)correct++;
-    const input=document.getElementById('anatomy-'+x.id);
-    input.parentElement.classList.toggle('anatomy-right',ok);
-    input.parentElement.classList.toggle('anatomy-wrong',!ok);
-    input.setAttribute('aria-invalid',String(!ok));
-    input.title=ok?'Correct':answers[x.id]?'Try again':'Unanswered';
-  }
+  const labels = ANATOMY_LABELS;
+  const correct = labels.filter(label => gradeAnatomyBlank(label.id)).length;
   pickAnatomyBlank(anatomyActive);
   document.getElementById('anatomy-status').textContent=anatomyRevealed
     ?'Answers revealed. Study the diagram, then choose Try again.'

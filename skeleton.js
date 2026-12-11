@@ -517,7 +517,7 @@ function handleSkeletonKey(event, id) {
   if (event.key !== 'Enter' || event.isComposing) return;
   event.preventDefault();
   document.getElementById('skeleton-status').textContent =
-    `Blank ${id + 1}: ${gradeSkeletonBlank(id) ? 'Correct' : 'Try again'}.`;
+    `Blank ${id + 1} · ${anatomyGuessFeedback(skeletonRounds[skeletonSet], id, event.target.value, gradeSkeletonBlank(id), SKELETON_SETS[skeletonSet].labels[id].answer)}`;
 }
 function checkSkeleton(){
   const labels = SKELETON_SETS[skeletonSet].labels;

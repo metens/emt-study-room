@@ -163,6 +163,11 @@ function anatomyLabelDrill(index, root) {
       </div>
     </div>
     <p role="status" class="figure-drill-desktop-status">Type in a blank and press Enter to check it.</p>
+    <div class="anatomy-actions figure-drill-all">
+      <button type="button" class="primary" data-check-figure>Check answers</button>
+      <button type="button" data-reveal-figure>Reveal answers</button>
+      <button type="button" data-reset-figure>Try again</button>
+    </div>
     <form class="figure-drill-form">
       <label for="figure-drill-answer"></label>
       <input id="figure-drill-answer" placeholder="Type the label" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
@@ -177,6 +182,7 @@ function anatomyLabelDrill(index, root) {
   </section>`;
 
   const form = root.querySelector('form');
+  const messages = [];
   const input = form.querySelector('input');
   const feedback = form.querySelector('.figure-drill-status');
   const desktopStatus = root.querySelector('.figure-drill-desktop-status');
@@ -196,6 +202,7 @@ function anatomyLabelDrill(index, root) {
     markers.forEach((marker, i) => {
       marker.setAttribute('aria-pressed', String(i === current));
       marker.dataset.result = results[i] || '';
+      marker.title = results[i] === 'revealed' ? answers[i] : '';
       const inline = inlineInputs[i];
       const answer = answers[i] || '';
       if (inline.value !== answer) inline.value = answer;
@@ -205,8 +212,8 @@ function anatomyLabelDrill(index, root) {
     });
     input.dataset.result = result || '';
     input.setAttribute('aria-invalid', String(result === 'incorrect'));
-    feedback.textContent = result === 'correct' ? 'Correct' :
-      result === 'incorrect' ? 'Try again' : result === 'revealed' ? 'Answer revealed' : '';
+    feedback.textContent = messages[current] || (result === 'correct' ? 'Correct' :
+      result === 'incorrect' ? 'Try again' : result === 'revealed' ? 'Answer revealed' : '');
   }
 
   markers.forEach((marker, i) => {
@@ -217,6 +224,7 @@ function anatomyLabelDrill(index, root) {
   input.oninput = () => {
     round.answers[round.current] = input.value;
     round.results[round.current] = '';
+    messages[round.current] = '';
     showBlank();
   };
   function gradeBlank(index, status) {
@@ -229,9 +237,9 @@ function anatomyLabelDrill(index, root) {
     const correct = accepted.some(answer => normalize(answer) === value);
     round.results[index] = correct ? 'correct' : 'incorrect';
     showBlank();
-    status.textContent = status === desktopStatus
-      ? `Blank ${index + 1} of ${labels.length} · ${correct ? 'Correct' : 'Try again'}`
-      : feedback.textContent;
+    const message = anatomyGuessFeedback(round.answers, index, round.answers[index], correct, accepted[0]);
+    messages[index] = message;
+    status.textContent = status === desktopStatus ? `Blank ${index + 1} · ${message}` : message;
     return true;
   }
 
@@ -240,6 +248,7 @@ function anatomyLabelDrill(index, root) {
     field.oninput = () => {
       round.answers[i] = field.value;
       round.results[i] = '';
+      messages[i] = '';
       showBlank();
       desktopStatus.textContent = 'Press Enter to check this blank.';
     };
@@ -257,7 +266,64 @@ function anatomyLabelDrill(index, root) {
   form.querySelector('[data-reveal-figure-label]').onclick = () => {
     round.answers[round.current] = labels[round.current][4].split('|')[0];
     round.results[round.current] = 'revealed';
+    messages[round.current] = '';
     showBlank();
   };
+  root.querySelector('[data-check-figure]').onclick = () => {
+    let correct = 0;
+    labels.forEach((label, i) => {
+      const value = normalize(round.answers[i] || '');
+      const ok = label[4].split('|').some(answer => normalize(answer) === value);
+      round.results[i] = ok ? 'correct' : value ? 'incorrect' : '';
+      correct += Number(ok);
+      messages[i] = '';
+    });
+    showBlank();
+    desktopStatus.textContent = feedback.textContent = `${correct} of ${labels.length} correct.`;
+  };
+  root.querySelector('[data-reveal-figure]').onclick = () => {
+    labels.forEach((label, i) => {
+      round.answers[i] = label[4].split('|')[0];
+      round.results[i] = 'revealed';
+      messages[i] = '';
+    });
+    showBlank();
+    desktopStatus.textContent = feedback.textContent = 'All answers revealed.';
+  };
+  root.querySelector('[data-reset-figure]').onclick = () => {
+    anatomyMisses.delete(round.answers);
+    round.answers.length = 0;
+    round.results.length = 0;
+    messages.length = 0;
+    round.current = 0;
+    showBlank();
+    desktopStatus.textContent = 'Type in a blank and press Enter to check it.';
+  };
   showBlank();
+}
+
+const anatomyMisses = new WeakMap();
+
+function anatomyGuessFeedback(answers, index, guess, correct, answer, firstHint) {
+  if (!guess.trim()) return 'Enter a label first.';
+  let misses = anatomyMisses.get(answers);
+  if (!misses) anatomyMisses.set(answers, misses = []);
+  if (correct) {
+    misses[index] = 0;
+    return 'Correct.';
+  }
+  const attempt = misses[index] = (misses[index] || 0) + 1;
+  const words = answer.match(/[\p{L}\p{N}]+/gu) || [];
+  if (attempt === 1) return 'Try again.';
+  if (attempt === 2) return firstHint
+    ? `Hint: ${firstHint}`
+    : `Hint: starts with “${answer[0]}” · ${words.length} ${words.length === 1 ? 'word' : 'words'}.`;
+  if (attempt === 3) {
+    const pattern = words.map(word => {
+      const visible = Math.max(1, Math.min(word.length - 1, Math.ceil(word.length / 2)));
+      return word.slice(0, visible) + '•'.repeat(Math.max(0, word.length - visible));
+    }).join(' ');
+    return `Closer hint: ${pattern}`;
+  }
+  return `Answer: ${answer}`;
 }

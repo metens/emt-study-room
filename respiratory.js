@@ -147,10 +147,11 @@ function respiratoryFeedback() {
 function respiratoryKey(event, index) {
   if (event.key !== 'Enter' || event.isComposing) return;
   event.preventDefault();
-  respiratoryGrade(index);
+  const [answer, , hint] = RESPIRATORY_PANELS[respiratoryPanel].targets[index];
+  const round = respiratoryRounds[respiratoryPanel];
+  const message = anatomyGuessFeedback(round.answers, index, event.target.value, respiratoryGrade(index), answer, hint);
   respiratoryFeedback();
-  const {title} = document.getElementById('resp-blank-'+index);
-  document.getElementById('resp-status').textContent = `Blank ${index+1} · ${title}.`;
+  document.getElementById('resp-status').textContent = `Blank ${index + 1} · ${message}`;
 }
 
 function respiratoryCheck() {

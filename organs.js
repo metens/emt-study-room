@@ -107,9 +107,9 @@ function markOrganBlank(label){
 function handleOrganKey(event,id){
   if(event.key!=='Enter'||event.isComposing)return;
   event.preventDefault();
-  markOrganBlank(ORGAN_SETS[organSet].labels[id]);
-  document.getElementById('organ-status').textContent=
-    `Blank ${id+1} · ${document.getElementById('organ-'+id).title}.`;
+  const label = ORGAN_SETS[organSet].labels[id];
+  const message = anatomyGuessFeedback(organRounds[organSet], id, event.target.value, markOrganBlank(label), label.answer);
+  document.getElementById('organ-status').textContent = `Blank ${id + 1} · ${message}`;
 }
 function checkOrgan(){
   const labels=ORGAN_SETS[organSet].labels;
