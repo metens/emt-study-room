@@ -65,3 +65,9 @@
   .systems-quiz-form :is(h2, input, p) { grid-column: 1 / -1; }
   .systems-quiz-form h2 { margin-bottom: 0; }
 }
+
+.body-system-notes summary { cursor: pointer; font-weight: 750; padding-block: 6px; }
+.body-system-notes ul { margin: 4px 0; padding-inline-start: 20px; }
+.body-system-notes li + li { margin-top: 6px; }
+.summary-review-picker label { margin: 0; }
+.summary-review-picker select { max-width: 100%; font-size: 16px; padding: 5px 8px; }

@@ -409,20 +409,35 @@ function cardiacEmergencyStudy() {
   renderChapterSummary(CARDIAC_SUMMARY);
 }
 
-const FILL_IN_SUMMARIES = [PRIMARY_SUMMARY, REASSESSMENT_SUMMARY, CARDIAC_SUMMARY, VITALS_SUMMARY];
+const GENERAL_SUMMARIES = [PRIMARY_SUMMARY, REASSESSMENT_SUMMARY, CARDIAC_SUMMARY, VITALS_SUMMARY];
+const FILL_IN_SUMMARIES = [...GENERAL_SUMMARIES, ...BODY_SYSTEM_SUMMARIES];
 let activeFillInSummary = 0;
 
-function fillInSummaryStudy(index = activeFillInSummary, focusTab = false) {
+function selectBodySystemSummary(index) {
+  activeFillInSummary = GENERAL_SUMMARIES.length + index;
+}
+
+function fillInSummaryStudy(index = activeFillInSummary, focusPicker = false) {
   const summary = FILL_IN_SUMMARIES[index];
   if (!summary) return;
   activeFillInSummary = index;
+
+  function options(summaries, start) {
+    return summaries.map((item, i) => `<option value="${start + i}" ${start + i === index ? 'selected' : ''}>${esc(item.title)}</option>`).join('');
+  }
+
   app.innerHTML = `<section class="anatomy-compact summary-review">
-    <div class="anatomy-actions summary-review-picker" role="group" aria-label="Fill-in-the-blank summaries">
-      ${FILL_IN_SUMMARIES.map((item, i) => `<button type="button" id="summary-choice-${i}" class="${i===index?'primary':''}"
-        aria-pressed="${i===index}" onclick="fillInSummaryStudy(${i}, true)">${esc(item.title)}</button>`).join('')}
+    <div class="anatomy-actions summary-review-picker">
+      <label for="summary-choice">Choose a summary</label>
+      <select id="summary-choice">
+        <optgroup label="EMT review">${options(GENERAL_SUMMARIES, 0)}</optgroup>
+        <optgroup label="Anatomy &amp; Physiology">${options(BODY_SYSTEM_SUMMARIES, GENERAL_SUMMARIES.length)}</optgroup>
+      </select>
     </div>
     <section id="${summary.id}" class="summary-review-panel"></section>
   </section>`;
+  const picker = document.getElementById('summary-choice');
+  picker.onchange = () => fillInSummaryStudy(Number(picker.value), true);
   renderChapterSummary(summary);
-  if (focusTab) document.getElementById('summary-choice-'+index).focus({preventScroll:true});
+  if (focusPicker) picker.focus({preventScroll: true});
 }

@@ -24,6 +24,7 @@ function anatomyStudyOverview() {
           <li><a href="#skeleton">Skeletal system</a></li>
           <li><a href="#organs">Heart &amp; airway anatomy</a></li>
           <li><a href="#respiratory">Respiratory diagrams</a></li>
+          <li><a href="#summaries" onclick="selectBodySystemSummary(0)">Body Systems fill-in-the-blank practice</a></li>
         </ul>
       </section>
       <section class="contentcard">
@@ -52,6 +53,10 @@ function bodySystemsStudy() {
     const [id, name, structures, functions, route, practice] = BODY_SYSTEMS[picker.selectedIndex];
     card.innerHTML = `<img src="/resources/body-systems/${id}.webp" alt="${name} anatomy illustration">
       <div><h2>${name}</h2><dl><dt>Structures</dt><dd>${structures}</dd><dt>Functions</dt><dd>${functions}</dd></dl>
+      <details class="body-system-notes"><summary>Study details</summary><ul>
+        ${BODY_SYSTEM_DETAILS[id].map(([before, answer, after]) => `<li>${esc(before)}<strong>${esc(answer)}</strong>${esc(after)}</li>`).join('')}
+      </ul></details>
+      <p><a href="#summaries" onclick="selectBodySystemSummary(${picker.selectedIndex})">Practice ${name.toLowerCase()} blanks →</a></p>
       ${route ? `<a href="#${route}">${practice} →</a>` : ''}</div>`;
     position.textContent = `${picker.selectedIndex + 1} of ${BODY_SYSTEMS.length}`;
   }
