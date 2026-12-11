@@ -154,11 +154,15 @@ function anatomyLabelDrill(index, root) {
     <h1>${esc(title)}</h1>
     <div class="figure-drill-stage">
       <div class="figure-drill-canvas" style="--figure-ratio:${width / height}">
-        <img src="${path}" alt="${esc(title)} with numbered blanks">
-        ${labels.map(([left, top, right, bottom], i) => `<button type="button" data-figure-blank="${i}"
-          aria-label="Blank ${i + 1}" style="left:${left / width * 100}%;top:${(top - cropTop) / height * 100}%;width:${(right - left) / width * 100}%;height:${(bottom - top) / height * 100}%">${i + 1}</button>`).join('')}
+        <img src="${path}" alt="${esc(title)} with answer blanks">
+        ${labels.map(([left, top, right, bottom], i) => `<div class="figure-drill-blank"
+          style="left:${left / width * 100}%;top:${(top - cropTop) / height * 100}%;width:${(right - left) / width * 100}%;height:${(bottom - top) / height * 100}%">
+          <button type="button" data-figure-blank="${i}" aria-label="Blank ${i + 1}">${i + 1}</button>
+          <input class="figure-drill-inline" aria-label="Blank ${i + 1}" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>`).join('')}
       </div>
     </div>
+    <p role="status" class="figure-drill-desktop-status">Type in a blank and press Enter to check it.</p>
     <form class="figure-drill-form">
       <label for="figure-drill-answer"></label>
       <input id="figure-drill-answer" placeholder="Type the label" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
@@ -175,6 +179,8 @@ function anatomyLabelDrill(index, root) {
   const form = root.querySelector('form');
   const input = form.querySelector('input');
   const feedback = form.querySelector('.figure-drill-status');
+  const desktopStatus = root.querySelector('.figure-drill-desktop-status');
+  const inlineInputs = [...root.querySelectorAll('.figure-drill-inline')];
   const markers = [...root.querySelectorAll('[data-figure-blank]')];
   const previous = form.querySelector('[data-blank-step="-1"]');
   const next = form.querySelector('[data-blank-step="1"]');
@@ -190,6 +196,12 @@ function anatomyLabelDrill(index, root) {
     markers.forEach((marker, i) => {
       marker.setAttribute('aria-pressed', String(i === current));
       marker.dataset.result = results[i] || '';
+      const inline = inlineInputs[i];
+      const answer = answers[i] || '';
+      if (inline.value !== answer) inline.value = answer;
+      inline.dataset.result = results[i] || '';
+      inline.setAttribute('aria-invalid', String(results[i] === 'incorrect'));
+      inline.title = answer;
     });
     input.dataset.result = result || '';
     input.setAttribute('aria-invalid', String(result === 'incorrect'));
@@ -207,17 +219,40 @@ function anatomyLabelDrill(index, root) {
     round.results[round.current] = '';
     showBlank();
   };
+  function gradeBlank(index, status) {
+    const value = normalize(round.answers[index] || '');
+    if (!value) {
+      status.textContent = 'Enter a label first.';
+      return false;
+    }
+    const accepted = labels[index][4].split('|');
+    const correct = accepted.some(answer => normalize(answer) === value);
+    round.results[index] = correct ? 'correct' : 'incorrect';
+    showBlank();
+    status.textContent = status === desktopStatus
+      ? `Blank ${index + 1} of ${labels.length} · ${correct ? 'Correct' : 'Try again'}`
+      : feedback.textContent;
+    return true;
+  }
+
+  inlineInputs.forEach((field, i) => {
+    field.onfocus = () => { round.current = i; };
+    field.oninput = () => {
+      round.answers[i] = field.value;
+      round.results[i] = '';
+      showBlank();
+      desktopStatus.textContent = 'Press Enter to check this blank.';
+    };
+    field.onkeydown = event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      gradeBlank(i, desktopStatus);
+    };
+  });
+
   form.onsubmit = event => {
     event.preventDefault();
-    const value = normalize(input.value);
-    if (!value) {
-      feedback.textContent = 'Enter a label first.';
-      return;
-    }
-    const accepted = labels[round.current][4].split('|');
-    round.results[round.current] = accepted.some(answer => normalize(answer) === value) ? 'correct' : 'incorrect';
-    showBlank();
-    input.blur();
+    if (gradeBlank(round.current, feedback)) input.blur();
   };
   form.querySelector('[data-reveal-figure-label]').onclick = () => {
     round.answers[round.current] = labels[round.current][4].split('|')[0];

@@ -206,3 +206,23 @@ body:has(.figure-drill) :is(main, #app, .anatomy-study, .anatomy-study-round) { 
 .anatomy-study:has(.figure-drill) .anatomy-study-picker { grid-column: 1; grid-row: 1; flex-direction: row; gap: 6px; }
 .anatomy-study:has(.figure-drill) .anatomy-study-picker select { font-size: 16px; min-width: 0; width: min(300px, 66%); }
 .anatomy-study .figure-drill { grid-column: 1; grid-row: 2; }
+
+.figure-drill-blank { position: absolute; }
+.figure-drill-blank button { inset: 0; width: 100%; height: 100%; }
+.figure-drill-inline, .figure-drill-desktop-status { display: none; }
+@media (min-width: 1000px) {
+  .figure-drill { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .figure-drill-stage { grid-row: 3; }
+  .figure-drill-desktop-status { display: block; grid-row: 2; margin: 0; line-height: 1.25; }
+  .figure-drill-form, .figure-drill-blank button { display: none; }
+  .figure-drill-inline {
+    display: block; width: 100%; height: 100%; min-width: 0; min-height: 0;
+    padding: 0 2px; margin: 0; border: 1px solid #a5b7d2; border-radius: 2px;
+    background: #e8eef9; color: #172842; text-align: center;
+    font-size: clamp(8px, 1.7cqh, 15px); line-height: 1;
+  }
+  .figure-drill-blank:focus-within { z-index: 2; }
+  .figure-drill-inline:focus { outline: 2px solid #234a8b; outline-offset: -1px; }
+  .figure-drill-inline[data-result="correct"] { background: #d9efdd; }
+  .figure-drill-inline[data-result="incorrect"] { background: #f9d8dc; }
+}
