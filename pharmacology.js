@@ -441,22 +441,45 @@ function restartMedicationQuiz() {
   picker.onchange();
 }
 
+// Fit the current question or explanation again when Safari changes the available height.
+function fitMedicationQuiz(listing) {
+  listing.style.removeProperty('--quiz-size');
+  if (!listing.querySelector('.med-quiz-heading') || !matchMedia('(max-width: 650px), (max-height: 500px) and (max-width: 950px)').matches) return;
+  for (let size = 18; size >= 12; size--) {
+    listing.style.setProperty('--quiz-size', size + 'px');
+    if (listing.scrollHeight <= listing.clientHeight + 1) break;
+  }
+}
+
+const medicationQuizResize = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    if (target.isConnected) fitMedicationQuiz(target);
+    else medicationQuizResize.unobserve(target);
+  }
+});
+
 function showMedicationQuestion(round, question, answered) {
   const listing = document.querySelector('#listing');
+  const correctAnswer = question.options[question.correct];
+  const explanation = question.body.startsWith(correctAnswer)
+    ? question.body.slice(correctAnswer.length).trim()
+    : question.body;
   listing.innerHTML = `<div class="med-quiz-heading">
     <h2 tabindex="-1">${document.querySelector('#pharm-game-picker').value === 'pharm-dose-quiz' ? 'Dose Quiz' : 'Medication Quiz'}</h2>
     <span class="tag">${round.i + 1} / ${round.questions.length}</span>
   </div>
   ${answered ? `<div class="med-quiz-feedback ${round.answers[round.i] === question.correct ? 'med-right' : 'med-wrong'}" role="status">
     <h3>${round.answers[round.i] === question.correct ? 'Correct' : 'Correct answer'}</h3>
-    <p><strong>${esc(question.options[question.correct])}</strong></p>
-    <p>${esc(question.body)}</p>
+    <p><strong>${esc(correctAnswer)}</strong></p>
+    ${explanation.split('\n\n').map(part => `<p>${esc(part)}</p>`).join('')}
   </div>
   <button type="button" class="primary" data-quiz-next onclick="nextQuestion()">${round.i + 1 === round.questions.length ? 'Finish' : 'Next question'}</button>` :
   `<div class="med-quiz-question"><p>${esc(question.title)}</p>
     <div class="med-quiz-options">${question.choices.map(choice =>
       `<button type="button" onclick="answer(${choice.index})">${esc(choice.text)}</button>`).join('')}</div>
   </div>`}`;
+  medicationQuizResize.observe(listing);
+  fitMedicationQuiz(listing);
   listing.querySelector(answered ? '[data-quiz-next]' : 'h2').focus({preventScroll: true});
 }
 
