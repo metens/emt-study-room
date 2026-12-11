@@ -899,7 +899,7 @@ function anatomyVectorPractice(round,root=app){
         <button type="reset" form="anatomy-vector-form">Try again</button>
       </div>
     </div>
-    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Type in the boxes.</p>
+    <p id="anatomy-status" role="status" aria-live="polite">${round.labels.length} blanks · Press Enter to check the current blank.</p>
     <form id="anatomy-vector-form">
       <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio:${round.width/round.height};aspect-ratio:${round.width}/${round.height}">
         <img src="${diagram}" width="${round.width}" height="${round.height}" alt="${esc(round.title)} with answer blanks">
@@ -923,19 +923,26 @@ function anatomyVectorPractice(round,root=app){
     input.removeAttribute('aria-invalid');
     input.removeAttribute('title');
   };
+  const gradeBlank = i => {
+    const box = boxes[i];
+    const hit = round.labels[i][4].some(answer => normalize(answer) === normalize(memo[i]));
+    box.classList.toggle('anatomy-right', hit);
+    box.classList.toggle('anatomy-wrong', !hit);
+    box.querySelector('input').setAttribute('aria-invalid', String(!hit));
+    return hit;
+  };
   const score=()=>{
-    let correct=0;
-    boxes.forEach((box,i)=>{
-      const hit=round.labels[i][4].some(answer=>normalize(answer)===normalize(memo[i]));
-      correct+=Number(hit);
-      box.classList.toggle('anatomy-right',hit);
-      box.classList.toggle('anatomy-wrong',!hit);
-      box.querySelector('input').setAttribute('aria-invalid',String(!hit));
-    });
+    const correct = boxes.filter((_, i) => gradeBlank(i)).length;
     status.textContent=correct+' of '+boxes.length+' correct.';
   };
   boxes.forEach((box,i)=>{
-    box.querySelector('input').addEventListener('input',event=>update(i,event.target.value));
+    const input = box.querySelector('input');
+    input.addEventListener('input', event => update(i, event.target.value));
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      status.textContent = `Blank ${i + 1}: ${gradeBlank(i) ? 'Correct' : 'Try again'}.`;
+    });
   });
   form.addEventListener('submit',event=>{event.preventDefault();score();});
   form.addEventListener('reset',event=>{

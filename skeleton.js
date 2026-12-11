@@ -479,13 +479,13 @@ function skeletonPractice(){
         <button onclick="resetSkeleton()">Try again</button>
       </div>
     </div>
-    <p id="skeleton-status" role="status" aria-live="polite">${set.labels.length} blanks · Type in the boxes.</p>
+    <p id="skeleton-status" role="status" aria-live="polite">${set.labels.length} blanks · Press Enter to check the current blank.</p>
     <div class="anatomy-fit"><div class="anatomy-vector-canvas" style="--diagram-ratio: ${709/set.height}; aspect-ratio: 709 / ${set.height}">
       <img src="${set.practice}" width="709" height="${set.height}" alt="Anterior skeleton with bone callouts">
       ${set.labels.map(x=>{
         const [left,top,width,height]=x.box;
         return `<label class="anatomy-blank skeleton-blank" style="left:${left/709*100}%;top:${top/set.height*100}%;width:${width/709*100}%;height:${height/set.height*100}%">
-          <input id="skeleton-${x.id}" aria-label="Skeleton blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(answers[x.id]||'')}" oninput="editSkeleton(${x.id},this.value)">
+          <input id="skeleton-${x.id}" aria-label="Skeleton blank ${x.id+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(answers[x.id]||'')}" oninput="editSkeleton(${x.id},this.value)" onkeydown="handleSkeletonKey(event,${x.id})">
         </label>`;
       }).join('')}
     </div></div>
@@ -500,20 +500,28 @@ function editSkeleton(id,value){
   input.removeAttribute('aria-invalid');
   input.removeAttribute('title');
   input.parentElement.classList.remove('anatomy-right','anatomy-wrong');
-  document.getElementById('skeleton-status').textContent='Answers changed. Check again when ready.';
+  document.getElementById('skeleton-status').textContent='Answer changed. Press Enter to check it.';
+}
+function gradeSkeletonBlank(id) {
+  const label = SKELETON_SETS[skeletonSet].labels[id];
+  const answer = skeletonRounds[skeletonSet][id] || '';
+  const ok = skeletonCorrect(label, answer);
+  const input = document.getElementById('skeleton-' + id);
+  input.parentElement.classList.toggle('anatomy-right', ok);
+  input.parentElement.classList.toggle('anatomy-wrong', !ok);
+  input.setAttribute('aria-invalid', String(!ok));
+  input.title = ok ? 'Correct' : answer ? 'Try again' : 'Unanswered';
+  return ok;
+}
+function handleSkeletonKey(event, id) {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  event.preventDefault();
+  document.getElementById('skeleton-status').textContent =
+    `Blank ${id + 1}: ${gradeSkeletonBlank(id) ? 'Correct' : 'Try again'}.`;
 }
 function checkSkeleton(){
-  const labels=SKELETON_SETS[skeletonSet].labels,answers=skeletonRounds[skeletonSet];
-  let correct=0;
-  for(const x of labels){
-    const ok=skeletonCorrect(x,answers[x.id]||'');
-    if(ok)correct++;
-    const input=document.getElementById('skeleton-'+x.id);
-    input.parentElement.classList.toggle('anatomy-right',ok);
-    input.parentElement.classList.toggle('anatomy-wrong',!ok);
-    input.setAttribute('aria-invalid',String(!ok));
-    input.title=ok?'Correct':answers[x.id]?'Try again':'Unanswered';
-  }
+  const labels = SKELETON_SETS[skeletonSet].labels;
+  const correct = labels.filter(label => gradeSkeletonBlank(label.id)).length;
   document.getElementById('skeleton-status').textContent=skeletonRevealed
     ?'Answers revealed. Study the diagram, then choose Try again.'
     :`${correct} of ${labels.length} correct. Review the marked boxes on the diagram.`;

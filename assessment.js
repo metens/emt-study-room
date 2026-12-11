@@ -174,12 +174,12 @@ function renderChapterSummary(summary, focusId) {
   const panel = document.getElementById(id);
   const compact = Boolean(panel.closest('.summary-review'));
   if (!summaryRounds.has(id)) {
-    summaryRounds.set(id, {order: shuffle(words.map((_, i) => i)), placed: {}, selected: null, checked: false});
+    summaryRounds.set(id, {order: shuffle(words.map((_, i) => i)), placed: {}, selected: null, checked: new Set()});
   }
   const round = summaryRounds.get(id);
   const {order, placed, selected, checked} = round;
   const assigned = Object.values(placed);
-  const score = words.filter((_, i) => placed[i] === i).length;
+  const score = words.filter((_, i) => checked.has(i) && placed[i] === i).length;
 
   const pages = compact && compactSummaryViewport.matches ? lines : null;
   const page = round.page || 0;
@@ -191,7 +191,7 @@ function renderChapterSummary(summary, focusId) {
 
   panel.innerHTML = `
     ${compact ? `<header class="anatomy-toolbar"><h1>${title}</h1>${actions}</header>` : `<h2>${title}</h2>`}
-    <p class="summary-desktop-instructions">Drag each phrase into its blank, or select a phrase and then a blank. Select a filled blank to return its phrase to the bank.</p>
+    <p class="summary-desktop-instructions">Drag each phrase into its blank, or select a phrase and then a blank. Select a filled blank to return its phrase to the bank. Press Enter on a blank to check it.</p>
     <p class="summary-mobile-instructions">Tap a blank to choose a phrase. Choose the blank option to clear it.</p>
     <div class="summary-placement-layout">${pages?'':`<section class="assessment-bank" aria-label="Summary answer bank">
       <h3>Answer bank</h3>
@@ -203,7 +203,7 @@ function renderChapterSummary(summary, focusId) {
     <div class="summary-answer-text"${compact?' tabindex="-1"':' style="margin:1rem 0"'}>${visibleLines.map(parts => `<p${compact?'':' style="line-height:2"'}>${parts.map(part => {
       if (typeof part === 'string') return esc(part);
       const phrase = words[placed[part]];
-      const result = checked && phrase ? (placed[part] === part ? 'correct' : 'incorrect') : '';
+      const result = checked.has(part) && phrase ? (placed[part] === part ? 'correct' : 'incorrect') : '';
       const state = result ? ` data-result="${result}"` : '';
       const choices = order.filter(word => !assigned.includes(word) || word === placed[part]);
       return `<select class="summary-mobile-blank" data-mobile-blank="${part}"${state}
@@ -220,14 +220,15 @@ function renderChapterSummary(summary, focusId) {
       <button type="button" data-review-page="${page+1}" ${page===pages.length-1?'disabled':''}>Next</button>
     </div>` : ''}
     ${compact?'':actions}
-    <p class="assessment-status" role="status">${assigned.length}/${words.length} placed${checked ? ' · ' + score + '/' + words.length + ' correct' : ''}${selected !== null ? ' · Selected: ' + esc(words[selected]) : ''}</p>`;
+    <p class="assessment-status" role="status">${assigned.length}/${words.length} placed${checked.size ? ' · ' + score + '/' + checked.size + ' checked correct' : ''}${selected !== null ? ' · Selected: ' + esc(words[selected]) : ''}</p>`;
 
-  const place = (blank, word, control = "data-blank") => {
+  const place = (blank, word, control = "data-blank", grade = false) => {
     if (word === null) delete placed[blank];
     else if (Number.isInteger(word) && words[word] && !assigned.includes(word)) placed[blank] = word;
     else return;
     round.selected = null;
-    round.checked = false;
+    checked.delete(blank);
+    if (grade) checked.add(blank);
     renderChapterSummary(summary, `[${control}="${blank}"]`);
   };
   for (const button of panel.querySelectorAll('[data-review-page]')) {
@@ -237,6 +238,23 @@ function renderChapterSummary(summary, focusId) {
       renderChapterSummary(summary, '.summary-answer-text');
     };
   }
+  const checkBlank = (event, blank, control, pending = null) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    if (pending === null && placed[blank] === undefined && control === 'data-mobile-blank') return;
+    event.preventDefault();
+    if (pending !== null) {
+      place(blank, pending, control, true);
+      return;
+    }
+    if (placed[blank] === undefined) {
+      panel.querySelector('.assessment-status').textContent = `Choose an answer for blank ${blank + 1} first.`;
+      return;
+    }
+    checked.add(blank);
+    round.selected = null;
+    renderChapterSummary(summary, `[${control}="${blank}"]`);
+  };
+
   const dragType = 'application/x-emt-' + id;
   for (const button of panel.querySelectorAll('[data-word]')) {
     const word = Number(button.dataset.word);
@@ -252,6 +270,7 @@ function renderChapterSummary(summary, focusId) {
   for (const button of panel.querySelectorAll('[data-blank]')) {
     const blank = Number(button.dataset.blank);
     button.onclick = () => place(blank, selected);
+    button.onkeydown = event => checkBlank(event, blank, "data-blank", selected);
     button.ondragover = event => event.preventDefault();
     button.ondrop = event => {
       event.preventDefault();
@@ -260,11 +279,12 @@ function renderChapterSummary(summary, focusId) {
     };
   }
   for (const select of panel.querySelectorAll('[data-mobile-blank]')) {
+    select.onkeydown = event => checkBlank(event, Number(select.dataset.mobileBlank), 'data-mobile-blank');
     select.onchange = () => place(Number(select.dataset.mobileBlank),
       select.value === '' ? null : Number(select.value), 'data-mobile-blank');
   }
   panel.querySelector('[data-check]').onclick = () => {
-    round.checked = true;
+    words.forEach((_, i) => checked.add(i));
     round.selected = null;
     renderChapterSummary(summary, '[data-check]');
   };
