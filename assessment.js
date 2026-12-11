@@ -426,7 +426,7 @@ function fillInSummaryStudy(index = activeFillInSummary, focusPicker = false) {
     return summaries.map((item, i) => `<option value="${start + i}" ${start + i === index ? 'selected' : ''}>${esc(item.title)}</option>`).join('');
   }
 
-  app.innerHTML = `<section class="anatomy-compact summary-review">
+  app.innerHTML = `<section class="anatomy-compact summary-review${index >= GENERAL_SUMMARIES.length ? ' breath-study body-system-summary' : ''}">
     <div class="anatomy-actions summary-review-picker">
       <label for="summary-choice">Choose a summary</label>
       <select id="summary-choice">

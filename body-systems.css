@@ -71,3 +71,81 @@
 .body-system-notes li + li { margin-top: 6px; }
 .summary-review-picker label { margin: 0; }
 .summary-review-picker select { max-width: 100%; font-size: 16px; padding: 5px 8px; }
+
+.body-note-pager { display: none; }
+.body-note-pager p, .body-lesson-links p { margin: 4px 0; }
+@media (max-width: 700px), (max-height: 530px) {
+  body:has(:is(.body-systems-lessons, .body-system-summary)) { height: 100dvh; }
+  body:has(:is(.body-systems-lessons, .body-system-summary)) .site-topbar { flex: none; }
+  body:has(:is(.body-systems-lessons, .body-system-summary)) :is(main, #app),
+  .body-systems-lessons :is(.body-systems-panel, .body-system-card),
+  :is(.body-systems-lessons, .body-system-summary) { min-height: 0; }
+
+  .body-systems-lessons .body-systems-panel {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 7px;
+  }
+  .body-systems-lessons .body-systems-panel > label { width: 100%; }
+  .body-systems-lessons #body-system-picker { flex: 1; min-width: 0; }
+  .body-systems-lessons .body-system-card { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 7px; }
+  .body-lesson-figure { position: relative; align-self: stretch; min-width: 0; }
+  .body-systems-lessons .body-lesson-figure img { position: absolute; inset: 0; height: 100%; }
+  .body-lesson-links p, .body-note-pager p { line-height: 1.3; }
+  .body-system-notes ul { display: none; }
+  .body-system-notes[open] .body-note-pager { display: block; }
+  .body-system-card:has(.body-system-notes[open]) :is(.body-lesson-overview, .body-lesson-links) { display: none; }
+  .body-note-pager .body-system-actions { gap: 5px; justify-content: start; }
+  .body-note-pager .body-system-actions button { padding-inline: 5px; }
+
+  .body-system-summary { padding-block: 4px; gap: 4px; }
+  .body-system-summary .summary-review-panel { min-height: 0; gap: 4px; }
+  .body-system-summary .anatomy-toolbar { height: auto; min-height: 0; border: 0; }
+  .body-system-summary .summary-answer-text { width: 100%; padding: 7px; }
+  .body-system-summary .summary-answer-text p { line-height: 1.4; }
+  .body-system-summary .summary-review-picker { flex-wrap: nowrap; }
+  .body-system-summary .summary-review-picker select { min-width: 0; }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .body-systems-lessons .body-systems-panel { padding: 4px 7px; gap: 3px; }
+  .body-systems-lessons .body-system-card h2 { margin-bottom: 2px; }
+  .body-systems-lessons .body-system-card dd { margin-block: 0 3px; }
+  .body-systems-lessons .body-system-card dl { margin-bottom: 0; }
+  .body-note-pager .body-system-actions button,
+  .body-systems-lessons .body-system-actions button { min-height: 30px; }
+  .body-system-summary .summary-mobile-instructions { margin: 0; }
+}
+
+@media (max-width: 350px), (max-height: 360px) and (orientation: landscape) {
+  .body-systems-lessons .body-system-card { grid-template-columns: minmax(0, 27fr) minmax(0, 73fr); }
+  .body-systems-lessons .body-system-card { font-size: 13px; line-height: 1.25; }
+  .body-systems-lessons .body-system-card h2 { margin-bottom: 3px; }
+  .body-systems-lessons .body-lesson-overview { margin-bottom: 3px; }
+  .body-systems-lessons .body-lesson-overview dd { margin: 1px 0 4px; }
+  .body-lesson-links { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+  .body-lesson-links p { margin: 0; }
+  .body-systems-lessons .body-lesson-overview :is(dt, dd) { display: inline; }
+  .body-systems-lessons .body-lesson-overview dt:not(:first-child)::before { content: ""; display: block; }
+  .body-systems-lessons .body-lesson-overview dt { margin-right: 5px; }
+}
+
+@media (max-height: 360px) and (orientation: landscape) {
+  .body-systems-lessons .body-system-card { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .body-systems-lessons .body-system-notes summary { padding-block: 3px; }
+  .body-system-summary .summary-mobile-instructions { display: none; }
+}
+
+@media (max-width: 700px), (max-height: 530px) {
+  .body-systems-lessons .body-systems-panel > label span { display: none; }
+  .body-systems-lessons .body-system-card h2 { line-height: 1.15; }
+  .body-systems-lessons .body-system-card dl { margin-bottom: 3px; }
+  .body-systems-lessons .body-system-card dd { margin-bottom: 4px; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .body-systems-lessons .body-systems-panel { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
+  .body-systems-lessons .body-system-card { grid-column: 1 / -1; grid-row: 2; }
+  .body-systems-lessons .body-systems-panel > .body-system-actions { grid-column: 2; grid-row: 1; }
+  .body-systems-lessons .breath-heading { padding-block: 0; }
+  .body-systems-lessons .body-system-notes[open] .body-note-pager { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+  .body-note-pager p { margin: 0; }
+}

@@ -36,10 +36,10 @@ function anatomyStudyOverview() {
 }
 
 function bodySystemsStudy() {
-  app.innerHTML = `<section class="breath-study body-systems-study">
+  app.innerHTML = `<section class="breath-study body-systems-study body-systems-lessons">
     <header class="breath-heading"><h1>Body Systems</h1><a href="#human-systems-quiz">Take the quiz →</a><a href="#anatomy-study">Anatomy &amp; Physiology</a></header>
     <section class="contentcard body-systems-panel">
-      <label for="body-system-picker">Choose a system <select id="body-system-picker">${BODY_SYSTEMS.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
+      <label for="body-system-picker"><span>Choose a system</span> <select id="body-system-picker" aria-label="Choose a system">${BODY_SYSTEMS.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
       <article class="body-system-card" aria-live="polite"></article>
       <div class="body-system-actions"><button type="button" id="body-system-prev">← Previous</button><span></span><button type="button" id="body-system-next">Next →</button></div>
     </section>
@@ -51,13 +51,35 @@ function bodySystemsStudy() {
 
   function showSystem() {
     const [id, name, structures, functions, route, practice] = BODY_SYSTEMS[picker.selectedIndex];
-    card.innerHTML = `<img src="/resources/body-systems/${id}.webp" alt="${name} anatomy illustration">
-      <div><h2>${name}</h2><dl><dt>Structures</dt><dd>${structures}</dd><dt>Functions</dt><dd>${functions}</dd></dl>
+    card.innerHTML = `<div class="body-lesson-figure"><img src="/resources/body-systems/${id}.webp" alt="${name} anatomy illustration"></div>
+      <div><h2>${name}</h2><dl class="body-lesson-overview"><dt>Structures</dt><dd>${structures}</dd><dt>Functions</dt><dd>${functions}</dd></dl>
       <details class="body-system-notes"><summary>Study details</summary><ul>
         ${BODY_SYSTEM_DETAILS[id].map(([before, answer, after]) => `<li>${esc(before)}<strong>${esc(answer)}</strong>${esc(after)}</li>`).join('')}
-      </ul></details>
-      <p><a href="#summaries" onclick="selectBodySystemSummary(${picker.selectedIndex})">Practice ${name.toLowerCase()} blanks →</a></p>
-      ${route ? `<a href="#${route}">${practice} →</a>` : ''}</div>`;
+      </ul><div class="body-note-pager">
+        <p aria-live="polite"></p>
+        <div class="body-system-actions"><button type="button" data-note-step="-1">← Prev</button><span></span><button type="button" data-note-step="1">Next →</button></div>
+      </div></details>
+      <div class="body-lesson-links"><p><a href="#summaries" onclick="selectBodySystemSummary(${picker.selectedIndex})">Fill-in-the-blank practice →</a></p>
+      ${route ? `<a href="#${route}">${practice} →</a>` : ''}</div></div>`;
+    const notes = BODY_SYSTEM_DETAILS[id];
+    const pager = card.querySelector('.body-note-pager');
+    let noteIndex = 0;
+
+    function showNote() {
+      const [before, answer, after] = notes[noteIndex];
+      pager.querySelector('p').innerHTML = `${esc(before)}<strong>${esc(answer)}</strong>${esc(after)}`;
+      pager.querySelector('span').textContent = `${noteIndex + 1}/${notes.length}`;
+      pager.querySelector('[data-note-step="-1"]').disabled = noteIndex === 0;
+      pager.querySelector('[data-note-step="1"]').disabled = noteIndex === notes.length - 1;
+    }
+
+    pager.querySelectorAll('[data-note-step]').forEach(button => {
+      button.onclick = () => {
+        noteIndex += Number(button.dataset.noteStep);
+        showNote();
+      };
+    });
+    showNote();
     position.textContent = `${picker.selectedIndex + 1} of ${BODY_SYSTEMS.length}`;
   }
 
