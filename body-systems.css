@@ -226,3 +226,58 @@ body:has(.figure-drill) :is(main, #app, .anatomy-study, .anatomy-study-round) { 
   .figure-drill-inline[data-result="correct"] { background: #d9efdd; }
   .figure-drill-inline[data-result="incorrect"] { background: #f9d8dc; }
 }
+
+/* Keep the diagram stage as large as the available viewport allows. */
+body:has(.anatomy-study) { height: 100dvh; }
+body:has(.anatomy-study) .site-topbar { flex: none; }
+body:has(.anatomy-study) :is(main, #app, .anatomy-study) { min-height: 0; }
+body:has(.anatomy-study) main { max-width: none; padding-inline: clamp(6px, 1vw, 14px); }
+.anatomy-study { padding-block: 4px; gap: 4px; }
+.anatomy-study .anatomy-fit { min-height: 0; margin-top: 0; }
+.anatomy-study #anatomy-status {
+  position: relative; grid-row: 4; align-self: center;
+  font-size: 12px; line-height: 1.2;
+}
+.anatomy-study:not(:has(.figure-drill)) { grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+.anatomy-study .anatomy-fit { grid-row: 5; }
+.anatomy-study-picker { flex-direction: row; gap: 6px; }
+.anatomy-study-picker select { font-size: 16px; padding-block: 4px; }
+
+@media (min-width: 1000px) {
+  body:has(.anatomy-study) .site-topbar { min-height: 0; padding-block: 3px; gap: clamp(8px, 2vw, 28px); }
+  body:has(.anatomy-study) .site-topbar .brand { font-size: 15px; padding-left: 30px; }
+  body:has(.anatomy-study) .site-topbar .brand span:not(.mark) { display: none; }
+  body:has(.anatomy-study) .site-topbar .brand .mark { width: 24px; height: 24px; }
+  body:has(.anatomy-study) .study-nav-group summary { min-height: 30px; padding: 4px 8px; }
+  .anatomy-study:not(:has(.figure-drill)),
+  .anatomy-study:has(.figure-drill) {
+    grid-template-columns: minmax(0, 1fr) minmax(235px, 29%) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 9px;
+    row-gap: 2px;
+  }
+  .anatomy-study .anatomy-toolbar h1, .anatomy-study .figure-drill h1 { grid-column: 1; grid-row: 1; font-size: clamp(18px, 2vw, 27px); }
+  .anatomy-study #anatomy-status, .anatomy-study .figure-drill-desktop-status { grid-column: 1; grid-row: 2; font-size: 12px; margin: 0; }
+  .anatomy-study .anatomy-study-picker,
+  .anatomy-study:has(.figure-drill) .anatomy-study-picker { grid-column: 2; grid-row: 1 / 3; }
+  .anatomy-study .anatomy-actions { grid-column: 3; grid-row: 1 / 3; gap: 4px; }
+  .anatomy-study .anatomy-actions button { margin: 0; padding: 4px 7px; }
+  .anatomy-study .figure-drill { display: contents; }
+  .anatomy-study .anatomy-fit, .anatomy-study .figure-drill-stage { grid-column: 1 / -1; grid-row: 3; }
+}
+
+@media (max-width: 999px) {
+  .anatomy-study .anatomy-toolbar h1 { font-size: clamp(17px, 3vw, 23px); }
+  .anatomy-study .anatomy-actions { gap: 4px; }
+  .anatomy-study .anatomy-actions button { margin: 0; padding: 4px 7px; }
+}
+@media (max-width: 999px) and (orientation: landscape) {
+  .anatomy-study:not(:has(.figure-drill)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .anatomy-study:not(:has(.figure-drill)) .anatomy-study-picker { grid-column: 2; grid-row: 1; }
+  .anatomy-study .anatomy-actions { grid-column: 2; grid-row: 2; }
+  .anatomy-study #anatomy-status { grid-column: 1; grid-row: 2; }
+  .anatomy-study .anatomy-fit { grid-row: 3; }
+}

@@ -67,24 +67,24 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 .breath-study label select { width: auto; }
 
 @media (max-width: 700px), (max-height: 530px) {
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar {
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar {
     display: flex;
     flex-wrap: nowrap;
     min-height: 0;
     gap: 6px;
     padding: 3px 8px;
   }
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar .brand { font-size: 12px; padding-left: 29px; }
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar .brand span:not(.mark) { display: none; }
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar .brand .mark { width: 24px; height: 24px; }
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar nav {
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand { font-size: 12px; padding-left: 29px; }
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand span:not(.mark) { display: none; }
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand .mark { width: 24px; height: 24px; }
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar nav {
     flex: 1 1 auto;
     min-width: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
   }
-  body:has(:is(.breath-study, .figure-drill)) .study-nav-group summary { min-height: 23px; padding: 2px; font-size: 11px; gap: 2px; }
+  body:has(:is(.breath-study, .anatomy-study)) .study-nav-group summary { min-height: 23px; padding: 2px; font-size: 11px; gap: 2px; }
   body:has(.breath-study) main { padding-inline: 8px; }
   .breath-study { padding-block: 5px; gap: 5px; }
   .breath-heading { padding-block: 3px; }
@@ -124,7 +124,7 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 }
 
 @media (max-height: 530px) and (orientation: landscape) {
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .breath-listen iframe { max-height: 43dvh; }
   .breath-detail {
     grid-template-columns: minmax(0, 1fr) minmax(0, 33%);
@@ -148,8 +148,8 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 }
 
 @media (max-width: 350px) and (orientation: portrait) {
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar .brand { padding-left: 0; font-size: 0; }
-  body:has(:is(.breath-study, .figure-drill)) .site-topbar .brand .mark { position: static; font-size: 15px; }
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand { padding-left: 0; font-size: 0; }
+  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand .mark { position: static; font-size: 15px; }
   .breath-heading h1, .conditions-study .breath-heading h1 { font-size: 18px; }
   .breath-heading > a { font-size: 11px; }
   .breath-listen iframe, .breath-listen:has(#breath-clip) iframe { max-height: 19dvh; }

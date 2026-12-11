@@ -968,5 +968,5 @@ const anatomyVectorAnswers=new Map();
 
 const anatomyWideLayout=matchMedia('(min-width:840px)');
 anatomyWideLayout.addEventListener('change',()=>{
-  if(app.querySelector('.anatomy-study')&&ANATOMY_PDF_ROUNDS[anatomyPdfIndex].wide)anatomyPdfPractice();
+  if(app.querySelector('.anatomy-study')&&ANATOMY_PDF_ROUNDS[anatomyPdfIndex]?.wide)anatomyPdfPractice();
 });
