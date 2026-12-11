@@ -34,8 +34,17 @@
   .anatomy-nav-short { display: inline; }
 }
 
-.human-systems-quiz .body-systems-panel { grid-template-rows: auto 1fr; }
-.human-systems-quiz .body-system-card img { height: min(56dvh, 640px); }
+body:has(.human-systems-quiz) { height: 100dvh; }
+body:has(.human-systems-quiz) .site-topbar { flex: none; }
+body:has(.human-systems-quiz) :is(main, #app),
+.human-systems-quiz,
+.human-systems-quiz :is(.body-systems-panel, .body-system-card) { min-height: 0; }
+.human-systems-quiz .body-systems-panel { grid-template-rows: auto minmax(0, 1fr); }
+.human-systems-quiz .body-system-card {
+  grid-template: minmax(0, 1fr) / minmax(0, 57fr) minmax(0, 43fr);
+}
+.systems-quiz-figure { position: relative; align-self: stretch; min-width: 0; }
+.human-systems-quiz .systems-quiz-figure img { position: absolute; inset: 0; height: 100%; }
 .systems-quiz-progress { margin: 0; font-weight: 700; }
 .systems-quiz-form, .systems-quiz-feedback { display: grid; justify-items: start; gap: 6px; min-width: 0; }
 .systems-quiz-form input { width: 100%; min-width: 0; font-size: 16px; padding: 8px; }
@@ -45,18 +54,18 @@
 .systems-quiz-feedback.is-correct { background: #e0f2e6; }
 .systems-quiz-done { grid-row: 1 / -1; align-self: center; text-align: center; }
 @media (max-width: 700px), (max-height: 530px) {
-  body:has(.human-systems-quiz) { height: 100dvh; }
-  body:has(.human-systems-quiz) .site-topbar { flex: none; }
-  body:has(.human-systems-quiz) :is(main, #app),
-  .human-systems-quiz,
-  .human-systems-quiz .body-systems-panel,
-  .human-systems-quiz .body-system-card { min-height: 0; }
-
   .human-systems-quiz .body-systems-panel { grid-template-rows: auto minmax(0, 1fr); padding: 7px; gap: 5px; }
-  .human-systems-quiz .body-system-card { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 7px; }
+  .human-systems-quiz .body-system-card { grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); gap: 7px; }
   .human-systems-quiz .breath-heading h1 { line-height: 1.15; }
-  .systems-quiz-figure { position: relative; align-self: stretch; min-width: 0; }
-  .human-systems-quiz .systems-quiz-figure img { position: absolute; inset: 0; height: 100%; }
+
+}
+
+@media (max-width: 700px) and (min-height: 600px) and (orientation: portrait) {
+  .human-systems-quiz .body-system-card {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .systems-quiz-form { grid-template-columns: auto 1fr; }
+  .systems-quiz-form :is(h2, input, p) { grid-column: 1 / -1; }
 }
 
 @media (max-height: 340px) and (orientation: landscape) {
