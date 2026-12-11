@@ -868,11 +868,15 @@ function anatomyPdfPractice(index = anatomyPdfIndex) {
     const picker=shell.querySelector('#anatomy-pdf-picker');
     picker.addEventListener('change',()=>anatomyPdfPractice(Number(picker.value)));
   }
-  anatomyVectorPractice(ANATOMY_PDF_ROUNDS[index],shell.querySelector('.anatomy-study-round'));
+  const root = shell.querySelector('.anatomy-study-round');
+  if (index < ANATOMY_PDF_ROUNDS.length) anatomyVectorPractice(ANATOMY_PDF_ROUNDS[index], root);
+  else anatomyLabelDrill(index - ANATOMY_PDF_ROUNDS.length, root);
 }
 
 function anatomyVectorOptions(index){
-  return ANATOMY_PDF_ROUNDS.map((round,i)=>`<option value="${i}" ${i===index?'selected':''}>${esc(round.title)}</option>`).join('');
+  const options = (titles, start) => titles.map((title, i) => `<option value="${start + i}" ${start + i === index ? 'selected' : ''}>${esc(title)}</option>`).join('');
+  return `<optgroup label="Anatomy diagrams">${options(ANATOMY_PDF_ROUNDS.map(round => round.title), 0)}</optgroup>
+    <optgroup label="Body system label drills">${options(ANATOMY_LABEL_DRILLS.map(([title]) => title), ANATOMY_PDF_ROUNDS.length)}</optgroup>`;
 }
 
 function anatomyDirectionsPractice(){

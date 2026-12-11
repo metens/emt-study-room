@@ -20,7 +20,7 @@ function anatomyStudyOverview() {
       <section class="contentcard">
         <h2>Fill-in-the-blank diagrams</h2>
         <ul>
-          <li><a href="#anatomy-physiology">Body diagrams</a><p>Body positions, directional terms and landmarks, planes, regions, midline and laterality, and abdominal organs and quadrants.</p></li>
+          <li><a href="#anatomy-physiology">Body diagrams</a><p>Body positions, directional terms and landmarks, planes, regions, midline and laterality, and abdominal organs and quadrants. The diagram picker also has 18 body system label drills.</p></li>
           <li><a href="#skeleton">Skeletal system</a></li>
           <li><a href="#organs">Heart &amp; airway anatomy</a></li>
           <li><a href="#respiratory">Respiratory diagrams</a></li>
