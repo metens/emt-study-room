@@ -429,7 +429,7 @@ function fillInSummaryStudy(index = activeFillInSummary, focusPicker = false) {
   app.innerHTML = `<section class="anatomy-compact summary-review${index >= GENERAL_SUMMARIES.length ? ' breath-study body-system-summary' : ''}">
     <div class="anatomy-actions summary-review-picker">
       <label for="summary-choice">Choose a summary</label>
-      <select id="summary-choice">
+      <select id="summary-choice" aria-label="Choose a summary">
         <optgroup label="EMT review">${options(GENERAL_SUMMARIES, 0)}</optgroup>
         <optgroup label="Anatomy &amp; Physiology">${options(BODY_SYSTEM_SUMMARIES, GENERAL_SUMMARIES.length)}</optgroup>
       </select>
@@ -437,6 +437,7 @@ function fillInSummaryStudy(index = activeFillInSummary, focusPicker = false) {
     <section id="${summary.id}" class="summary-review-panel"></section>
   </section>`;
   const picker = document.getElementById('summary-choice');
+  attachBodySystemFigures(picker.closest('.summary-review'), summary);
   picker.onchange = () => fillInSummaryStudy(Number(picker.value), true);
   renderChapterSummary(summary);
   if (focusPicker) picker.focus({preventScroll: true});

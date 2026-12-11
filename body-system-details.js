@@ -96,3 +96,66 @@ const BODY_SYSTEM_SUMMARIES = BODY_SYSTEMS.map(([id, name]) => ({
   words: BODY_SYSTEM_DETAILS[id].map(([, answer]) => answer),
   lines: BODY_SYSTEM_DETAILS[id].map(([before, , after], index) => [before, index, after])
 }));
+
+// Images extracted from Anatomy and Physiology.pdf, in document order.
+const BODY_SYSTEM_FIGURES = {
+  musculoskeletal: [[0, 'The skeleton'], [1, 'Skull and face bones'], [2, 'Divisions of the spine'], [3, 'Spine divisions table'], [4, 'Three types of muscle']],
+  respiratory: [[5, 'The respiratory system'], [6, 'Child and adult respiratory anatomy']],
+  cardiovascular: [[7, 'Heart chambers and valves'], [8, 'Blood flow through the heart'], [9, 'Cardiac conduction'], [10, 'Coronary arteries'], [11, 'Arteries, capillaries, and veins'], [13, 'Major arteries'], [14, 'Major veins']],
+  blood: [[12, 'Components of blood']],
+  lymphatic: [[15, 'The lymphatic system']],
+  nervous: [[16, 'The nervous system']],
+  integumentary: [[17, 'Layers of the skin']],
+  endocrine: [[18, 'The endocrine system']],
+  urinary: [[19, 'The renal system']]
+};
+
+function attachBodySystemFigures(review, summary) {
+  const systemId = summary.id.replace(/^summary-body-/, '');
+  const figures = BODY_SYSTEM_FIGURES[systemId];
+  if (!figures?.length) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = `View figures (${figures.length})`;
+  review.querySelector('.summary-review-picker').append(button);
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'body-figure-dialog';
+  dialog.setAttribute('aria-label', `${summary.title} reference figures`);
+  dialog.innerHTML = `<div class="body-figure-content">
+    <div class="body-figure-bar"><strong aria-live="polite"></strong><button type="button" data-figure-close>Close</button></div>
+    <img alt="">
+    <div class="body-figure-bar">
+      <button type="button" data-figure-step="-1">Previous</button>
+      <span></span><a target="_blank" rel="noopener">Full size ↗</a>
+      <button type="button" data-figure-step="1">Next</button>
+    </div>
+  </div>`;
+  review.append(dialog);
+
+  let index = 0;
+  const image = dialog.querySelector('img');
+  const previous = dialog.querySelector('[data-figure-step="-1"]');
+  const next = dialog.querySelector('[data-figure-step="1"]');
+
+  function showFigure() {
+    const [number, title] = figures[index];
+    const path = `/resources/anatomy-figures/figure-${String(number).padStart(3, '0')}.webp`;
+    dialog.querySelector('strong').textContent = title;
+    dialog.querySelector('span').textContent = `${index + 1} of ${figures.length}`;
+    dialog.querySelector('a').href = path;
+    image.alt = title;
+    image.src = path;
+    previous.disabled = index === 0;
+    next.disabled = index === figures.length - 1;
+  }
+
+  button.onclick = () => {
+    showFigure();
+    dialog.showModal();
+  };
+  previous.onclick = () => { index--; showFigure(); };
+  next.onclick = () => { index++; showFigure(); };
+  dialog.querySelector('[data-figure-close]').onclick = () => dialog.close();
+}

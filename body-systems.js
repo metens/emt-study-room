@@ -49,7 +49,7 @@ function bodySystemsStudy() {
   const card = app.querySelector('.body-system-card');
   const position = app.querySelector('.body-system-actions span');
 
-  function showSystem() {
+  function showSystem(saved = {}) {
     const [id, name, structures, functions, route, practice] = BODY_SYSTEMS[picker.selectedIndex];
     card.innerHTML = `<div class="body-lesson-figure"><img src="/resources/body-systems/${id}.webp" alt="${name} anatomy illustration"></div>
       <div><h2>${name}</h2><dl class="body-lesson-overview"><dt>Structures</dt><dd>${structures}</dd><dt>Functions</dt><dd>${functions}</dd></dl>
@@ -63,7 +63,9 @@ function bodySystemsStudy() {
       ${route ? `<a href="#${route}">${practice} →</a>` : ''}</div></div>`;
     const notes = BODY_SYSTEM_DETAILS[id];
     const pager = card.querySelector('.body-note-pager');
-    let noteIndex = 0;
+    const details = card.querySelector('.body-system-notes');
+    details.open = saved.detailsOpen === true;
+    let noteIndex = Number.isInteger(saved.noteIndex) && notes[saved.noteIndex] ? saved.noteIndex : 0;
 
     function showNote() {
       const [before, answer, after] = notes[noteIndex];
@@ -79,6 +81,14 @@ function bodySystemsStudy() {
         showNote();
       };
     });
+    for (const link of card.querySelectorAll('.body-lesson-links a')) {
+      link.addEventListener('click', () => {
+        history.replaceState({
+          ...history.state,
+          bodySystemLesson: {id, detailsOpen: details.open, noteIndex}
+        }, '', `#body-systems/${id}`);
+      });
+    }
     showNote();
     position.textContent = `${picker.selectedIndex + 1} of ${BODY_SYSTEMS.length}`;
   }
@@ -88,8 +98,11 @@ function bodySystemsStudy() {
     showSystem();
   }
 
-  picker.addEventListener('change', showSystem);
+  picker.addEventListener('change', () => showSystem());
   app.querySelector('#body-system-prev').addEventListener('click', () => stepSystem(-1));
   app.querySelector('#body-system-next').addEventListener('click', () => stepSystem(1));
-  showSystem();
+  const linkedSystem = location.hash.slice('#body-systems/'.length);
+  const saved = history.state?.bodySystemLesson;
+  if (BODY_SYSTEMS.some(([id]) => id === linkedSystem)) picker.value = linkedSystem;
+  showSystem(saved?.id === linkedSystem ? saved : undefined);
 }
