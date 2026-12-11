@@ -161,7 +161,6 @@ function medicationBag(panel) {
 function medicationPictureCards(panel, studyItems) {
   const drugs = window.PHARMACOLOGY;
   let openCard = null;
-  let page = 0;
 
   function renderCards(focusId) {
     panel.innerHTML = `
@@ -174,7 +173,6 @@ function medicationPictureCards(panel, studyItems) {
     for (const drug of drugs) {
       panel.querySelector('#picture-' + drug.id).onclick = () => {
         openCard = openCard === drug.id ? null : drug.id;
-        page = 0;
         renderCards(drug.id);
       };
     }
@@ -186,31 +184,23 @@ function medicationPictureCards(panel, studyItems) {
       title.textContent = medicationName(drug);
       const fields = document.createElement('dl');
       const sections = profile.body.split('\n\n');
-      const pageSize = 2;
-      const pages = Math.ceil(sections.length / pageSize);
       const controls = document.createElement('div');
-      controls.className = 'actions med-card-pages';
-      controls.innerHTML = `<button type="button" data-page="-1" ${page === 0 ? 'disabled' : ''}>Previous</button>
-        <span>${page + 1} / ${pages}</span>
-        <button type="button" data-page="1" ${page + 1 === pages ? 'disabled' : ''}>Next</button>
-        <button type="button" data-close-card>All medications</button>`;
-      for (const section of sections.slice(page * pageSize, (page + 1) * pageSize)) {
+      controls.className = 'actions med-card-actions';
+      controls.innerHTML = '<button type="button" data-close-card>All medications</button>';
+      for (const section of sections) {
         const [label, ...lines] = section.split('\n');
+        if (label === 'MEMORY HOOK' || label === 'CHART CHECK') continue;
+        const field = document.createElement('div');
         const term = document.createElement('dt');
-        term.textContent = {'MEMORY HOOK': 'Study pearl', 'CHART CHECK': 'Chart check'}[label] || label;
         const description = document.createElement('dd');
-        description.textContent = lines.join(' ');
-        fields.append(term, description);
+        const value = lines.join(' ');
+        const chartHasNone = /^The chart lists none[.;]/.test(value);
+        term.textContent = chartHasNone ? `${label} (course chart)` : label;
+        description.textContent = chartHasNone ? 'None' : value;
+        field.append(term, description);
+        fields.append(field);
       }
       back.append(title, fields, controls);
-      for (const button of controls.querySelectorAll('[data-page]')) {
-        button.onclick = () => {
-          page += Number(button.dataset.page);
-          renderCards();
-          const action = panel.querySelector(`[data-page="${button.dataset.page}"]:not([disabled])`);
-          (action || panel.querySelector('[data-close-card]')).focus({preventScroll: true});
-        };
-      }
       controls.querySelector('[data-close-card]').onclick = () => {
         openCard = null;
         renderCards(drug.id);
