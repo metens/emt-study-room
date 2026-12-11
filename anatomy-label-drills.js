@@ -141,6 +141,39 @@ const ANATOMY_LABEL_DRILLS = [
 ];
 
 const anatomyLabelSessions = new Map();
+const anatomyLabelResize = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    if (target.isConnected) spaceAnatomyLabelFields(target);
+    else anatomyLabelResize.unobserve(target);
+  }
+});
+
+function spaceAnatomyLabelFields(canvas) {
+  const fields = [...canvas.querySelectorAll('.figure-drill-inline-box')];
+  fields.forEach(field => field.parentElement.style.removeProperty('--label-offset'));
+  if (!fields[0]?.offsetWidth) return;
+
+  const rows = fields.map(field => {
+    const rect = field.getBoundingClientRect();
+    return {field, rect, top: rect.top};
+  }).sort((a, b) => a.top - b.top);
+  const overlaps = (a, b) => a.rect.left < b.rect.right && a.rect.right > b.rect.left;
+  rows.forEach((row, index) => {
+    for (const before of rows.slice(0, index)) {
+      if (overlaps(row, before)) row.top = Math.max(row.top, before.top + before.rect.height + 1);
+    }
+  });
+  const bottom = Math.min(canvas.getBoundingClientRect().bottom, document.documentElement.clientHeight) - 1;
+  for (let index = rows.length - 1; index >= 0; index--) {
+    const row = rows[index];
+    row.top = Math.min(row.top, bottom - row.rect.height);
+    for (const after of rows.slice(index + 1)) {
+      if (overlaps(row, after)) row.top = Math.min(row.top, after.top - row.rect.height - 1);
+    }
+    row.field.parentElement.style.setProperty('--label-offset', `${row.top - row.rect.top}px`);
+  }
+}
+
 
 function anatomyLabelDrill(index, root) {
   const [title, width, fullHeight, cropTop, labels] = ANATOMY_LABEL_DRILLS[index];
@@ -158,7 +191,7 @@ function anatomyLabelDrill(index, root) {
         ${labels.map(([left, top, right, bottom], i) => `<div class="figure-drill-blank ${left + right < width ? 'opens-left' : ''}"
           style="left:${left / width * 100}%;top:${(top - cropTop) / height * 100}%;width:${(right - left) / width * 100}%;height:${(bottom - top) / height * 100}%">
           <button type="button" data-figure-blank="${i}" aria-label="Blank ${i + 1}">${i + 1}</button>
-          <div class="figure-drill-inline-box">
+          <div class="figure-drill-inline-box anatomy-label-field">
             <span aria-hidden="true"></span>
             <input class="figure-drill-inline" aria-label="Blank ${i + 1}" autocomplete="off" autocapitalize="none" spellcheck="false">
           </div>
@@ -191,6 +224,9 @@ function anatomyLabelDrill(index, root) {
   const desktopStatus = root.querySelector('.figure-drill-desktop-status');
   const inlineInputs = [...root.querySelectorAll('.figure-drill-inline')];
   const markers = [...root.querySelectorAll('[data-figure-blank]')];
+  const canvas = root.querySelector('.figure-drill-canvas');
+  anatomyLabelResize.disconnect();
+  anatomyLabelResize.observe(canvas);
   const previous = form.querySelector('[data-blank-step="-1"]');
   const next = form.querySelector('[data-blank-step="1"]');
   const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -214,6 +250,7 @@ function anatomyLabelDrill(index, root) {
       inline.setAttribute('aria-invalid', String(results[i] === 'incorrect'));
       inline.title = answer;
     });
+    spaceAnatomyLabelFields(canvas);
     input.dataset.result = result || '';
     input.setAttribute('aria-invalid', String(result === 'incorrect'));
     feedback.textContent = messages[current] || (result === 'correct' ? 'Correct' :

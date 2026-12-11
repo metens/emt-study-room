@@ -920,7 +920,10 @@ function anatomyVectorPractice(round,root=app){
         <img src="${diagram}" width="${round.width}" height="${round.height}" alt="${esc(round.title)} with answer blanks">
         ${(round.masks||[]).map(box=>`<span class="anatomy-mask" aria-hidden="true" style="${boxStyle(box)}"></span>`).join('')}
         ${round.labels.map((label,i)=>`<div class="anatomy-blank" data-vector-blank="${i}" style="${boxStyle(label)}">
-          <input aria-label="Blank ${i+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(memo[i]||'')}">
+          <div class="anatomy-label-field">
+            <span aria-hidden="true">${esc(memo[i]||'')}</span>
+            <input aria-label="Blank ${i+1}" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(memo[i]||'')}">
+          </div>
         </div>`).join('')}
       </div></div>
     </form>
@@ -934,6 +937,7 @@ function anatomyVectorPractice(round,root=app){
     memo[i]=value;
     const box=boxes[i],input=box.querySelector('input');
     if(input.value!==value)input.value=value;
+    input.previousElementSibling.textContent=value;
     box.classList.remove('anatomy-right','anatomy-wrong');
     input.removeAttribute('aria-invalid');
     input.removeAttribute('title');

@@ -335,14 +335,37 @@ body:has(.anatomy-expanded) main { padding-inline: 3px; }
 .systems-quiz-miss img { width: 52px; height: clamp(55px, 20dvh, 130px); object-fit: contain; }
 .systems-quiz-guess { margin: 4px 0 0; overflow-wrap: anywhere; }
 
-.figure-drill-inline-box { display: none; }
+.figure-drill-inline-box, .anatomy-label-field > span { display: none; }
+.anatomy-vector .anatomy-label-field { width: 100%; height: 100%; }
+
 @media (min-width: 1000px) {
-  .figure-drill-inline-box {
-    display: block; position: absolute; inset-block: 0; left: 0;
-    width: max-content; min-width: max(100%, 12ch); max-width: max(100%, 38vw);
-    font: inherit; font-size: clamp(8px, 1.7cqh, 15px);
+  .anatomy-label-field {
+    display: block; position: absolute; top: 50%; transform: translateY(-50%);
+    width: max-content; min-width: max(100%, 96px); max-width: max(100%, 38vw);
+    min-height: 26px; height: 100%; font: 14px system-ui, sans-serif;
   }
+  .anatomy-label-field > span { display: block; visibility: hidden; white-space: pre; padding-inline: 16px; }
+  .anatomy-label-field input { position: absolute; inset: 0; width: 100%; height: 100%; font: inherit; }
+
+  .figure-drill-blank { pointer-events: none; --label-offset: 0px; }
+  .figure-drill-blank::before {
+    content: ""; position: absolute; left: 0;
+    top: calc(50% + min(0px, var(--label-offset)));
+    height: max(var(--label-offset), calc(-1 * var(--label-offset)));
+    border-left: 1px solid #687991;
+  }
+  .figure-drill-blank.opens-left::before { left: auto; right: 0; }
+  .figure-drill-inline { pointer-events: auto; }
+  .figure-drill-inline-box { left: 0; top: calc(50% + var(--label-offset, 0px)); }
   .figure-drill-blank.opens-left .figure-drill-inline-box { left: auto; right: 0; }
-  .figure-drill-inline-box span { visibility: hidden; white-space: pre; padding-inline: 7px; }
-  .figure-drill-inline-box input { position: absolute; inset: 0; font: inherit; }
+
+  .anatomy-vector .anatomy-blank { border-color: transparent; background: transparent; }
+  .anatomy-vector .anatomy-blank:focus-within { outline: none; }
+  .anatomy-vector .anatomy-label-field {
+    left: 50%; transform: translate(-50%, -50%); width: max-content;
+    background: #e8eef9; border: 1px solid #a5b7d2; border-radius: 4px;
+  }
+  .anatomy-vector .anatomy-label-field input { padding-inline: 5px; font: inherit; }
+  .anatomy-vector .anatomy-right .anatomy-label-field { background: #d9efdd; }
+  .anatomy-vector .anatomy-wrong .anatomy-label-field { background: #f9d8dc; }
 }
