@@ -22,6 +22,7 @@ function humanSystemsQuiz() {
   let questions = [];
   let index = 0;
   let score = 0;
+  const missed = [];
   app.innerHTML = `<section class="breath-study body-systems-study human-systems-quiz">
     <header class="breath-heading"><h1>Human Systems Quiz</h1><a href="#body-systems">Review Body Systems</a></header>
     <section class="contentcard body-systems-panel"></section>
@@ -36,7 +37,38 @@ function humanSystemsQuiz() {
     }
     index = 0;
     score = 0;
+    missed.length = 0;
     showQuestion();
+  }
+
+  function showResults() {
+    panel.innerHTML = `<div class="systems-quiz-done">
+      <h2 tabindex="-1">You got ${score} of ${questions.length} correct</h2>
+      ${missed.length ? `<section class="systems-quiz-missed" aria-label="Missed questions">
+        ${missed.length > 1 ? `<label>Missed questions <select aria-label="Choose a missed question">
+          ${missed.map(({number}) => `<option>Question ${number}</option>`).join('')}
+        </select></label>` : ''}
+        <div class="systems-quiz-miss" aria-live="polite">
+          <img alt="">
+          <div><strong></strong><p class="systems-quiz-guess"></p></div>
+        </div>
+      </section>` : ''}
+      <button type="button" class="primary">Play again</button>
+    </div>`;
+    if (missed.length) {
+      const detail = panel.querySelector('.systems-quiz-miss');
+      const picker = panel.querySelector('select');
+      function showMiss(index) {
+        const {number, id, name, guess} = missed[index];
+        detail.querySelector('img').src = `/resources/body-systems/${id}.webp`;
+        detail.querySelector('strong').textContent = `Question ${number} · ${name}`;
+        detail.querySelector('.systems-quiz-guess').textContent = `You answered ${guess}.`;
+      }
+      showMiss(0);
+      if (picker) picker.onchange = () => showMiss(picker.selectedIndex);
+    }
+    panel.querySelector('h2').focus({preventScroll: true});
+    panel.querySelector('button').addEventListener('click', startRound);
   }
 
   function showQuestion() {
@@ -71,6 +103,7 @@ function humanSystemsQuiz() {
       }
       const correct = accepted.includes(normalizeSystemAnswer(input.value));
       if (correct) score++;
+      else missed.push({number: index + 1, id, name, guess: input.value.trim()});
       panel.querySelector('.systems-quiz-progress').textContent = `Question ${index + 1} of ${questions.length} · ${score} correct`;
       const result = document.createElement('div');
       result.className = `systems-quiz-feedback ${correct ? 'is-correct' : 'is-incorrect'}`;
@@ -81,9 +114,7 @@ function humanSystemsQuiz() {
       result.querySelector('button').addEventListener('click', () => {
         index++;
         if (index === questions.length) {
-          panel.innerHTML = `<div class="systems-quiz-done"><h2 tabindex="-1">You got ${score} of ${questions.length} correct</h2><button type="button" class="primary">Play again</button></div>`;
-          panel.querySelector('h2').focus({preventScroll: true});
-          panel.querySelector('button').addEventListener('click', startRound);
+          showResults();
         } else {
           showQuestion();
           panel.querySelector('h2').focus({preventScroll: true});

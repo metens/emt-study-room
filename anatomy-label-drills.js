@@ -155,10 +155,13 @@ function anatomyLabelDrill(index, root) {
     <div class="figure-drill-stage">
       <div class="figure-drill-canvas" style="--figure-ratio:${width / height}">
         <img src="${path}" alt="${esc(title)} with answer blanks">
-        ${labels.map(([left, top, right, bottom], i) => `<div class="figure-drill-blank"
+        ${labels.map(([left, top, right, bottom], i) => `<div class="figure-drill-blank ${left + right < width ? 'opens-left' : ''}"
           style="left:${left / width * 100}%;top:${(top - cropTop) / height * 100}%;width:${(right - left) / width * 100}%;height:${(bottom - top) / height * 100}%">
           <button type="button" data-figure-blank="${i}" aria-label="Blank ${i + 1}">${i + 1}</button>
-          <input class="figure-drill-inline" aria-label="Blank ${i + 1}" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="figure-drill-inline-box">
+            <span aria-hidden="true"></span>
+            <input class="figure-drill-inline" aria-label="Blank ${i + 1}" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </div>
         </div>`).join('')}
       </div>
     </div>
@@ -206,6 +209,7 @@ function anatomyLabelDrill(index, root) {
       const inline = inlineInputs[i];
       const answer = answers[i] || '';
       if (inline.value !== answer) inline.value = answer;
+      inline.previousElementSibling.textContent = answer;
       inline.dataset.result = results[i] || '';
       inline.setAttribute('aria-invalid', String(results[i] === 'incorrect'));
       inline.title = answer;

@@ -324,3 +324,25 @@ body:has(.anatomy-expanded) main { padding-inline: 3px; }
   .figure-drill:has(.figure-drill-all) { grid-template-columns: minmax(0, 1fr) minmax(224px, 34%); }
   .figure-drill-stage, .figure-drill-form { grid-row: 2; }
 }
+
+.systems-quiz-done { display: grid; justify-items: center; gap: 8px; }
+.systems-quiz-done :is(h2, button) { margin: 0; }
+.systems-quiz-missed { max-width: min(100%, 540px); }
+.systems-quiz-miss {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  gap: 12px; text-align: start; padding: 6px 10px; background: #f8e9e7; border-radius: 8px;
+}
+.systems-quiz-miss img { width: 52px; height: clamp(55px, 20dvh, 130px); object-fit: contain; }
+.systems-quiz-guess { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+.figure-drill-inline-box { display: none; }
+@media (min-width: 1000px) {
+  .figure-drill-inline-box {
+    display: block; position: absolute; inset-block: 0; left: 0;
+    width: max-content; min-width: max(100%, 12ch); max-width: max(100%, 38vw);
+    font: inherit; font-size: clamp(8px, 1.7cqh, 15px);
+  }
+  .figure-drill-blank.opens-left .figure-drill-inline-box { left: auto; right: 0; }
+  .figure-drill-inline-box span { visibility: hidden; white-space: pre; padding-inline: 7px; }
+  .figure-drill-inline-box input { position: absolute; inset: 0; font: inherit; }
+}
