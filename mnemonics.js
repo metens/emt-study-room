@@ -56,7 +56,7 @@ function historyPractice() {
   const ordered = s.order.map(id => activity.steps.find(step => step[0] === id));
   const selected = ordered.find(step => step[0] === s.selected);
   const detail = activity.steps.find(step => step[0] === s.detail);
-  app.innerHTML = `<section class="history-study${detail ? ' history-explaining' : ''}">
+  app.innerHTML = `<section class="history-study history-matching${detail ? ' history-explaining' : ''}">
     <div class="history-heading">
       <h1>${activity.name} practice</h1>
       ${historyPracticePicker()}

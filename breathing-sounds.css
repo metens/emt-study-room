@@ -67,24 +67,24 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 .breath-study label select { width: auto; }
 
 @media (max-width: 700px), (max-height: 530px) {
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar {
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar {
     display: flex;
     flex-wrap: nowrap;
     min-height: 0;
     gap: 6px;
     padding: 3px 8px;
   }
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand { font-size: 12px; padding-left: 29px; }
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand span:not(.mark) { display: none; }
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand .mark { width: 24px; height: 24px; }
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar nav {
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar .brand { font-size: 12px; padding-left: 29px; }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar .brand span:not(.mark) { display: none; }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar .brand .mark { width: 24px; height: 24px; }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar nav {
     flex: 1 1 auto;
     min-width: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
   }
-  body:has(:is(.breath-study, .anatomy-study)) .study-nav-group summary { min-height: 23px; padding: 2px; font-size: 11px; gap: 2px; }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .study-nav-group summary { min-height: 23px; padding: 2px; font-size: 11px; gap: 2px; }
   body:has(.breath-study) main { padding-inline: 8px; }
   .breath-study { padding-block: 5px; gap: 5px; }
   .breath-heading { padding-block: 3px; }
@@ -124,7 +124,7 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 }
 
 @media (max-height: 530px) and (orientation: landscape) {
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .breath-listen iframe { max-height: 43dvh; }
   .breath-detail {
     grid-template-columns: minmax(0, 1fr) minmax(0, 33%);
@@ -148,8 +148,8 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
 }
 
 @media (max-width: 350px) and (orientation: portrait) {
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand { padding-left: 0; font-size: 0; }
-  body:has(:is(.breath-study, .anatomy-study)) .site-topbar .brand .mark { position: static; font-size: 15px; }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar .brand { padding-left: 0; font-size: 0; }
+  body:has(:is(.breath-study, .anatomy-study, .history-matching, .dispatch-fit)) .site-topbar .brand .mark { position: static; font-size: 15px; }
   .breath-heading h1, .conditions-study .breath-heading h1 { font-size: 18px; }
   .breath-heading > a { font-size: 11px; }
   .breath-listen iframe, .breath-listen:has(#breath-clip) iframe { max-height: 19dvh; }
@@ -225,4 +225,35 @@ body:has(.breath-study) main > :is(header, footer) { display: none; }
   .breath-game-panel p { line-height: 1.2; }
   .breath-game-patient, .breath-game-answer { gap: 4px; }
   .breath-vitals > div { padding-block: 2px; }
+}
+
+@media (min-width: 701px) and (min-height: 566px) {
+  .breath-game { max-width: 1560px; }
+  .breath-game-panel.contentcard {
+    align-content: stretch;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(10px, 1.5vw, 23px);
+    padding: clamp(10px, 1.65dvh, 22px);
+    font-size: clamp(16px, 2.3dvh, 22px);
+  }
+  .breath-game-patient, .breath-game-answer {
+    align-content: center;
+    gap: clamp(8px, 1.55dvh, 18px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: clamp(12px, 2.2dvh, 26px);
+  }
+  .breath-game-patient { background: #f6f8fc; }
+  .breath-game-patient h2, .breath-game-answer h2 { font-size: clamp(20px, 3dvh, 32px); }
+  .breath-vitals { gap: clamp(3px, 0.7dvh, 8px); }
+  .breath-vitals > div { padding: clamp(6px, 1.6dvh, 16px) 2px; }
+  .breath-game-options { gap: clamp(5px, 1dvh, 12px); }
+  .breath-game-options button { min-height: clamp(52px, 13dvh, 126px); padding: 8px; }
+  .breath-game-result { gap: 8px; padding: clamp(10px, 1.8dvh, 23px); }
+}
+@media (max-width: 700px) and (min-height: 600px) and (orientation: portrait) {
+  .breath-game-panel.contentcard { grid-template-rows: auto 1fr; align-content: stretch; padding: 10px; }
+  .breath-game-patient { gap: clamp(7px, 1.2dvh, 12px); }
+  .breath-game-answer { align-content: center; }
+  .breath-game-options button { min-height: clamp(44px, 8dvh, 68px); }
 }
