@@ -853,21 +853,21 @@ const ANATOMY_PDF_ROUNDS = [
 ];
 let anatomyPdfIndex = 0;
 
-function anatomyPdfPractice(index = anatomyPdfIndex) {
-  anatomyPdfIndex = index;
+function anatomyPdfPractice(index = anatomyPdfIndex, collection = null) {
+  if (!collection) anatomyPdfIndex = index;
   let shell=app.querySelector('.anatomy-study');
-  if(!shell){
-    app.innerHTML=`<section class="anatomy-compact anatomy-study">
+  if(!shell || shell.dataset.collection !== (collection?.id || 'anatomy')){
+    app.innerHTML=`<section class="anatomy-compact anatomy-study" data-collection="${collection?.id || 'anatomy'}">
       <div class="anatomy-study-picker">
         <label for="anatomy-pdf-picker">Choose a diagram</label>
-        <select id="anatomy-pdf-picker">${anatomyVectorOptions(index)}</select>
+        <select id="anatomy-pdf-picker">${collection ? collection.options(index) : anatomyVectorOptions(index)}</select>
         <button type="button" class="anatomy-expand" aria-pressed="false">Expand</button>
       </div>
       <div class="anatomy-study-round"></div>
     </section>`;
     shell=app.querySelector('.anatomy-study');
     const picker=shell.querySelector('#anatomy-pdf-picker');
-    picker.addEventListener('change',()=>anatomyPdfPractice(Number(picker.value)));
+    picker.addEventListener('change',()=>anatomyPdfPractice(Number(picker.value), collection));
     const expand = shell.querySelector('.anatomy-expand');
     function setExpanded(expanded) {
       shell.classList.toggle('anatomy-expanded', expanded);
@@ -880,7 +880,8 @@ function anatomyPdfPractice(index = anatomyPdfIndex) {
     });
   }
   const root = shell.querySelector('.anatomy-study-round');
-  if (index < ANATOMY_PDF_ROUNDS.length) anatomyVectorPractice(ANATOMY_PDF_ROUNDS[index], root);
+  if (collection) collection.draw(index, root);
+  else if (index < ANATOMY_PDF_ROUNDS.length) anatomyVectorPractice(ANATOMY_PDF_ROUNDS[index], root);
   else anatomyLabelDrill(index - ANATOMY_PDF_ROUNDS.length, root);
 }
 
@@ -985,5 +986,5 @@ const anatomyVectorAnswers=new Map();
 
 const anatomyWideLayout=matchMedia('(min-width:840px)');
 anatomyWideLayout.addEventListener('change',()=>{
-  if(app.querySelector('.anatomy-study')&&ANATOMY_PDF_ROUNDS[anatomyPdfIndex]?.wide)anatomyPdfPractice();
+  if(app.querySelector('.anatomy-study[data-collection=anatomy]')&&ANATOMY_PDF_ROUNDS[anatomyPdfIndex]?.wide)anatomyPdfPractice();
 });

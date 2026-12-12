@@ -175,10 +175,10 @@ function spaceAnatomyLabelFields(canvas) {
 }
 
 
-function anatomyLabelDrill(index, root) {
-  const [title, width, fullHeight, cropTop, labels] = ANATOMY_LABEL_DRILLS[index];
+function anatomyLabelDrill(index, root, custom) {
+  const [title, width, fullHeight, cropTop, labels] = custom?.round || ANATOMY_LABEL_DRILLS[index];
   const height = fullHeight - cropTop;
-  const path = `/resources/anatomy-label-drills/${String(index + 1).padStart(2, '0')}.webp`;
+  const path = custom?.src || `/resources/anatomy-label-drills/${String(index + 1).padStart(2, '0')}.webp`;
   if (!anatomyLabelSessions.has(index)) {
     anatomyLabelSessions.set(index, {current: 0, answers: [], results: []});
   }
@@ -187,7 +187,7 @@ function anatomyLabelDrill(index, root) {
     <h1>${esc(title)}</h1>
     <div class="figure-drill-stage">
       <div class="figure-drill-canvas" style="--figure-ratio:${width / height}">
-        <img src="${path}" alt="${esc(title)} with answer blanks">
+        <img src="${path}" ${custom ? 'style="object-fit:cover;object-position:bottom"' : ''} alt="${esc(title)} with answer blanks">
         ${labels.map(([left, top, right, bottom], i) => `<div class="figure-drill-blank ${left + right < width ? 'opens-left' : ''}"
           style="left:${left / width * 100}%;top:${(top - cropTop) / height * 100}%;width:${(right - left) / width * 100}%;height:${(bottom - top) / height * 100}%">
           <button type="button" data-figure-blank="${i}" aria-label="Blank ${i + 1}">${i + 1}</button>
