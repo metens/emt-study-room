@@ -14,8 +14,19 @@ const BODY_SYSTEMS = [
 ];
 
 function anatomyStudyOverview() {
-  app.innerHTML = `<section class="anatomy-study-hub">
+  app.innerHTML = `<section class="anatomy-study-hub path-hub">
     <h1>Anatomy &amp; Physiology</h1>
+    <div class="chapter-tabs">
+      <button aria-pressed="true" onclick="chooseChapterTab(this)">Summary</button>
+      <button aria-pressed="false" onclick="chooseChapterTab(this)">Lessons &amp; practice</button>
+    </div>
+    <section class="chapter-summary">
+      <header><h2>Chapter 6 summary</h2><a href="#course-anatomy-deck">Review 25 slides →</a></header>
+      <p>Anatomy describes body structure. Physiology explains how those structures work together.</p>
+      <p><strong>Air and blood.</strong> The diaphragm draws air into the lungs. Oxygen crosses from alveoli into blood and binds to hemoglobin. The heart pumps oxygenated blood to tissues. Blood carries carbon dioxide back to the lungs.</p>
+      <p><strong>Support and protection.</strong> Bones protect organs and give muscles leverage. Skin limits fluid loss and helps control temperature. The lymphatic system returns excess tissue fluid to the blood and supports immunity.</p>
+      <p><strong>Control and balance.</strong> Nerves and hormones coordinate organ activity. The digestive system supplies nutrients, and the kidneys remove waste while regulating water and electrolytes.</p>
+    </section>
     <div class="anatomy-study-groups">
       <section class="contentcard">
         <h2>Fill-in-the-blank diagrams</h2>

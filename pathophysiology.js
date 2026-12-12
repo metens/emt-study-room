@@ -160,6 +160,17 @@ const link = (route,name)=>`<a href="#${route}">${name}</a>`;
 function hub(){
   app.innerHTML=`<section class="anatomy-study-hub path-hub">
     <h1>Principles of Pathophysiology</h1>
+    <div class="chapter-tabs">
+      <button aria-pressed="true" onclick="chooseChapterTab(this)">Summary</button>
+      <button aria-pressed="false" onclick="chooseChapterTab(this)">Lessons &amp; practice</button>
+    </div>
+    <section class="chapter-summary">
+      <header><h2>Chapter 7 summary</h2><a href="#course-pathophysiology-deck">Review 24 slides →</a></header>
+      <p>Pathophysiology explains how illness or injury disrupts normal body functions.</p>
+      <p><strong>Oxygen delivery.</strong> Cells need ventilation, gas exchange and blood flow to supply oxygen. Without enough oxygen, ATP production falls and cells struggle to regulate water and electrolytes.</p>
+      <p><strong>Shock.</strong> Poor tissue perfusion can result from volume loss (hypovolemic), widespread vessel dilation (distributive), pump failure (cardiogenic) or blocked flow (obstructive).</p>
+      <p><strong>Compensation.</strong> After blood loss, a faster pulse and narrower vessels can maintain blood pressure despite poor perfusion. If compensation fails, pressure drops and organs may suffer damage.</p>
+    </section>
     <div class="anatomy-study-groups">
       <section class="contentcard"><h2>Learning modules</h2><ul>
         <li>${link('patho-lessons','Illustrated lessons')}<p>Follow oxygen from the airway to the cell. Explore how the body responds when delivery falls short.</p></li>

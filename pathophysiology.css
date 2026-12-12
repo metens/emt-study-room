@@ -103,3 +103,44 @@ body:has(.path-study,.path-hub) main > :is(header,footer) { display:none }
   .path-copy li { font-size:13px }
   .path-copy input { min-height:28px; padding:1px 4px }
 }
+
+/* Both chapter overviews keep practice links alongside the reading. */
+.path-hub { width:100% }
+.path-hub h1 { margin:0 0 1.4dvh }
+.chapter-summary { background:white; border:1px solid var(--line); border-radius:14px; padding:clamp(12px,1.5vw,22px); margin-bottom:12px }
+.chapter-summary header { display:flex; align-items:center; justify-content:space-between; gap:4px }
+.chapter-summary h2 { font-size:clamp(17px,2vw,24px); margin:0 }
+.chapter-summary a { color:#284875; font-weight:700; text-decoration:underline; text-underline-offset:3px }
+.path-hub .chapter-summary p { color:var(--ink); margin:0.6em 0 0; font-size:clamp(15px,1.2vw,18px); line-height:1.38 }
+@media(max-height:800px), (max-width:950px) {
+  .path-hub .anatomy-study-groups p { display:none }
+  .path-hub .contentcard { padding:12px }
+  .path-hub .anatomy-study-groups li + li { margin-top:4px }
+}
+@media(max-width:760px) {
+  .path-hub { padding-block:6px }
+  .path-hub .chapter-summary { padding:10px; margin-bottom:6px }
+  .chapter-summary a { font-size:13px }
+  .path-hub .chapter-summary p { font-size:14px; line-height:1.25; margin-top:5px }
+  .path-hub .contentcard { padding:7px 10px }
+  .path-hub .contentcard h2 { margin-bottom:4px; font-size:16px }
+  .path-hub .anatomy-study-groups li { font-size:14px; line-height:1.22 }
+  .slide-deck-view:is([data-deck="course-anatomy-deck"],[data-deck="course-pathophysiology-deck"]) .anatomy-toolbar h1 { font-size:17px }
+}
+.chapter-tabs { display:none }
+@media(max-width:760px), (max-height:680px) {
+  .chapter-tabs { display:flex; gap:5px; margin-bottom:6px }
+  .chapter-tabs button { flex:1; margin:0; padding:4px; font-size:14px; min-height:34px; white-space:nowrap }
+  .chapter-tabs button[aria-pressed=true] { background:#284875; color:white }
+  .path-hub.practice-open .chapter-summary, .path-hub:not(.practice-open) .anatomy-study-groups { display:none }
+}
+@media(max-width:760px) and (max-height:610px) {
+  .path-hub .chapter-summary p { font-size:13px; line-height:1.18 }
+  .path-hub .chapter-summary { margin:0; padding:6px }
+  .path-hub h1 { margin:0 0 4px }
+}
+@media(max-width:360px) and (max-height:520px) {
+  .path-hub .chapter-summary p { font-size:12px; margin-top:3px }
+  .path-hub .chapter-summary h2 { font-size:15px }
+  .path-hub .chapter-summary a { font-size:12px }
+}
