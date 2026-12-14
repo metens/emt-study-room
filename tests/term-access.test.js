@@ -47,3 +47,19 @@ test('missing or invalid settings fail closed',async () => {
  try {assert.equal((await get('/resources/chapters/anatomy.pdf')).status,503);}
  finally {process.env.EMT_CLASS_ACCESS = cfg;}
 });
+
+test('real same-origin navigation can omit Origin without opening cross-site submissions', async () => {
+ const r = await get('/');
+ assert.equal(r.headers.get('referrer-policy'),'same-origin');
+ for (const [originHeader, site, expected] of [
+   ['null','same-origin',303], [null,'same-origin',303],
+   ['null','cross-site',400], ['https://elsewhere.test','same-origin',400],
+   [null,null,400], [origin,'cross-site',400]
+ ]) {
+   const headers = {};
+   if (originHeader) headers.origin = originHeader;
+   if (site) headers['sec-fetch-site'] = site;
+   const request = new Request(origin+'/class-access',{method:'POST',headers,body:new URLSearchParams({code:w})});
+   assert.equal((await gate(request,winter)).status, expected);
+ }
+});
