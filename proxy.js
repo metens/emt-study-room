@@ -36,7 +36,7 @@ function entry(term, target, status = 200, error = '', head = false) {
   const h = headers();
   h.set('Content-Type', 'text/html; charset=utf-8');
   h.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
-  h.set('Referrer-Policy','no-referrer');
+  h.set('Referrer-Policy','same-origin');
   return new Response(head ? null : `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMT Study Room | Term access</title><style>
 :root{color-scheme:dark;font:100% system-ui,sans-serif;background:#0b1424;color:#f5f8ff}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:16px}main{width:min(100%,440px)}header{display:flex;align-items:center;gap:10px;font-weight:750;margin-bottom:16px}.mark{color:#ff7380;font-size:1.65rem;line-height:1}.badge{margin-left:auto;color:#aabbd2;font-size:.875rem}section{padding:clamp(18px,5vw,30px);border:1px solid #30415b;background:#131f33;border-radius:22px}h1{font-size:clamp(1.55rem,6vw,2.1rem);line-height:1.1;margin:8px 0 10px}p{margin:8px 0 14px;line-height:1.45;color:#d4e0f4}.term{font-size:.875rem;color:#a9caff;font-weight:750}label{display:block;font-size:.93rem;margin:14px 0 6px;font-weight:650}input,button{font:inherit;border-radius:12px;min-height:46px;width:100%}input{padding:8px 12px;background:#0b1424;color:white;border:1px solid #768caa}button{cursor:pointer;background:#a9caff;color:#102443;border:0;font-weight:750;margin-top:10px;padding:8px 12px}input:focus-visible,button:focus-visible{outline:3px solid #f7d274;outline-offset:3px}.alt,fieldset button{background:#1d2c45;color:#f5f8ff;border:1px solid #465a78}.status:empty{display:none}.status{font-size:.93rem;margin:9px 0 0}.bad{color:#ffabb0}.good{color:#a9eccc}footer{margin-top:12px;color:#aabbd2;font-size:.875rem;text-align:center}fieldset{border:none;margin:0;padding:0}legend{font-weight:700}fieldset button{margin-top:8px}kbd{font:inherit;color:white;font-weight:750} [hidden]{display:none!important}
 </style><main><header><span class="mark" aria-hidden="true">✚</span> EMT Study Room</header><section>${term ? `<div class="term">PCC EMT · ${escape(term.label)}</div><h1>Enter your term code</h1><p>Use the code shared with your EMT class. No account needed.</p><form action="${ENTRY}" method="post"><input type="hidden" name="return" value="${escape(target)}"><label for="code">Term access code</label><input id="code" name="code" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"${error ? ' aria-invalid="true" aria-describedby="problem"' : ''}>${error ? `<p class="status bad" id="problem" role="alert">${escape(error)}</p>` : ''}<button>Open Study Room</button></form><script>if(location.hash){const input=document.querySelector('[name=return]');input.value=input.value.split('#')[0]+location.hash;}</script>` : '<div class="term">PCC EMT</div><h1>This term’s access has ended</h1><p>Use the new code when it’s shared with your class.</p>'}</section></main></html>`, { status, headers: h });
@@ -49,7 +49,11 @@ export async function gate(request, now = Date.now()) {
     (request.headers.get('accept') || '').includes('text/html');
   if (!term) return nav ? entry(null, '/', 403, '', request.method === 'HEAD') : text('Class access has ended.', 403);
   if (submit) {
-    if (request.headers.get('origin') !== url.origin ||
+    const origin = request.headers.get('origin');
+    const fetchSite = request.headers.get('sec-fetch-site');
+    const sameOrigin = origin === url.origin ||
+      ((!origin || origin === 'null') && fetchSite === 'same-origin');
+    if (!sameOrigin || (fetchSite && fetchSite !== 'same-origin') ||
         !/^application\/x-www-form-urlencoded(?:;|$)/i.test(request.headers.get('content-type') || '') ||
         Number(request.headers.get('content-length') || 0) > 4096) return text('Invalid request.', 400);
     let params;
