@@ -1,0 +1,11 @@
+{
+  "name": "emt-study-room",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "4.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/term-access.test.js"
+  }
+}
