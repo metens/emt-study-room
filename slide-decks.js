@@ -13,6 +13,10 @@ function coursePdfDeck(title, folder, pageTitles) {
 }
 
 const SLIDE_DECKS = {
+  'course-airway-pathophysiology-deck': {
+    ...coursePdfDeck('Airway Pathophysiology', 'airway-pathophysiology', ["Obstruction and airway sounds","Gurgling and assessing patency","Airflow and airway inspection","Changes in patency and positioning","Moving and positioning the patient","Opening the airway","Head positioning in infants and children","Head tilt–chin lift","Jaw thrust","Suction and airway adjuncts","Foreign-body obstruction","Infant obstruction and airway adjuncts","Oropharyngeal airways","OPA selection and placement","OPA insertion illustrations","Nasopharyngeal airways","NPA sizing and insertion","Airway adjunct insertion","Airway adjunct illustrations","Airway adjunct technique","Airway management illustrations","Suctioning and equipment","Portable suction units","Suction unit illustrations","Tubing and suction tips","Suctioning techniques","Suctioning illustrations","Brief suction passes","Suction on withdrawal","Safety and facial injuries","Solid obstructions and dental appliances"]),
+    study: 'airway-pathophysiology', original: '/resources/chapters/airway-pathophysiology.pdf', originalLabel: 'Open PDF'
+  },
   'course-anatomy-deck': {
     ...coursePdfDeck('Anatomy & Physiology', 'anatomy', [
       'Body systems and the skeleton', 'Functions of bone', 'Skull and spinal column', 'Spine and joints',
