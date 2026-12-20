@@ -77,7 +77,161 @@ document.addEventListener('keydown',event=>{
   if(group){group.open=false;group.querySelector('summary').focus();}
 });
 function render(){renderStudyNav();document.body.classList.toggle('ecg-page',view==='ecg');document.querySelector('#breadcrumb').textContent='Study room / '+sections.find(x=>x[0]===view)[2];if(SLIDE_DECKS[view]){slideDeckView(view);return}if(view==='home'){home();return}if(view==='cardiac-emergencies'){cardiacEmergencyStudy();return}if(view==='secondary-assessment'){secondaryAssessmentStudy();return}if(view==='communication-cards'){communicationFlashcards();return}if(view==='pharm-picture-cards'){app.innerHTML=heading('Medication Picture Cards','Choose a medication to see its course chart details.')+'<section class="contentcard pharm-games" id="pharm-picture-panel"></section>';medicationPictureCards(app.querySelector('#pharm-picture-panel'),items);return}if(view==='communication-documentation'){communicationStudy();return}if(view==='reassessment'){reassessmentStudy();return}if(view==='respiratory-emergencies'){respiratoryEmergencyStudy();return}if(view==='airway-slides'){airwayDeckStudy();return}if(view==='medical'){medicalStudy();return}if(view==='pharm'){pharmacology();return}if(view==='mental-status'){mentalStatusPractice();return}if(view==='mental-review'){mentalStatusReview();return}if(view==='vitals'){vitalsPractice();return}if(view==='vital-signs-review'){fillInSummaryStudy(FILL_IN_SUMMARIES.indexOf(VITALS_SUMMARY));return}if(view==='useful-files'){usefulFiles();return}if(view==='summaries'){fillInSummaryStudy();return}if(view==='primary-assessment-review'){fillInSummaryStudy(FILL_IN_SUMMARIES.indexOf(PRIMARY_SUMMARY));return}if(view==='ichart'){ichartPractice();return}if(view==='hear'){hearPractice();return}if(view==='scenarios'){dispatchPractice();return}if(view==='respiratory'){respiratoryPractice();return}if(view==='organs'){organPractice();return}if(view==='skeleton'){skeletonPractice();return}if(view==='airway-pathophysiology'||view==='airway-pathophysiology-practice'){airwayPathophysiologyStudy(view.endsWith('-practice'));return}if(view.startsWith('patho')){pathoStudy(view);return}if(view==='anatomy-study'){anatomyStudyOverview();return}if(view==='human-systems-quiz'){humanSystemsQuiz();return}if(view==='body-systems'){bodySystemsStudy();return}if(view==='anatomy-physiology'){anatomyPdfPractice();return}if(view==='assessment'){assessmentPractice();return}if(view==='mnemonics'){openHistoryPractice();return}if(view==='ecg'){ecgPractice();return}if(view==='breathing-practice'){breathingPractice();return}if(view==='breathing-conditions'){breathingConditionsStudy();return}if(view==='breathing-sounds'){breathingSoundsStudy();return}if(view==='shock'){shockStudy();return}if(view==='progress'){progress();return}const titles={diagrams:['See how it fits together.','Simple visual maps to connect the concepts.'],cards:['Give your memory a workout.','Think of your answer, then flip the card to check.'],quiz:['Practice with purpose.','Answer a question, read the explanation, and learn from the result.'],exam:['Put it all together.','A timed practice session with feedback after you finish.']};const type={diagrams:'diagram',cards:'card',quiz:'question',exam:'question'}[view];app.innerHTML=heading(...titles[view])+controls(type)+'<div id="listing"></div>';updateList()}
-function home(){app.innerHTML=heading('Make your next study session count.','One calm place to learn, practice, and put it all together.')+`<section class="course-feature"><span class="tag">NEW · DISPATCH SCENARIO TRAINER</span><h2>Dispatch to decision.</h2><p>Nine unfolding calls. Choose scene precautions, sort PPE and equipment, assess AVPU and XABC, and defend your transport priorities.</p><button class="primary" onclick="navigate('scenarios')">Take a random dispatch →</button></section><section class="course-feature"><span class="tag">NEW · ANATOMY PRACTICE</span><h2>Name each arrow.</h2><p>Practice directional terms, body landmarks, anatomical planes, and body regions. Check, reveal, and retry.</p><button class="primary" onclick="navigate('anatomy-physiology')">Practice anatomy &amp; physiology →</button><button onclick="navigate('pathophysiology')">Study pathophysiology →</button><button onclick="navigate('skeleton')">Practice the skeletal system →</button><button onclick="navigate('organs')">Practice heart, throat & lungs →</button><button onclick="navigate('respiratory')">Label the respiratory diagram →</button></section><section class="course-feature"><span class="tag">NEW · CHAPTERS 9–10</span><h2>Airway, Respiration & Ventilation</h2><p>Original 22-slide PowerPoint, 34 questions, 34 flashcards, airway-path practice and ventilation calculations.</p><button class="primary" onclick="navigate(\'airway-deck-view\')">Study the Airway deck →</button></section><section class="course-feature"><span class="tag">NEW · YOUR SLIDE DECK</span><h2>Medical Assessment</h2><p>13-slide study companion, 21 questions, sequence practice and patient scenarios.</p><button class="primary" onclick="navigate(\'medical-deck-view\')">Study the Medical Assessment deck →</button></section><section class="hero"><div><div class="eyebrow">SMALL SESSIONS. STRONGER RECALL.</div><h2>A little more ready.<br>One question at a time.</h2><p>Review a concept, test your recall, and come back to what needs practice. Start anywhere and study at your own pace.</p><button class="primary" onclick="navigate('quiz')">Start practicing &nbsp; →</button></div><div class="hero-art" aria-hidden="true"><div class="orbit"><div>✚</div></div></div></section><section class="course-feature"><div><span class="tag">NEW · FROM YOUR COURSE MATERIAL</span><h2>Airway & Respiration</h2><p>70 questions covering airway assessment, oxygen, ventilation, suction, and pediatric care. Adapted from your screenshots, with explanations and clarified clinical guidance.</p></div><div class="actions"><button class="primary" onclick="navigate('airway-test')">Take the 70-question test →</button><button onclick="navigate('airway-quiz')">Practice with feedback</button></div></section><section class="course-feature"><span class="tag">NEW · REVIEW QUIZ</span><h2>Airway Basics & Suction</h2><p>28 questions from your review notes: anatomy, airway warning signs, positioning, OPA/NPA selection, and suction technique. Read an explanation after each answer.</p><button class="primary" onclick="navigate('airway-review')">Start the 28-question review →</button></section><section class="course-feature"><span class="tag">NEW · MEDICATION MEMORY LAB</span><h2>Learn all nine medications.</h2><p>63 flashcards, 63 quiz questions, and nine medication profiles. Practice doses, indications, contraindications, precautions, routes, actions, and side effects.</p><button class="primary" onclick="navigate('pharm')">Open Pharmacology →</button></section><div class="stats"><div class="stat"><span>Study materials</span><strong>${items.length}</strong><span>Ready whenever you are</span></div><div class="stat"><span>Completed sessions</span><strong>${state.attempts.length}</strong><span>On this browser</span></div><div class="stat"><span>Latest practice score</span><strong>${state.attempts.length?state.attempts.at(-1).score+'%':'—'}</strong><span>${state.attempts.length?'Keep building on it':'Your starting point awaits'}</span></div></div><div class="sectiontitle"><h2>How would you like to study?</h2><span>A different way to make it stick</span></div><div class="grid">${[['cards','▣','Test your recall','Flip through concepts at your own pace.',items.filter(x=>x.type==='card').length+' flashcards'],['quiz','✓','Practice questions','Get feedback and understand why.',items.filter(x=>x.type==='question').length+' questions'],['diagrams','◇','See the connections','Keep visual explanations close by.',items.filter(x=>x.type==='diagram').length+' diagrams'],['exam','◷','Put it all together','Practice under a timer, then review.','Build your confidence'],['progress','↗','Keep moving forward','See your results and review topics.','Saved on this browser']].map(([v,i,n,p,c])=>`<button class="tile" onclick="navigate('${v}')"><span class="symbol" aria-hidden="true">${i}</span><h3>${n}</h3><p>${p}</p><div class="bottom"><span>${c}</span><span aria-hidden="true">↗</span></div></button>`).join('')}</div><div class="notice">This introductory library is a starting point. It covers a small part of EMT coursework; use it alongside your textbook, instructor feedback, and practical skills.</div>`}
+const HOME_CHAPTERS = [
+  'anatomy-study', 'pathophysiology', 'airway-pathophysiology', 'airway-slides', 'medical',
+  'secondary-assessment', 'reassessment', 'vitals', 'respiratory-emergencies',
+  'cardiac-emergencies', 'pharm', 'shock', 'communication-documentation'
+];
+
+const HOME_TESTS = {
+  exam: 'Timed practice exams', 'airway-test': 'Airway & Respiration test',
+  'medical-exam': 'Medical Assessment test', 'vital-signs-exam': 'Vital Signs test',
+  'airway-deck-exam': 'Airway Management test', quiz: 'Practice questions',
+  'airway-pathophysiology-practice': 'Airway Pathophysiology Practice',
+  'airway-review': 'Airway Basics & Suction quiz', 'patho-quiz': 'Pathophysiology quiz',
+  'human-systems-quiz': 'Human Systems quiz', 'pharm-quiz': 'Pharmacology quiz',
+  scenarios: 'Dispatch scenarios', 'breathing-practice': 'Breathing scenarios',
+  'resp-emergencies-quiz': 'Respiratory Emergencies quiz'
+};
+
+const HOME_SEARCH_TOPICS = {
+  ecg: 'EKG 12 lead electrode placement heart rhythm',
+  vitals: 'blood pressure manual BP pulse respiration oxygen saturation spo2',
+  'mental-status': 'consciousness AVPU alert oriented GCS Glasgow coma scale',
+  'cardiac-emergencies': 'heart attack ACS myocardial infarction chest pain angina',
+  'course-resuscitation-deck': 'CPR AED cardiac arrest chest compressions BLS',
+  'airway-pathophysiology': 'choking foreign body obstruction gurgling stridor snoring suction positioning jaw thrust head tilt adjunct OPA NPA',
+  'airway-pathophysiology-practice': 'choking gurgling stridor snoring suction positioning adjunct OPA NPA',
+  'airway-slides': 'BVM bag valve mask oxygen ventilation aspiration airway management',
+  'breathing-sounds': 'wheezing crackles rales rhonchi stridor auscultation lung sounds',
+  'breathing-conditions': 'COPD asthma emphysema pulmonary edema bronchitis',
+  'respiratory-emergencies': 'shortness of breath dyspnea respiratory distress difficulty breathing',
+  respiratory: 'lungs alveoli gas exchange bronchial tree diffusion inhalation exhalation',
+  organs: 'heart blood flow valves pharynx throat lungs',
+  'anatomy-physiology': 'body planes regions abdominal quadrants directional terms midline laterality',
+  skeleton: 'bones axial appendicular skull spine ribs vertebrae',
+  'body-systems': 'integumentary skeletal muscular nervous endocrine cardiovascular lymphatic immune respiratory digestive urinary reproductive',
+  pathophysiology: 'perfusion hypoxia oxygen delivery metabolism fluid balance',
+  shock: 'hypovolemia blood loss cardiogenic distributive septic anaphylactic obstructive poor perfusion',
+  pharm: 'medication drugs dose aspirin nitroglycerin naloxone epinephrine albuterol oral glucose',
+  assessment: 'XABC ABC primary assessment flowchart patient assessment',
+  mnemonics: 'SAMPLE OPQRST history symptoms allergies medications onset',
+  hear: 'radio handoff hospital report communication',
+  ichart: 'patient care report documentation charting',
+  scenarios: 'dispatch scene size up PPE XABC transport scenarios'
+};
+
+function normalizeStudySearch(value) {
+  return value.toLowerCase().match(/[a-z0-9]+/g)?.join(' ') || '';
+}
+
+function home() {
+  const titles = new Map(sections.map(([route, , title]) => [route, title]));
+  const categoryRoutes = {
+    Chapters: HOME_CHAPTERS,
+    'Slide decks': Object.keys(SLIDE_DECKS),
+    'Practice tests': Object.keys(HOME_TESTS)
+  };
+  const indexedRoutes = new Set([...titles.keys(), ...Object.keys(HOME_TESTS)]);
+  indexedRoutes.delete('home');
+  const resources = [...indexedRoutes].map(route => {
+    const deck = SLIDE_DECKS[route];
+    const title = HOME_TESTS[route] || deck?.title || titles.get(route);
+    const kind = deck ? 'Slide deck' : HOME_TESTS[route] ? 'Practice' : HOME_CHAPTERS.includes(route) ? 'Chapter' : 'Study tool';
+    const terms = normalizeStudySearch([
+      route, kind, HOME_SEARCH_TOPICS[route], HOME_SEARCH_TOPICS[deck?.study],
+      ...deck?.slides?.map(slide => slide.title) || []
+    ].join(' '));
+    return {route, title, kind, terms, name: normalizeStudySearch(title)};
+  });
+  const byRoute = new Map(resources.map(resource => [resource.route, resource]));
+  const pageSize = 6;
+  let category = 'Chapters';
+  let page = 0;
+
+  app.innerHTML = `<section class="study-home">
+    <h1>EMT Study Room</h1>
+    <form class="study-home-search" role="search">
+      <label for="study-home-query">Search study materials</label>
+      <input id="study-home-query" type="search" autocomplete="off" placeholder="Try choking, EKG, or blood pressure">
+      <button type="button" hidden data-home-clear>Clear</button>
+    </form>
+    <div class="study-home-tabs" role="group" aria-label="Browse study materials">
+      ${Object.keys(categoryRoutes).map(name => `<button type="button" aria-pressed="${name === category}">${name}</button>`).join('')}
+    </div>
+    <section class="study-home-results" aria-label="Study materials">
+      <p role="status"></p>
+      <ul></ul>
+      <div class="study-home-pages" aria-label="Browse pages">
+        <button type="button" data-home-prev>← Previous</button>
+        <span></span>
+        <button type="button" data-home-next>Next →</button>
+      </div>
+    </section>
+    <div class="study-home-shortcuts" aria-label="Quick links">
+      <a href="#scenarios">Dispatch scenarios</a><a href="#cards">Flashcards</a>
+      <a href="#diagrams">Diagrams</a><a href="#summaries">Summaries</a><a href="#progress">My progress</a>
+    </div>
+  </section>`;
+
+  const input = app.querySelector('#study-home-query');
+  const form = input.form;
+  const clear = form.querySelector('[data-home-clear]');
+  const tabs = [...app.querySelectorAll('.study-home-tabs button')];
+  const results = app.querySelector('.study-home-results');
+  const list = results.querySelector('ul');
+  const status = results.querySelector('[role="status"]');
+  const controls = results.querySelector('.study-home-pages');
+  const prev = controls.querySelector('[data-home-prev]');
+  const next = controls.querySelector('[data-home-next]');
+
+  function showResources() {
+    const query = normalizeStudySearch(input.value);
+    const words = query.split(' ');
+    const matches = query ? resources.map(resource => {
+      const score = words.reduce((total, word) => {
+        if (total < 0) return total;
+        if (resource.name.split(' ').includes(word)) return total + 6;
+        if (resource.name.includes(word)) return total + 3;
+        if (resource.terms.includes(word)) return total + 1;
+        return -1;
+      }, 0);
+      return {resource, score: score < 0 ? score : score + (resource.name.includes(query) ? 8 : 0)};
+    }).filter(match => match.score > 0).sort((a, b) => b.score - a.score)
+      .map(match => match.resource) : categoryRoutes[category].map(route => byRoute.get(route));
+
+    const pages = Math.ceil(matches.length / pageSize);
+    clear.hidden = !input.value;
+    list.innerHTML = matches.slice(page * pageSize, (page + 1) * pageSize).map(({route, title, kind}) =>
+      `<li><a href="#${esc(route)}"><span>${esc(title)}</span>${query ? `<small>${esc(kind)}</small>` : ''}<span class="study-home-arrow" aria-hidden="true">→</span></a></li>`
+    ).join('');
+    status.textContent = query ? (matches.length ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}` : 'No matches. Try a shorter phrase or a related term.') : '';
+    controls.hidden = pages <= 1;
+    controls.querySelector('span').textContent = `${page + 1} / ${pages}`;
+    prev.disabled = page === 0;
+    next.disabled = page + 1 >= pages;
+  }
+
+  input.addEventListener('input', () => { page = 0; showResources(); });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    list.querySelector('a')?.click();
+  });
+  clear.onclick = () => { input.value = ''; page = 0; showResources(); input.focus(); };
+  for (const tab of tabs) {
+    tab.onclick = () => {
+      category = tab.textContent;
+      input.value = '';
+      page = 0;
+      for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
+      showResources();
+    };
+  }
+  prev.onclick = () => { page--; showResources(); if (prev.disabled) next.focus(); };
+  next.onclick = () => { page++; showResources(); if (next.disabled) prev.focus(); };
+  showResources();
+}
+
 function updateList(){if(session&&!session.done)session=null;const el=document.querySelector('#listing');if(!el)return;if(view==='diagrams'){const a=filtered('diagram');el.innerHTML=a.length?a.map(x=>`<article class="contentcard"><span class="tag">${esc(x.topic)}</span><h2>${esc(x.title)}</h2>${view==='diagrams'?`<a href="${esc(x.image)}" target="_blank" rel="noopener"><img class="diagram" src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy"></a>${x.practice?'<button class="primary" onclick="navigate(\'assessment\')">Practice: fill in the blanks →</button>':''}`:''}<div class="note">${esc(x.body)}</div>${source(x)}</article>`).join(''):noMatch();return}if(view==='cards'){deck=filtered('card');cardIndex=0;flipped=false;showCard();return}const bank=filtered('question');el.innerHTML=bank.length?`<div class="contentcard"><span class="tag">${bank.length} questions available</span><h2>${selectedSet==='resp-emergencies'?'Respiratory Emergencies · Slide Quiz':selectedSet==='vitals-summary'?'Vital Signs Exam':selectedSet==='airway-deck'?'Airway, Respiration & Ventilation · Slide practice':selectedSet==='medical-assessment'?'Medical Assessment · Slide practice':selectedSet==='shock-identify'?'Identify the type of shock':selectedSet==='shock-signs'?'Match the shock to its signs':selectedSet==='pharmacology'?(fieldFilter==='Dose / chart recall'?'Medication Dose Quiz · All 9 Drugs':'EMT Pharmacology · Chart review'):selectedSet==='airway-review'?'Airway Basics & Suction · Review quiz':selectedSet==='airway-images'?'Airway & Respiration · Course review':view==='exam'?'Ready for a practice exam?':'A focused round of practice.'}</h2>${selectedSet==='pharmacology'?'<p class="muted">Study the reviewed chart, with unit corrections and product-specific cautions. Filter by medication or recall category. Doses here support course recall; use current local protocols and product instructions for clinical care.</p>':''}${selectedSet==='airway-review'?'<p class="muted">Based on your 28 supplied questions, answers, and explanations. Questions 17, 19, 22, and 25 are clarified for trauma positioning, drainage, gag-reflex assessment, and exposure-based PPE.</p>':''}${selectedSet==='airway-images'?'<p class="muted">Adapted from course questions 1–70. Older or ambiguous items have been clarified; equipment-specific values are identified in the explanations. Use your current course and local protocols for skills practice.</p>':''}<p class="muted">${view==='exam'?'Allow one minute per question. You can move between questions and submit early. Explanations appear after submission.':'Questions and answer choices are shuffled. See an explanation after each answer.'}</p><label>Number of questions<select id="qcount">${[5,10,20,35,50].filter(n=>n<bank.length).concat(bank.length).map(n=>`<option value="${n}" ${['airway-images','airway-review','pharmacology','shock-identify','shock-signs','medical-assessment','airway-deck','vitals-summary','resp-emergencies'].includes(selectedSet)&&n===bank.length?'selected':''}>${n}${n===bank.length?' · full set':''}</option>`).join('')}</select></label><button class="primary" onclick="startSession()">Begin ${view==='exam'?'practice exam':'quiz'} →</button><p class="storage-note">Results save only in this browser. This is fixed multiple-choice practice, not the official adaptive NREMT exam.</p></div>`:noMatch()}
 function showCard(){const el=document.querySelector('#listing');if(!deck.length){el.innerHTML=noMatch();return}const x=deck[cardIndex],known=state.known.includes(x.id);el.innerHTML=`<div class="sectiontitle"><p class="muted">Card ${cardIndex+1} of ${deck.length} · ${esc(x.topic)}</p><span class="pill">${known?'Marked familiar':'Practice recall'}</span></div><button class="flash" onclick="flipped=!flipped;showCard()" aria-label="${flipped?'Answer. '+esc(x.body)+'. Flip to prompt':'Prompt. '+esc(x.title)+'. Flip to reveal answer'}"><small>${flipped?'ANSWER':'PROMPT'}</small>${esc(flipped?x.body:x.title)}<span class="hint">Tap or press Enter to flip</span></button><div class="actions"><button onclick="moveCard(-1)" aria-label="Previous flashcard">← Previous</button><button class="primary" onclick="markCard('${x.id}')">${known?'Practice again':'I know this'}</button><button onclick="moveCard(1)" aria-label="Next flashcard">Next →</button></div><div class="bookmark-line"><span class="muted">${deck.filter(c=>state.known.includes(c.id)).length} of ${deck.length} marked familiar</span><button class="textbutton" onclick="shuffleDeck()">Shuffle cards</button></div>${source(x)}`}
 function moveCard(d){cardIndex=(cardIndex+d+deck.length)%deck.length;flipped=false;showCard()}

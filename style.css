@@ -1464,3 +1464,35 @@ body:has(.med-card-grid) main > :is(header, footer) { display: none; }
   .pharm-games .med-card-open { padding-right: 0; }
   .pharm-games .med-card-actions { top: 65px; left: 4px; right: auto; }
 }
+
+.study-home {max-width:1060px;margin:0 auto;padding:clamp(12px,3vw,38px) 0}
+.study-home h1 {margin:0 0 16px;font:800 clamp(28px,4vw,44px)/1.1 Manrope,sans-serif;letter-spacing:-.035em}
+.study-home-search {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;max-width:580px}
+.study-home-search label {grid-column:1/-1;font-weight:700}
+.study-home-search input {min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--muted);border-radius:9px;background:white;color:var(--ink);font-size:16px}
+.study-home-tabs,.study-home-shortcuts {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.study-home-tabs button {padding:8px 13px;min-height:42px}
+.study-home-tabs button[aria-pressed=true] {background:var(--teal);color:white}
+.study-home-results {margin-top:10px}
+.study-home-results [role=status] {margin:0 0 8px}
+.study-home-results [role=status]:empty {display:none}
+.study-home-results ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0}
+.study-home-results li {display:flex;min-width:0}
+.study-home-results a {display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:2px 8px;width:100%;min-height:49px;padding:8px 13px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.study-home-results a:hover {border-color:var(--muted);text-decoration:underline}
+.study-home-results small {grid-column:1;grid-row:2;color:var(--muted)}
+.study-home-arrow {grid-column:2;grid-row:1;color:var(--teal)}
+.study-home-pages {display:flex;align-items:center;gap:10px;margin-top:8px}
+.study-home-pages button {padding:7px 11px;min-height:36px}
+.study-home [hidden] {display:none}
+.study-home-shortcuts {gap:6px 16px;font-weight:600}
+.study-home-shortcuts a {padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:520px){
+  .study-home h1 {margin-bottom:12px}
+  .study-home-tabs {gap:5px}
+  .study-home-tabs button {padding:7px 9px}
+  .study-home-results a {min-height:48px;padding:7px 8px}
+  .study-home-arrow {display:none}
+  .study-home-results a {grid-template-columns:minmax(0,1fr)}
+  .study-home-shortcuts {gap:2px 12px;margin-top:10px}
+}
