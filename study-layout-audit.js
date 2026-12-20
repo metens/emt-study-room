@@ -13,7 +13,7 @@
     frame.height=height;
     for (const route of routes) {
       try {
-        const url='/?study-layout-audit='+width+'#'+route;
+        const url='/?study-layout-audit='+width+'-'+route+'#'+route;
         await new Promise(resolve=>{frame.onload=resolve;frame.src=url});
         const win=frame.contentWindow,doc=frame.contentDocument,stage=doc.getElementById('app');
         if (!stage?.children.length) throw Error('No rendered study content');
