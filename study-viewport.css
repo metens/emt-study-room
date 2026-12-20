@@ -95,3 +95,26 @@ body.study-viewport main > #app {
   .study-viewport #listing:has(> .flash) { gap: 4px; }
   .study-viewport #listing:has(> .flash) > .source { margin-block: 0; }
 }
+
+/* One wordmark for every study-page header. */
+.site-topbar .emt-wordmark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+}
+.emt-wordmark-icon { display: block; flex: none; }
+.emt-wordmark-text { font: 800 25px/1 Manrope, sans-serif; white-space: nowrap; }
+.emt-wordmark-text small {
+  display: block;
+  margin-top: 4px;
+  font: 600 10px/1 'DM Sans', sans-serif;
+  letter-spacing: .17em;
+}
+@media (max-width: 700px), (max-height: 600px) {
+  .site-topbar .emt-wordmark { gap: 5px; }
+  .emt-wordmark-icon { width: 26px; height: 26px; }
+  .emt-wordmark-text { font-size: 14px; }
+  .emt-wordmark-text small { margin-top: 2px; font-size: 7px; letter-spacing: .08em; }
+}
