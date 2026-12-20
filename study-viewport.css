@@ -1,0 +1,78 @@
+/* Keep the study area within the visible browser window. */
+html:has(.study-viewport) { overflow: clip; }
+body.study-viewport {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.study-viewport > .site-topbar { flex: none; }
+body.study-viewport > main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  padding-block: 0;
+}
+.study-viewport main > :is(header, footer, #message) { flex: none; }
+.study-viewport main > header { padding-block: 6px; margin-block: 0; }
+.study-viewport main > footer { padding-block: 5px; margin-block: 0; gap: 2px 12px; }
+body.study-viewport main > #app {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding-block: clamp(6px, 1.2dvh, 14px);
+}
+.study-viewport #app > * { min-width: 0; }
+.study-viewport #app > :is(.anatomy-compact, .slide-deck-view) { width: 100%; }
+.study-viewport #app > .toolbar { margin-block: 0 12px; }
+.study-viewport #app .contentcard { overflow-wrap: anywhere; }
+.study-viewport #app :is(input, select) { max-width: 100%; }
+.study-viewport #app > .intro { padding-block: 4px 8px; margin-block: 0 8px; }
+.study-viewport #app > .intro h1 { margin-block: 5px; font-size: clamp(23px, 5dvh, 40px); }
+.study-viewport #app > .intro p { margin-block: 5px; }
+.study-viewport #app:has(#listing > .flash) {
+  display: flex;
+  flex-direction: column;
+}
+.study-viewport #listing:has(> .flash) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: clamp(4px, 1dvh, 12px);
+}
+.study-viewport #listing:has(> .flash) > :is(.sectiontitle, .actions, .bookmark-line) { margin-block: 0; }
+.study-viewport #listing:has(> .flash) > .sectiontitle p { margin: 0; }
+.study-viewport #listing > .flash {
+  flex: 1 0 auto;
+  min-height: clamp(112px, 25dvh, 210px);
+  height: auto;
+  padding: clamp(12px, 3dvh, 32px);
+  font-size: clamp(18px, min(4vw, 4dvh), 32px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.study-viewport #listing > .flash :is(small, .hint) { margin-block: 8px; }
+.study-screen-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 3px 0 5px;
+}
+.study-screen-controls[hidden] { display: none; }
+.study-screen-controls button { padding: 6px 10px; min-height: 36px; }
+.study-screen-controls span { min-width: 7ch; text-align: center; }
+@media (max-width: 600px) {
+  .study-viewport main > header { font-size: .75rem; }
+  .study-viewport main > header .public-label { display: none; }
+  .study-viewport main > footer { font-size: .69rem; line-height: 1.25; }
+  .study-viewport #app > .toolbar { gap: 6px; margin-bottom: 8px; }
+  .study-viewport #app > .toolbar :is(input, select) { padding: 7px 9px; min-height: 38px; }
+  .study-viewport #listing:has(> .flash) > .actions button { padding: 8px; min-height: 42px; }
+}
