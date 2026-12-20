@@ -144,3 +144,11 @@ body:has(.path-study,.path-hub) main > :is(header,footer) { display:none }
   .path-hub .chapter-summary h2 { font-size:15px }
   .path-hub .chapter-summary a { font-size:12px }
 }
+
+
+.path-study .path-question button[data-option][data-result="correct"]:disabled {
+  background-color: #d9efdd;
+  border-color: #4d8958;
+  color: #193d23;
+  opacity: 1;
+}

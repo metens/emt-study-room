@@ -65,7 +65,10 @@ function airwayPathophysiologyStudy(practice) {
       button.onclick = () => {
         const selected = question.options[Number(button.dataset.option)];
         const isCorrect = selected === question.answer;
-        if (isCorrect) correct++;
+        if (isCorrect) {
+          correct++;
+          button.dataset.result = 'correct';
+        }
         for (const choice of choices) choice.disabled = true;
         app.querySelector('[role="status"]').textContent = isCorrect
           ? 'Correct. ' + question.explanation
