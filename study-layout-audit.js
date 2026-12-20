@@ -8,13 +8,17 @@
   const issues = [];
   const paged = [];
   let count = 0;
-  for (const [width,height] of [[390,844],[375,667]]) {
+  await new Promise(resolve=>{frame.onload=resolve;frame.src='/?study-layout-audit=frame#home'});
+  for (const [width,height] of [[390,844],[375,667],[1363,936]]) {
     frame.width=width;
     frame.height=height;
     for (const route of routes) {
       try {
-        const url='/?study-layout-audit='+width+'-'+route+'#'+route;
-        await new Promise(resolve=>{frame.onload=resolve;frame.src=url});
+        const changed = frame.contentWindow.location.hash !== '#'+route;
+        if(changed) await new Promise(resolve=>{
+          frame.contentWindow.addEventListener('hashchange',resolve,{once:true});
+          frame.contentWindow.location.hash=route;
+        });
         const win=frame.contentWindow,doc=frame.contentDocument,stage=doc.getElementById('app');
         if (!stage?.children.length) throw Error('No rendered study content');
         const tick=()=>new Promise(resolve=>win.requestAnimationFrame(()=>win.requestAnimationFrame(resolve)));
@@ -26,13 +30,23 @@
           if(pager)paged.push([width,route,state]);
           const problems={x:root.scrollWidth-win.innerWidth,y:root.scrollHeight-win.innerHeight,
             stageX:stage.scrollWidth-stage.clientWidth, stageY:pager?0:stage.scrollHeight-stage.clientHeight};
-          if(Object.values(problems).some(v=>v>2))issues.push([width,route,state,problems]);
+          if(Object.values(problems).some(v=>v>2)){
+            const bound=stage.getBoundingClientRect();
+            const outside=[...stage.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>bound.right+3)
+              .map(e=>[e.tagName,e.getAttribute('class'),Math.round(e.getBoundingClientRect().right-bound.right)]).slice(0,12);
+            issues.push([width,route,state,problems,outside]);
+          }
         };
         await measure('open');
         const selector=variants.has(route)?stage.querySelector('select'):null;
         const optionCount=selector?.options.length||1;
         for(let i=0;i<optionCount;i++){
           if(selector){const select=stage.querySelector('select');select.selectedIndex=i;select.dispatchEvent(new win.Event('change',{bubbles:true}));}
+          if(selector)await measure(i+' selected');
+          if(route==='assessment') {
+            const lower=[...stage.querySelectorAll('.flow-part-switch button')].at(-1);
+            if(lower?.getClientRects().length){lower.click(); await measure('lower half');}
+          }
           const labels=[...new Set([...stage.querySelectorAll('button')].map(b=>b.textContent.trim()).filter(x=>checks.test(x)))];
           for(const label of labels){
             const button=[...stage.querySelectorAll('button')].find(b=>b.textContent.trim()===label&&b.getClientRects().length&&!b.disabled);
