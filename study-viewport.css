@@ -104,7 +104,7 @@ body.study-viewport main > #app {
   gap: 9px;
   color: var(--ink);
 }
-.emt-wordmark-icon { display: block; flex: none; }
+.emt-wordmark-icon { display: block; flex: 0 0 auto; aspect-ratio: 1; }
 .emt-wordmark-text { font: 800 25px/1 Manrope, sans-serif; white-space: nowrap; }
 .emt-wordmark-text small {
   display: block;
