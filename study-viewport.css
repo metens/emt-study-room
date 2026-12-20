@@ -76,3 +76,22 @@ body.study-viewport main > #app {
   .study-viewport #app > .toolbar :is(input, select) { padding: 7px 9px; min-height: 38px; }
   .study-viewport #listing:has(> .flash) > .actions button { padding: 8px; min-height: 42px; }
 }
+
+@media (max-width: 700px), (max-height: 600px) {
+  .study-viewport .flow-mobile-controls { grid-template-columns: minmax(0, 1fr); }
+  .study-viewport .flow-label-picker select { width: 0; }
+  .study-viewport .flow-part-switch button { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .study-viewport #app:has(#listing > .flash) > .toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+  .study-viewport #app:has(#listing > .flash) > .toolbar > label { min-width: 0; }
+  .study-viewport #app:has(#listing > .flash) > .toolbar > .search-label { grid-column: 1 / -1; }
+  .study-viewport #app:has(#listing > .flash) > .toolbar > :is(.filter-label, .search-label) > :is(input, select) { margin-top: 2px; }
+  .study-viewport #listing > .flash { min-height: 112px; }
+  .study-viewport #listing:has(> .flash) { gap: 4px; }
+  .study-viewport #listing:has(> .flash) > .source { margin-block: 0; }
+}
