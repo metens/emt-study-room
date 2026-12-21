@@ -145,7 +145,7 @@ function home() {
     return {route, title, kind, terms, name: normalizeStudySearch(title)};
   });
   const byRoute = new Map(resources.map(resource => [resource.route, resource]));
-  const pageSize = 6;
+  let pageSize = 6;
   let category = 'Chapters';
   let page = 0;
 
@@ -201,6 +201,7 @@ function home() {
       .map(match => match.resource) : categoryRoutes[category].map(route => byRoute.get(route));
 
     const pages = Math.ceil(matches.length / pageSize);
+    page = Math.min(page, Math.max(0, pages - 1));
     clear.hidden = !input.value;
     list.innerHTML = matches.slice(page * pageSize, (page + 1) * pageSize).map(({route, title, kind}) =>
       `<li><a href="#${esc(route)}"><span>${esc(title)}</span>${query ? `<small>${esc(kind)}</small>` : ''}<span class="study-home-arrow" aria-hidden="true">→</span></a></li>`
@@ -229,7 +230,21 @@ function home() {
   }
   prev.onclick = () => { page--; showResources(); if (prev.disabled) next.focus(); };
   next.onclick = () => { page++; showResources(); if (next.disabled) prev.focus(); };
+  const homePanel = input.closest('.study-home');
+  function updatePageSize() {
+    const size = Number(getComputedStyle(homePanel).getPropertyValue('--home-page-size')) || 6;
+    if (size === pageSize) return;
+    page = Math.floor(page * pageSize / size);
+    pageSize = size;
+    showResources();
+  }
+  updatePageSize();
   showResources();
+  const layout = new ResizeObserver(() => {
+    if (homePanel.isConnected) updatePageSize();
+    else layout.disconnect();
+  });
+  layout.observe(homePanel);
 }
 
 function updateList(){if(session&&!session.done)session=null;const el=document.querySelector('#listing');if(!el)return;if(view==='diagrams'){const a=filtered('diagram');el.innerHTML=a.length?a.map(x=>`<article class="contentcard"><span class="tag">${esc(x.topic)}</span><h2>${esc(x.title)}</h2>${view==='diagrams'?`<a href="${esc(x.image)}" target="_blank" rel="noopener"><img class="diagram" src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy"></a>${x.practice?'<button class="primary" onclick="navigate(\'assessment\')">Practice: fill in the blanks →</button>':''}`:''}<div class="note">${esc(x.body)}</div>${source(x)}</article>`).join(''):noMatch();return}if(view==='cards'){deck=filtered('card');cardIndex=0;flipped=false;showCard();return}const bank=filtered('question');el.innerHTML=bank.length?`<div class="contentcard"><span class="tag">${bank.length} questions available</span><h2>${selectedSet==='resp-emergencies'?'Respiratory Emergencies · Slide Quiz':selectedSet==='vitals-summary'?'Vital Signs Exam':selectedSet==='airway-deck'?'Airway, Respiration & Ventilation · Slide practice':selectedSet==='medical-assessment'?'Medical Assessment · Slide practice':selectedSet==='shock-identify'?'Identify the type of shock':selectedSet==='shock-signs'?'Match the shock to its signs':selectedSet==='pharmacology'?(fieldFilter==='Dose / chart recall'?'Medication Dose Quiz · All 9 Drugs':'EMT Pharmacology · Chart review'):selectedSet==='airway-review'?'Airway Basics & Suction · Review quiz':selectedSet==='airway-images'?'Airway & Respiration · Course review':view==='exam'?'Ready for a practice exam?':'A focused round of practice.'}</h2>${selectedSet==='pharmacology'?'<p class="muted">Study the reviewed chart, with unit corrections and product-specific cautions. Filter by medication or recall category. Doses here support course recall; use current local protocols and product instructions for clinical care.</p>':''}${selectedSet==='airway-review'?'<p class="muted">Based on your 28 supplied questions, answers, and explanations. Questions 17, 19, 22, and 25 are clarified for trauma positioning, drainage, gag-reflex assessment, and exposure-based PPE.</p>':''}${selectedSet==='airway-images'?'<p class="muted">Adapted from course questions 1–70. Older or ambiguous items have been clarified; equipment-specific values are identified in the explanations. Use your current course and local protocols for skills practice.</p>':''}<p class="muted">${view==='exam'?'Allow one minute per question. You can move between questions and submit early. Explanations appear after submission.':'Questions and answer choices are shuffled. See an explanation after each answer.'}</p><label>Number of questions<select id="qcount">${[5,10,20,35,50].filter(n=>n<bank.length).concat(bank.length).map(n=>`<option value="${n}" ${['airway-images','airway-review','pharmacology','shock-identify','shock-signs','medical-assessment','airway-deck','vitals-summary','resp-emergencies'].includes(selectedSet)&&n===bank.length?'selected':''}>${n}${n===bank.length?' · full set':''}</option>`).join('')}</select></label><button class="primary" onclick="startSession()">Begin ${view==='exam'?'practice exam':'quiz'} →</button><p class="storage-note">Results save only in this browser. This is fixed multiple-choice practice, not the official adaptive NREMT exam.</p></div>`:noMatch()}

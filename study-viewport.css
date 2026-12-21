@@ -12,6 +12,7 @@ body.study-viewport > main {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
+  width: 100%;
   min-height: 0;
   min-width: 0;
   padding-block: 0;
@@ -117,4 +118,28 @@ body.study-viewport main > #app {
   .emt-wordmark-icon { width: 26px; height: 26px; }
   .emt-wordmark-text { font-size: 14px; }
   .emt-wordmark-text small { margin-top: 2px; font-size: 7px; letter-spacing: .08em; }
+}
+
+/* Use the available width for study material and keep the small-screen grid compact. */
+.study-viewport .study-home {
+  --home-page-size: 6;
+  width: 100%;
+  max-width: none;
+  padding-block: clamp(10px, 3dvh, 30px);
+}
+.study-viewport .study-home-search { max-width: none; }
+@media (min-width: 850px) {
+  .study-viewport .study-home { --home-page-size: 9; }
+  .study-viewport .study-home-results ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .study-viewport .study-home-results a { min-height: clamp(52px, 8dvh, 78px); font-size: clamp(15px, 1.35vw, 19px); }
+  .study-viewport .path-question { width: min(100%, 1040px); }
+}
+@media (min-width: 1080px) and (min-height: 760px) {
+  .study-viewport .study-home { --home-page-size: 16; }
+  .study-viewport .study-home-results ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-height: 680px) {
+  .study-viewport .study-home { padding-block: 6px; }
+  .study-viewport .study-home h1 { margin-bottom: 9px; }
+  .study-viewport .study-home-tabs, .study-viewport .study-home-shortcuts { margin-top: 8px; }
 }
