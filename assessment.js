@@ -188,6 +188,9 @@ function renderChapterSummary(summary, focusId) {
     <button type="button" class="primary" data-check>${compact?'Check answers':'Check summary'}</button>
     <button type="button" data-reset>Reset &amp; shuffle</button>
     ${summary.notesPdf ? `<a class="button" href="${esc(summary.notesPdf)}" target="_blank" rel="noopener">Open notes PDF ↗</a>` : ''}
+    ${(summary.resources || []).map(({href, label, download, external}) =>
+      `<a class="button" href="${esc(href)}"${download ? ' download' : ''}${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>`
+    ).join('')}
   </div>`;
 
   panel.innerHTML = `
@@ -316,9 +319,13 @@ const REASSESSMENT_SUMMARY = {
   ]
 };
 
+function openChapterSummary(summary) {
+  app.innerHTML = `<section class="anatomy-compact summary-review"><section id="${esc(summary.id)}" class="summary-review-panel"></section></section>`;
+  renderChapterSummary(summary);
+}
+
 function reassessmentStudy() {
-  app.innerHTML = '<section class="anatomy-compact summary-review"><section id="reassessment-summary" class="summary-review-panel"></section></section>';
-  renderChapterSummary(REASSESSMENT_SUMMARY);
+  openChapterSummary(REASSESSMENT_SUMMARY);
 }
 
 const CARDIAC_SUMMARY = {
@@ -347,8 +354,7 @@ const CARDIAC_SUMMARY = {
 };
 
 function cardiacEmergencyStudy() {
-  app.innerHTML = '<section class="anatomy-compact summary-review"><section id="cardiac-summary" class="summary-review-panel"></section></section>';
-  renderChapterSummary(CARDIAC_SUMMARY);
+  openChapterSummary(CARDIAC_SUMMARY);
 }
 
 const GENERAL_SUMMARIES = [PRIMARY_SUMMARY, REASSESSMENT_SUMMARY, CARDIAC_SUMMARY, VITALS_SUMMARY];

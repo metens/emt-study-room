@@ -6,7 +6,7 @@
     'airway-pathophysiology', 'airway-slides', 'anatomy-study',
     'communication-documentation', 'diagrams', 'medical', 'mental-review',
     'pathophysiology', 'patho-lessons', 'progress',
-    'respiratory-emergencies', 'secondary-assessment', 'useful-files'
+    'respiratory-emergencies', 'useful-files'
   ]);
   let currentRoute;
 
