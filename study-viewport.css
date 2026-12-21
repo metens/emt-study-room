@@ -1,5 +1,5 @@
 /* Keep the study area within the visible browser window. */
-html:has(.study-viewport) { overflow: clip; }
+html:has(.study-viewport:not(.study-reading)) { overflow: clip; }
 body.study-viewport {
   height: 100dvh;
   min-height: 0;
@@ -24,8 +24,8 @@ body.study-viewport main > #app {
   flex: 1 1 0;
   min-height: 0;
   min-width: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
+  overflow: auto;
+  overscroll-behavior: contain;
   padding-block: clamp(6px, 1.2dvh, 14px);
 }
 .study-viewport #app > * { min-width: 0; }
@@ -58,17 +58,6 @@ body.study-viewport main > #app {
   overflow-wrap: anywhere;
 }
 .study-viewport #listing > .flash :is(small, .hint) { margin-block: 8px; }
-.study-screen-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-  padding: 3px 0 5px;
-}
-.study-screen-controls[hidden] { display: none; }
-.study-screen-controls button { padding: 6px 10px; min-height: 36px; }
-.study-screen-controls span { min-width: 7ch; text-align: center; }
 @media (max-width: 600px) {
   .study-viewport main > header { font-size: .75rem; }
   .study-viewport main > header .public-label { display: none; }
@@ -142,4 +131,16 @@ body.study-viewport main > #app {
   .study-viewport .study-home { padding-block: 6px; }
   .study-viewport .study-home h1 { margin-bottom: 9px; }
   .study-viewport .study-home-tabs, .study-viewport .study-home-shortcuts { margin-top: 8px; }
+}
+
+/* Let reading pages grow while keeping practice tools in the viewport. */
+body.study-viewport.study-reading {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+body.study-viewport.study-reading > main,
+body.study-viewport.study-reading main > #app {
+  flex: 1 0 auto;
+  overflow: visible;
 }
