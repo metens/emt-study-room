@@ -37,8 +37,14 @@ body:has(.path-study,.path-hub) main > :is(header,footer) { display:none }
 .path-copy [role=status] { min-height:1.4em; font-size:.9em }
 .path-study input[data-result=correct] { background:#d9efdd }
 .path-study input[data-result=incorrect] { background:#f9d8dc }
-.path-question { width:min(100%,760px); margin:auto; overflow-wrap:anywhere; font-size:clamp(16px,2vw,23px) }
-.path-question h2 { font-size:1.35em; line-height:1.3 }
+.path-question { width:min(100%,760px); margin:auto; overflow-wrap:anywhere; font-size:clamp(16px, min(2vw, 3dvh), 24px) }
+.path-question h2 {
+  font-size: clamp(20px, min(3vw, 4.6dvh), 38px);
+  line-height: 1.24;
+}
+.path-question h2 label { font: inherit; margin: 0; }
+.path-question .path-row { flex-wrap: wrap; }
+.path-question [data-option] { max-width: 100%; white-space: normal; }
 .path-question input { font-size:1em; padding:12px }
 .path-study [hidden] { display:none }
 @media(max-width:760px) {
@@ -90,7 +96,6 @@ body:has(.path-study,.path-hub) main > :is(header,footer) { display:none }
   .path-hub .contentcard { padding:7px }
   .path-hub .contentcard p { font-size:12px }
   .path-hub h1 { margin:2px 0 8px }
-  .path-question h2 { font-size:17px }
   .path-copy li { font-size:14px }
   .path-study button { padding:2px 4px; min-height:30px }
 }
