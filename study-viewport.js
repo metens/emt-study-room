@@ -5,7 +5,7 @@
   const readingRoutes = new Set([
     'airway-pathophysiology', 'airway-slides', 'anatomy-study',
     'communication-documentation', 'diagrams', 'medical', 'mental-review',
-    'pathophysiology', 'patho-lessons', 'progress', 'reassessment',
+    'pathophysiology', 'patho-lessons', 'progress',
     'respiratory-emergencies', 'secondary-assessment', 'useful-files'
   ]);
   let currentRoute;
